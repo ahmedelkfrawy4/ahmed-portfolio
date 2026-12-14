@@ -57,15 +57,15 @@ export default function LogoStrip() {
   );
 
   return (
-    <section ref={root} aria-label="Teams I've designed with" className="relative py-14 md:py-20 overflow-hidden">
+    <section ref={root} aria-label="Teams I've designed with" className="relative py-16 md:py-24 overflow-hidden">
       {/* back tape */}
-      <div data-tape className="torn absolute inset-x-[-5%] top-1/2 -translate-y-1/2 rotate-[2.2deg] bg-[#1B1B1B] text-[var(--color-fg-muted)] py-3">
+      <div data-tape className="torn relative mx-[-5%] rotate-[1.2deg] bg-[#1B1B1B] text-[var(--color-fg-muted)] py-3">
         <div data-track className="display flex w-max text-xl md:text-2xl">
           <Row items={vibes} sep="✦" />
         </div>
       </div>
       {/* front tape */}
-      <div data-tape className="torn relative mx-[-5%] -rotate-[1.6deg] bg-[#D4FF3A] text-[#0A0A0A] py-5 md:py-6 shadow-[0_20px_50px_rgba(0,0,0,.5)]">
+      <div data-tape className="torn relative mx-[-5%] mt-16 md:mt-20 -rotate-[1.2deg] bg-[#D4FF3A] text-[#0A0A0A] py-5 md:py-6 shadow-[0_20px_50px_rgba(0,0,0,.5)]">
         <div className="flex items-center">
           <span className="display relative z-10 shrink-0 bg-[#D4FF3A] pl-[7%] pr-6 text-2xl md:text-3xl">Teams I&rsquo;ve designed with:</span>
           <div className="overflow-hidden">
