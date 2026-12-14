@@ -74,7 +74,7 @@ export default function ProblemList({
                 <p className="mono uppercase text-[10px] tracking-[0.22em] text-[var(--color-fg-muted)] mb-3">
                   Problem · 0{i + 1}
                 </p>
-                <p className="display text-xl md:text-[26px] leading-[1.3] text-[var(--color-fg)]">
+                <p className="lead text-xl md:text-[24px] leading-[1.3] text-[var(--color-fg)]">
                   {item}
                 </p>
               </div>

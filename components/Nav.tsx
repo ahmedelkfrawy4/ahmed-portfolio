@@ -1,12 +1,10 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
-import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import ThemeToggle from "./ThemeToggle";
-import Magnet from "./Magnet";
+import { Menu, X } from "lucide-react";
+import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { EMAIL, TITLE } from "@/lib/site";
 
 const links = [
   { label: "Work", href: "/#work" },
@@ -17,136 +15,109 @@ const links = [
 ];
 
 export default function Nav() {
+  const bar = useRef<HTMLElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
 
+  // Hide on scroll down, show on scroll up; solid background after the hero.
+  useGSAP(() => {
+    gsap.from(bar.current, { yPercent: -120, duration: 0.9, ease: "power4.out", delay: 0.2 });
+    const st = ScrollTrigger.create({
+      start: 0,
+      end: "max",
+      onUpdate(self) {
+        const y = self.scroll();
+        bar.current?.classList.toggle("is-solid", y > 60);
+        if (open) return;
+        gsap.to(bar.current, {
+          yPercent: self.direction === 1 && y > 300 ? -130 : 0,
+          duration: 0.45,
+          ease: "power3.out",
+          overwrite: "auto",
+        });
+      },
+    });
+    return () => st.kill();
+  }, { dependencies: [open] });
+
+  // Full-screen lime menu on mobile
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    if (open) window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", onKey);
-    };
+    const lenis = (window as unknown as { __lenis?: { stop(): void; start(): void } }).__lenis;
+    if (open) lenis?.stop(); else lenis?.start();
+    if (!open || !panel.current) return;
+    const tl = gsap.timeline();
+    tl.fromTo(panel.current, { clipPath: "circle(0% at 92% 4%)" }, { clipPath: "circle(150% at 92% 4%)", duration: 0.7, ease: "power3.inOut" })
+      .from(panel.current.querySelectorAll("[data-item]"), { yPercent: 120, stagger: 0.06, duration: 0.6, ease: "power4.out" }, "-=0.3");
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => { window.removeEventListener("keydown", onKey); tl.kill(); };
   }, [open]);
 
   return (
     <>
-      <motion.header
-        initial={{ y: -40, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className="fixed top-0 left-0 right-0 z-50 px-4 md:px-8 pt-4 md:pt-5"
+      <header
+        ref={bar}
+        className="group fixed inset-x-0 top-0 z-50 px-4 md:px-8 pt-3 md:pt-4"
       >
-        <div className="nav-pill mx-auto flex max-w-[1400px] items-center justify-between rounded-full border border-[var(--color-border)] bg-[var(--color-bg)]/85 px-3 md:px-6 py-2 md:py-2.5 backdrop-blur-md">
-          <Link href="/" className="flex items-center gap-2">
-            <span className="relative h-9 w-9 overflow-hidden rounded-full ring-2 ring-[var(--color-fg)] ring-offset-1 ring-offset-[var(--color-bg)]">
-              <Image
-                src="/ahmed.jpg"
-                alt="Ahmed Elkfrawy"
-                fill
-                sizes="36px"
-                className="object-cover"
-              />
+        <div className="mx-auto flex max-w-[1400px] items-center justify-between rounded-xl border border-transparent px-3 md:px-5 py-2.5 transition-colors duration-500 group-[.is-solid]:border-white/10 group-[.is-solid]:bg-[#0A0A0A]/80 group-[.is-solid]:backdrop-blur-md">
+          <Link href="/" className="flex items-baseline gap-3" data-cursor-label="Home">
+            <span className="display text-2xl md:text-[28px] tracking-wide">
+              Elkfrawy<span className="lime">.</span>
             </span>
-            <span className="display text-base md:text-xl">Ahmed Elkfrawy</span>
-            <span className="mono ml-2 hidden lg:inline text-[var(--color-fg-muted)]">
-              · Product Designer (UI/UX)
-            </span>
+            <span className="mono hidden lg:inline text-[10px] text-[var(--color-fg-subtle)]">{TITLE}</span>
           </Link>
-          <nav className="hidden md:flex items-center gap-7">
+          <nav className="hidden md:flex items-center gap-8">
             {links.map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                className="link-underline text-sm text-[var(--color-fg)]"
-              >
-                {l.label}
+              <Link key={l.href} href={l.href} className="group/l relative overflow-hidden text-sm font-medium text-[var(--color-fg-muted)] hover:text-[var(--color-fg)]">
+                <span className="block transition-transform duration-300 group-hover/l:-translate-y-full">{l.label}</span>
+                <span aria-hidden className="absolute inset-0 translate-y-full text-[var(--color-acid)] transition-transform duration-300 group-hover/l:translate-y-0">{l.label}</span>
               </Link>
             ))}
           </nav>
           <div className="flex items-center gap-2">
-            <ThemeToggle />
-            <Magnet>
-              <Link
-                href="/#contact"
-                className="btn-pill btn-primary text-xs md:text-sm !py-2 !px-3 md:!py-2.5 md:!px-5"
-              >
-                Say hi<span aria-hidden className="hidden md:inline">→</span>
-              </Link>
-            </Magnet>
+            <Link href="/#contact" className="btn btn-lime !py-2.5 !px-4 !text-xs">
+              Say hi <span aria-hidden>→</span>
+            </Link>
             <button
               onClick={() => setOpen(true)}
               aria-label="Open menu"
               aria-expanded={open}
-              aria-haspopup="dialog"
-              className="md:hidden grid h-9 w-9 place-items-center rounded-full border border-[var(--color-border)] bg-[var(--color-bg)] text-[var(--color-fg)]"
+              className="md:hidden grid h-10 w-10 place-items-center rounded-lg border border-white/15"
             >
               <Menu className="size-4" />
             </button>
           </div>
         </div>
-      </motion.header>
+      </header>
 
-      {/* Mobile panel */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[60] md:hidden"
-          >
-            <div
-              className="absolute inset-0 bg-[var(--color-plum)]/40 backdrop-blur-sm"
-              onClick={() => setOpen(false)}
-            />
-            <motion.div
-              role="dialog"
-              aria-modal="true"
-              aria-label="Site menu"
-              initial={{ y: "-100%" }}
-              animate={{ y: 0 }}
-              exit={{ y: "-100%" }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="force-light relative mx-4 mt-4 rounded-[28px] bg-[var(--color-cream)] p-6 border border-[var(--color-border)]"
-            >
-              <div className="flex items-center justify-between mb-6">
-                <span className="display text-2xl">menu</span>
-                <button
-                  onClick={() => setOpen(false)}
-                  aria-label="Close menu"
-                  className="grid h-10 w-10 place-items-center rounded-full bg-[var(--color-plum)] text-[var(--color-cream)]"
-                >
-                  <X className="size-4" />
-                </button>
+      {open && (
+        <div
+          ref={panel}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Site menu"
+          className="fixed inset-0 z-[60] bg-[#D4FF3A] text-[#0A0A0A] flex flex-col p-6"
+        >
+          <div className="flex items-center justify-between">
+            <span className="display text-2xl">Elkfrawy.</span>
+            <button onClick={() => setOpen(false)} aria-label="Close menu" className="grid h-11 w-11 place-items-center rounded-lg bg-[#0A0A0A] text-[#D4FF3A]">
+              <X className="size-5" />
+            </button>
+          </div>
+          <nav className="mt-10 flex flex-col">
+            {links.map((l, i) => (
+              <div key={l.href} className="overflow-hidden border-b border-black/15">
+                <a data-item href={l.href} onClick={() => setOpen(false)} className="display flex items-baseline justify-between py-3 text-6xl">
+                  {l.label}
+                  <span className="mono text-black/50">0{i + 1}</span>
+                </a>
               </div>
-              <nav className="flex flex-col divide-y divide-[var(--color-border)]">
-                {links.map((l, i) => (
-                  <motion.a
-                    key={l.href}
-                    href={l.href}
-                    onClick={() => setOpen(false)}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.05 + i * 0.05 }}
-                    className="display text-4xl py-4 flex items-baseline justify-between"
-                  >
-                    <span>{l.label}</span>
-                    <span className="mono text-[var(--color-fg-muted)]">
-                      0{i + 1}
-                    </span>
-                  </motion.a>
-                ))}
-              </nav>
-              <p className="hand text-2xl text-[var(--color-fg)] mt-6 -rotate-1">
-                info@ahmedelkfrawy.com
-              </p>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            ))}
+          </nav>
+          <p className="hand mt-auto text-2xl !text-[#0A0A0A] -rotate-2">{EMAIL}</p>
+        </div>
+      )}
     </>
   );
 }

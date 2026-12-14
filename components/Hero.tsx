@@ -1,157 +1,176 @@
 "use client";
 
-import { motion } from "motion/react";
+import { useRef } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowDown, ArrowUpRight, Download, MapPin } from "lucide-react";
+import { ArrowDown, Download } from "lucide-react";
 import Magnet from "./Magnet";
+import Smiley from "./anim/Smiley";
+import { gsap, SplitText, useGSAP, whenIntroDone } from "@/lib/gsap";
 import { BOOKING_URL, CV_URL, LOCATION_LINE, TITLE } from "@/lib/site";
 
-// Real work instead of decoration: the mtnPayment installment picker on mobile.
-const HERO_SCREEN = {
-  src: "/projects/mtn-payment/mobile-plan.jpg",
-  alt: "mtnPayment mobile checkout: choosing a 1, 2 or 3-month installment plan",
-  href: "/projects/mtn-payment",
-  label: "mtnPayment & MTN Wallet",
-  caption: "Installment checkout · fintech · live",
-};
+const BARS = [3,1,4,2,1,3,1,5,2,1,3,1,4,2,1,3,2,1,4,1,3,2,1,5,1,3,2,3];
 
 export default function Hero() {
+  const root = useRef<HTMLElement>(null);
+
+  useGSAP(() => {
+    const q = gsap.utils.selector(root);
+    const mm = gsap.matchMedia();
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.set(q("[data-hide]"), { visibility: "visible" });
+      const split = SplitText.create(q("[data-headline]"), { type: "lines,chars", mask: "lines" });
+      const num = q("[data-count]")[0] as HTMLElement;
+      const counter = { v: 0 };
+
+      const tl = gsap.timeline({ paused: true, defaults: { ease: "power4.out" } });
+      tl.from(q("[data-status] > *"), { y: 20, autoAlpha: 0, stagger: 0.08, duration: 0.6 })
+        .from(q("[data-eyebrow]"), { x: -30, autoAlpha: 0, duration: 0.6 }, "<0.1")
+        .from(split.chars, { yPercent: 120, rotate: 8, stagger: 0.018, duration: 0.9 }, "<0.1")
+        .fromTo(q("[data-marker]"), { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.9, ease: "power2.inOut" }, "-=0.45")
+        .from(q("[data-underline] path"), { drawSVG: "0%", duration: 0.8, ease: "power2.inOut" }, "-=0.35")
+        .from(q("[data-sub], [data-ctas] > *, [data-badge]"), { y: 26, autoAlpha: 0, stagger: 0.07, duration: 0.7, ease: "power3.out" }, "-=0.6")
+        .fromTo(q("[data-portrait]"), { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", duration: 1.2, ease: "expo.inOut" }, 0.25)
+        .from(q("[data-portrait] img"), { scale: 1.35, duration: 1.6, ease: "expo.out" }, "<0.2")
+        .from(q("[data-note]"), { autoAlpha: 0, rotate: -20, scale: 0.6, duration: 0.7, ease: "back.out(2)" }, "-=0.6")
+        .from(q("[data-proof]"), { y: -260, rotate: 25, autoAlpha: 0, duration: 1.1, ease: "bounce.out" }, "-=0.9")
+        .to(counter, { v: 40, duration: 1.2, ease: "power2.out", onUpdate: () => { num.textContent = String(Math.round(counter.v)); } }, "-=0.5")
+        .from(q("[data-bar]"), { scaleY: 0, transformOrigin: "50% 100%", stagger: 0.015, duration: 0.3 }, "-=0.9")
+        .from(q("[data-smiley]"), { scale: 0, rotate: -90, duration: 0.9, ease: "back.out(2.2)" }, "-=0.8")
+        .from(q("[data-scroll]"), { autoAlpha: 0, y: -10, duration: 0.5 }, "-=0.4");
+      whenIntroDone(() => tl.play());
+
+      // Scroll: parallax layers drift at different speeds as the hero leaves
+      const st = { trigger: root.current, start: "top top", end: "bottom top", scrub: true };
+      gsap.to(q("[data-portrait]"), { yPercent: 18, ease: "none", scrollTrigger: st });
+      gsap.to(q("[data-proof]"), { yPercent: -60, rotate: -14, ease: "none", scrollTrigger: st });
+      gsap.to(q("[data-smiley]"), { yPercent: -120, rotate: 40, ease: "none", scrollTrigger: st });
+      gsap.to(q("[data-copy]"), { yPercent: -10, autoAlpha: 0.2, ease: "none", scrollTrigger: { ...st, start: "30% top" } });
+      gsap.to(q("[data-scroll] svg"), { y: 6, repeat: -1, yoyo: true, duration: 0.8, ease: "sine.inOut" });
+
+      // Proof card tilts toward the pointer
+      const card = q("[data-proof]")[0] as HTMLElement;
+      const rx = gsap.quickTo(card, "rotationY", { duration: 0.6 });
+      const ry = gsap.quickTo(card, "rotationX", { duration: 0.6 });
+      const onMove = (e: PointerEvent) => {
+        const r = card.getBoundingClientRect();
+        rx(((e.clientX - (r.left + r.width / 2)) / r.width) * 18);
+        ry(-((e.clientY - (r.top + r.height / 2)) / r.height) * 18);
+      };
+      const reset = () => { rx(0); ry(0); };
+      card.addEventListener("pointermove", onMove);
+      card.addEventListener("pointerleave", reset);
+      return () => { split.revert(); card.removeEventListener("pointermove", onMove); card.removeEventListener("pointerleave", reset); };
+    });
+    mm.add("(prefers-reduced-motion: reduce)", () => { gsap.set(q("[data-hide]"), { visibility: "visible" }); });
+  }, { scope: root });
+
   return (
-    <section
-      id="top"
-      className="relative overflow-hidden px-5 md:px-8 pt-24 md:pt-28 pb-12 md:pb-16"
-    >
-      {/* Status row */}
-      <div className="mx-auto mb-6 flex max-w-[1400px] flex-wrap items-center gap-x-4 gap-y-2 text-[var(--color-fg-muted)]">
-        <div className="mono flex items-center gap-2">
-          <span className="relative flex h-2.5 w-2.5">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60" />
-            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
-          </span>
-          Available for work
-        </div>
-        <div className="mono flex items-center gap-2">
-          <MapPin className="size-3" /> {LOCATION_LINE}
-        </div>
-      </div>
-
-      <div className="mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-10 lg:grid-cols-12">
-        {/* Left: type */}
-        <div className="lg:col-span-7">
-          <p className="mono text-[var(--color-fg-muted)] mb-4">
-            {TITLE} · Portfolio 2026
-          </p>
-          <h1 className="display text-[clamp(2.75rem,7.5vw,7rem)] leading-[1.04]">
-            I design{" "}
-            <span className="italic">digital</span>{" "}
-            experiences that{" "}
-            <span className="whitespace-nowrap">
-            <span className="relative inline-block">
-              <span className="relative z-10">sell</span>
-              <svg
-                className="absolute -bottom-1 left-0 h-3 w-full"
-                viewBox="0 0 200 12"
-                preserveAspectRatio="none"
-                aria-hidden
-              >
-                <path
-                  d="M2 8 Q 50 2 100 6 T 198 6"
-                  stroke="#F5B841"
-                  strokeWidth="6"
-                  fill="none"
-                  strokeLinecap="round"
-                />
-              </svg>
+    <section ref={root} id="top" className="relative overflow-hidden px-5 md:px-8 pt-28 md:pt-32 pb-14 md:pb-20">
+      <div className="mx-auto max-w-[1400px]">
+        <div data-status data-hide className="mono mb-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-[var(--color-fg-muted)]">
+          <span className="flex items-center gap-2">
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#D4FF3A] opacity-70" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#D4FF3A]" />
             </span>
-            ,</span> heal, and teach.
-          </h1>
+            Available for work
+          </span>
+          <span>{LOCATION_LINE}</span>
+        </div>
 
-          <p className="mt-6 max-w-xl text-base md:text-lg text-[var(--color-fg-muted)] leading-relaxed">
-            I&rsquo;m <span className="text-[var(--color-fg)] font-medium">Ahmed Elkfrawy</span>,
-            a product designer with 5 years of shipping Arabic-first and
-            bilingual products across e-commerce, fintech, healthcare and
-            education. Most recently, I helped a platform at{" "}
-            <span className="text-[var(--color-fg)] font-medium">Roma MPH</span>{" "}
-            grow sales by{" "}
-            <span className="text-[var(--color-fg)] font-medium">over 40%</span>{" "}
-            in Q1 2026.
-          </p>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-start">
+          {/* Copy */}
+          <div data-copy className="lg:col-span-7 relative z-10">
+            <p data-eyebrow data-hide className="hand text-xl md:text-2xl -rotate-2 mb-3">{TITLE} →</p>
+            <h1 data-headline data-hide className="display distress text-[clamp(3.6rem,10.5vw,9.6rem)]">
+              I design products that <span className="lime">sell,</span>
+            </h1>
+            <div className="relative mt-1 inline-block">
+              <p data-marker data-hide className="hand text-[clamp(2.4rem,5.5vw,4.6rem)] leading-none -rotate-3">
+                heal &amp; teach.
+              </p>
+              <svg data-underline viewBox="0 0 430 24" className="mt-1 block w-[min(430px,80vw)]" aria-hidden>
+                <path d="M4 16 C80 6 160 20 240 10 S380 8 426 12" stroke="#D4FF3A" strokeWidth="7" fill="none" strokeLinecap="round" />
+              </svg>
+            </div>
 
-          <div className="mt-7 flex flex-wrap items-center gap-3">
-            <Magnet>
-              <a href="#work" className="btn-pill btn-primary">
-                See selected work <span aria-hidden>→</span>
-              </a>
-            </Magnet>
-            <Magnet>
-              <a href={CV_URL} download className="btn-pill btn-ghost">
-                <Download className="size-4" aria-hidden /> Download CV
-              </a>
-            </Magnet>
-            {BOOKING_URL && (
-              <a
-                href={BOOKING_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="link-underline text-sm text-[var(--color-fg)]"
-              >
-                Book an intro call ↗
-              </a>
-            )}
+            <p data-sub data-hide className="mt-7 max-w-xl text-base md:text-lg leading-relaxed text-[var(--color-fg-muted)]">
+              I&rsquo;m <b className="text-[var(--color-fg)] font-semibold">Ahmed Elkfrawy</b>, a product designer with 5 years of shipping
+              Arabic-first and bilingual products across e-commerce, fintech, healthcare and education. Most recently, I helped a
+              platform at <b className="text-[var(--color-fg)] font-semibold">Roma MPH</b> grow sales by{" "}
+              <b className="lime">over 40%</b> in Q1 2026.
+            </p>
+
+            <div data-ctas className="mt-8 flex flex-wrap items-center gap-3">
+              <Magnet><a href="#work" className="btn btn-lime" data-hide>See selected work <span aria-hidden>→</span></a></Magnet>
+              <Magnet><a href={CV_URL} download className="btn btn-out" data-hide><Download className="size-4" aria-hidden /> Download CV</a></Magnet>
+              {BOOKING_URL && (
+                <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="link-underline text-sm" data-hide>Book an intro call ↗</a>
+              )}
+            </div>
+
+            <ul className="mt-10 flex flex-wrap gap-y-4">
+              {[
+                { t: "5 years\nshipping", d: "M4 24 L8 8 L16 16 L24 8 L28 24 Z" },
+                { t: "Arabic-first\n& RTL", d: "M16 4a12 12 0 1 0 0.01 0M4 16h24M16 4c5 4 5 20 0 24M16 4c-5 4-5 20 0 24" },
+                { t: "Shipped to\napp stores", d: "M18 3 L7 18 h8 l-2 11 L25 13 h-8 z" },
+              ].map((b, i) => (
+                <li key={i} data-badge data-hide className={`px-6 ${i ? "border-l border-white/15" : "pl-0"}`}>
+                  <svg viewBox="0 0 32 32" className="h-7 w-7 fill-none stroke-[var(--color-fg)] stroke-[1.6]" aria-hidden><path d={b.d} /></svg>
+                  <p className="mt-2 whitespace-pre-line text-[11px] font-bold uppercase tracking-[0.1em]">{b.t}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Art */}
+          <div className="lg:col-span-5 relative min-h-[520px] md:min-h-[620px] [perspective:900px]">
+            <div data-portrait data-hide className="absolute right-0 top-0 h-[480px] md:h-[600px] w-[82%] md:w-[88%] overflow-hidden rounded-2xl">
+              <Image
+                src="/ahmed.jpg"
+                alt="Ahmed Elkfrawy"
+                fill
+                priority
+                sizes="(min-width: 1024px) 40vw, 90vw"
+                className="object-cover grayscale contrast-[1.3] brightness-90"
+              />
+              <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#0A0A0A]" />
+            </div>
+
+            <p data-note data-hide className="hand absolute right-4 top-6 rotate-[-6deg] text-lg md:text-2xl !text-[#F2F2EE] text-right leading-tight">
+              no dark patterns.<br />just good UX.
+            </p>
+
+            <div
+              data-proof
+              data-hide
+              data-cursor-label="Proof"
+              className="torn-top absolute left-0 md:-left-6 top-[300px] md:top-[300px] w-[270px] md:w-[300px] -rotate-[5deg] bg-[#D4FF3A] text-[#0A0A0A] px-6 pt-7 pb-6 shadow-[0_30px_70px_rgba(0,0,0,.65)] [transform-style:preserve-3d]"
+            >
+              <p className="font-[family-name:var(--font-hand)] text-lg -rotate-2">the proof →</p>
+              <p className="display text-[84px] md:text-[96px] mt-1">+<span data-count>40</span>%</p>
+              <p className="mt-1 text-sm font-bold leading-snug">Sales growth in Q1 2026<br />on a Roma MPH platform</p>
+              <div className="my-4 border-t-2 border-dashed border-black/40" />
+              <div className="flex gap-6">
+                <div><p className="display text-4xl">30%</p><p className="font-[family-name:var(--font-mono)] text-[10px] font-bold tracking-[0.1em]">SALES · MTN</p></div>
+                <div><p className="display text-4xl">94%</p><p className="font-[family-name:var(--font-mono)] text-[10px] font-bold tracking-[0.1em]">SATISFACTION · MTN</p></div>
+              </div>
+              <div className="mt-4 flex h-6 items-end gap-[2px]" aria-hidden>
+                {BARS.map((w, i) => <span key={i} data-bar className="block h-full bg-[#0A0A0A]" style={{ width: w }} />)}
+              </div>
+            </div>
+
+            <div data-smiley data-hide className="absolute -bottom-2 right-0 md:right-2">
+              <Smiley size={130} />
+            </div>
           </div>
         </div>
 
-        {/* Right: a real shipped screen */}
-        <div className="relative lg:col-span-5">
-          <Link
-            href={HERO_SCREEN.href}
-            data-cursor="hover"
-            className="group relative block overflow-hidden rounded-[40px] bg-[#0F2A1C] px-8 pt-28 pb-0 md:px-14 md:pt-28"
-            aria-label={`Open the ${HERO_SCREEN.label} case study`}
-          >
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-              className="relative mx-auto w-[62%] max-w-[260px] translate-y-6 transition-transform duration-500 group-hover:translate-y-2"
-            >
-              <div
-                className="relative w-full overflow-hidden rounded-[34px] border-[6px] border-[#EAF6EF] bg-[#F8FAFC] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)]"
-                style={{ aspectRatio: "340 / 876" }}
-              >
-                <Image
-                  src={HERO_SCREEN.src}
-                  alt={HERO_SCREEN.alt}
-                  fill
-                  priority
-                  sizes="260px"
-                  className="object-cover object-top"
-                />
-              </div>
-            </motion.div>
-
-            {/* Caption chip */}
-            <div className="absolute left-5 top-5 md:left-6 md:top-6 flex flex-col gap-1 rounded-2xl bg-[#EAF6EF]/95 px-4 py-3 text-[#0F2A1C] backdrop-blur">
-              <span className="display text-lg leading-none">{HERO_SCREEN.label}</span>
-              <span className="mono text-[11px] opacity-80">{HERO_SCREEN.caption}</span>
-            </div>
-            <span className="absolute right-5 top-5 md:right-6 md:top-6 grid h-10 w-10 place-items-center rounded-full bg-[#2BC275] text-[#0F2A1C] transition-transform duration-300 group-hover:rotate-45">
-              <ArrowUpRight className="size-4" />
-            </span>
-          </Link>
+        <div data-scroll data-hide className="mono mt-10 flex items-center gap-2 text-[var(--color-fg-subtle)]">
+          <ArrowDown className="size-4" /> scroll
         </div>
       </div>
-
-      {/* Scroll cue */}
-      <motion.div
-        className="mx-auto mt-10 flex max-w-[1400px] items-center gap-2 text-[var(--color-fg-muted)]"
-        animate={{ y: [0, 6, 0] }}
-        transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-      >
-        <ArrowDown className="size-4" />
-        <span className="mono">scroll</span>
-      </motion.div>
     </section>
   );
 }

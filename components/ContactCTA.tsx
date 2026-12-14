@@ -1,20 +1,14 @@
 "use client";
 
-import { motion } from "motion/react";
-import { useState } from "react";
-import { Copy, Check, Mail, Phone, Linkedin, MapPin, Download } from "lucide-react";
+import { useRef, useState } from "react";
+import { Copy, Check, Download, Linkedin, Phone } from "lucide-react";
 import ContactForm from "./ContactForm";
-import {
-  BOOKING_URL,
-  CV_URL,
-  EMAIL,
-  LINKEDIN,
-  LOCATION_LINE,
-  PHONE,
-  PHONE_DISPLAY,
-} from "@/lib/site";
+import Magnet from "./Magnet";
+import { gsap, SplitText, useGSAP } from "@/lib/gsap";
+import { BOOKING_URL, CV_URL, EMAIL, LINKEDIN, LOCATION_LINE, PHONE, PHONE_DISPLAY } from "@/lib/site";
 
 export default function ContactCTA() {
+  const root = useRef<HTMLElement>(null);
   const [copied, setCopied] = useState(false);
 
   const copy = async () => {
@@ -25,169 +19,60 @@ export default function ContactCTA() {
     } catch {}
   };
 
+  useGSAP(() => {
+    const q = gsap.utils.selector(root);
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.set(q("[data-hide]"), { visibility: "visible" });
+      const split = SplitText.create(q("[data-big]"), { type: "lines,chars", mask: "lines" });
+      const tl = gsap.timeline({ scrollTrigger: { trigger: root.current, start: "top 70%", once: true } });
+      tl.fromTo(q("[data-panel]"), { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: 1.2, ease: "expo.inOut" })
+        .from(split.chars, { yPercent: 120, rotate: 10, stagger: 0.025, duration: 0.9, ease: "power4.out" }, "-=0.7")
+        .from(q("[data-in]"), { y: 30, autoAlpha: 0, stagger: 0.08, duration: 0.7 }, "-=0.5");
+      // The big email scrambles on hover
+      const mail = q("[data-mail]")[0] as HTMLElement;
+      const onEnter = () => gsap.to(mail, { duration: 0.8, scrambleText: { text: EMAIL, chars: "ELKFRAWY01", speed: 0.5 } });
+      mail.addEventListener("pointerenter", onEnter);
+      return () => { split.revert(); mail.removeEventListener("pointerenter", onEnter); };
+    });
+    mm.add("(prefers-reduced-motion: reduce)", () => { gsap.set(q("[data-hide]"), { visibility: "visible" }); });
+  }, { scope: root });
+
   return (
-    <section
-      id="contact"
-      className="relative overflow-hidden border-t border-[var(--color-border)] bg-[var(--color-ochre)] text-[var(--color-plum)]"
-    >
-      {/* floating paper plane */}
-      <motion.svg
-        className="absolute top-12 right-8 md:right-24 size-20 md:size-28 opacity-90"
-        viewBox="0 0 64 64"
-        initial={{ y: 0, rotate: -8 }}
-        animate={{ y: [0, -12, 0], rotate: [-8, -2, -8] }}
-        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-      >
-        <path
-          d="M4 32 L60 6 L44 58 L32 38 Z"
-          fill="#2B1B3D"
-          stroke="#2B1B3D"
-          strokeWidth="2"
-          strokeLinejoin="round"
-        />
-        <path d="M32 38 L60 6" stroke="#FBF7F0" strokeWidth="2" />
-      </motion.svg>
+    <section ref={root} id="contact" className="relative px-5 md:px-8 pb-24">
+      <div data-panel className="mx-auto max-w-[1400px] overflow-hidden rounded-2xl bg-[#D4FF3A] text-[#0A0A0A]">
+        <div className="grid grid-cols-1 lg:grid-cols-12">
+          <div className="lg:col-span-7 p-7 md:p-14">
+            <p data-in className="font-[family-name:var(--font-hand)] text-xl md:text-2xl -rotate-2">{LOCATION_LINE.replace("Cairo, Egypt · ", "")}</p>
+            <h2 data-big data-hide className="display text-[clamp(3.6rem,9vw,8.5rem)] mt-2">Let&rsquo;s build something.</h2>
 
-      <div className="mx-auto max-w-[1400px] px-5 md:px-8 py-28 md:py-40">
-        <p className="mono mb-6">the contact · chapter final</p>
-        <h2 className="display text-[clamp(3.5rem,11vw,12rem)] mb-4">
-          Let&rsquo;s make <span className="italic">something</span>.
-        </h2>
-        <p className="hand text-3xl md:text-4xl -rotate-2 mb-14">
-          say hi — I reply fast ↓
-        </p>
-
-        {/* CV + optional booking */}
-        <div className="flex flex-wrap items-center gap-3 mb-12">
-          <a
-            href={CV_URL}
-            download
-            data-cursor="hover"
-            className="inline-flex items-center gap-2 rounded-full bg-[var(--color-plum)] px-6 py-3 text-[var(--color-cream)] font-medium transition-opacity hover:opacity-90"
-          >
-            <Download className="size-4" aria-hidden />
-            Download CV (PDF)
-          </a>
-          {BOOKING_URL && (
-            <a
-              href={BOOKING_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-cursor="hover"
-              className="inline-flex items-center gap-2 rounded-full border-2 border-[var(--color-plum)] px-6 py-3 font-medium"
+            <button
+              data-in
+              onClick={copy}
+              data-cursor-label={copied ? "Copied" : "Copy"}
+              className="group mt-8 flex items-center gap-4 text-left"
             >
-              Book an intro call ↗
-            </a>
-          )}
-        </div>
-
-        {/* Message form */}
-        <div className="max-w-4xl mb-8">
-          <ContactForm />
-        </div>
-
-        {/* Divider */}
-        <div className="flex items-center gap-4 max-w-4xl mb-8">
-          <span className="h-px flex-1 bg-[var(--color-plum)]/20" />
-          <span className="mono opacity-60">or reach me directly</span>
-          <span className="h-px flex-1 bg-[var(--color-plum)]/20" />
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl">
-          {/* Email */}
-          <button
-            onClick={copy}
-            data-cursor="hover"
-            className="group relative flex items-center justify-between rounded-[28px] border-2 border-[var(--color-plum)] bg-[var(--color-cream)]/70 p-6 md:p-7 text-left transition-all hover:bg-[var(--color-plum)] hover:text-[var(--color-cream)]"
-          >
-            <div className="flex items-center gap-4">
-              <span className="grid h-12 w-12 place-items-center rounded-full bg-[var(--color-plum)] text-[var(--color-cream)] group-hover:bg-[var(--color-ochre)] group-hover:text-[var(--color-plum)]">
-                <Mail className="size-5" />
+              <span data-mail className="display text-[clamp(1.6rem,3.6vw,3rem)] break-all">{EMAIL}</span>
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-[#0A0A0A] text-[#D4FF3A]">
+                {copied ? <Check className="size-5" /> : <Copy className="size-5" />}
               </span>
-              <div>
-                <div className="mono opacity-70 mb-1">email</div>
-                <div className="display text-xl md:text-2xl">{EMAIL}</div>
-              </div>
-            </div>
-            <span aria-live="polite" className="mono flex items-center gap-2">
-              {copied ? (
-                <>
-                  <Check className="size-4" /> copied
-                </>
-              ) : (
-                <>
-                  <Copy className="size-4" /> copy
-                </>
-              )}
-            </span>
-          </button>
+            </button>
 
-          {/* Phone */}
-          <a
-            href={`tel:${PHONE}`}
-            data-cursor="hover"
-            className="group flex items-center justify-between rounded-[28px] border-2 border-[var(--color-plum)] bg-[var(--color-cream)]/70 p-6 md:p-7 transition-all hover:bg-[var(--color-plum)] hover:text-[var(--color-cream)]"
-          >
-            <div className="flex items-center gap-4">
-              <span className="grid h-12 w-12 place-items-center rounded-full bg-[var(--color-plum)] text-[var(--color-cream)] group-hover:bg-[var(--color-ochre)] group-hover:text-[var(--color-plum)]">
-                <Phone className="size-5" />
-              </span>
-              <div>
-                <div className="mono opacity-70 mb-1">phone</div>
-                <div className="display text-xl md:text-2xl">
-                  {PHONE_DISPLAY}
-                </div>
-              </div>
+            <div data-in className="mt-6 flex flex-wrap gap-x-6 gap-y-3 font-bold">
+              <a href={`tel:${PHONE}`} className="inline-flex items-center gap-2 link-underline"><Phone className="size-4" />{PHONE_DISPLAY}</a>
+              <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 link-underline"><Linkedin className="size-4" />/in/ahmedelkfrawy</a>
             </div>
-            <span className="mono opacity-70">tap to call →</span>
-          </a>
 
-          {/* LinkedIn */}
-          <a
-            href={LINKEDIN}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-cursor="hover"
-            className="group flex items-center justify-between rounded-[28px] border-2 border-[var(--color-plum)] bg-[var(--color-cream)]/70 p-6 md:p-7 transition-all hover:bg-[var(--color-plum)] hover:text-[var(--color-cream)]"
-          >
-            <div className="flex items-center gap-4">
-              <span className="grid h-12 w-12 place-items-center rounded-full bg-[var(--color-plum)] text-[var(--color-cream)] group-hover:bg-[var(--color-ochre)] group-hover:text-[var(--color-plum)]">
-                <Linkedin className="size-5" />
-              </span>
-              <div>
-                <div className="mono opacity-70 mb-1">linkedin</div>
-                <div className="display text-xl md:text-2xl">
-                  /in/ahmedelkfrawy
-                </div>
-              </div>
+            <div data-in className="mt-8 flex flex-wrap gap-3">
+              <Magnet><a href={CV_URL} download className="btn btn-ink"><Download className="size-4" aria-hidden /> Download CV (PDF)</a></Magnet>
+              {BOOKING_URL && <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="btn btn-ink">Book an intro call ↗</a>}
             </div>
-            <span className="mono opacity-70">open ↗</span>
-          </a>
-
-          {/* Location */}
-          <div className="flex items-center justify-between rounded-[28px] border-2 border-[var(--color-plum)] bg-[var(--color-cream)]/70 p-6 md:p-7">
-            <div className="flex items-center gap-4">
-              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[var(--color-plum)] text-[var(--color-cream)]">
-                <MapPin className="size-5" />
-              </span>
-              <div>
-                <div className="mono opacity-70 mb-1">based in</div>
-                <div className="display text-lg md:text-xl leading-snug">
-                  {LOCATION_LINE}
-                </div>
-              </div>
-            </div>
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
-            </span>
+          </div>
+          <div className="lg:col-span-5 bg-[#0A0A0A] p-5 md:p-8 lg:m-3 lg:rounded-xl">
+            <p data-in className="mono text-[var(--color-fg-subtle)] mb-4">Or send a message · I reply within 24h</p>
+            <div data-in className="text-[var(--color-fg)]"><ContactForm /></div>
           </div>
         </div>
-
-        <p className="hand text-2xl md:text-3xl mt-14 rotate-1 opacity-80 max-w-2xl">
-          — I reply to every message within 24h, weekdays. No funnels, no bots,
-          just a person.
-        </p>
       </div>
     </section>
   );

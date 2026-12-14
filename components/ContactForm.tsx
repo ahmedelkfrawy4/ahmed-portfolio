@@ -72,9 +72,9 @@ export default function ContactForm() {
         role="status"
         initial={{ opacity: 0, scale: 0.96 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="flex flex-col items-start gap-3 rounded-[28px] border-2 border-[var(--color-plum)] bg-[var(--color-cream)]/70 p-8 md:p-10"
+        className="flex flex-col items-start gap-3 rounded-xl border border-[#D4FF3A] bg-[#141414] p-8 md:p-10"
       >
-        <span className="grid h-12 w-12 place-items-center rounded-full bg-[var(--color-plum)] text-[var(--color-ochre)]">
+        <span className="grid h-12 w-12 place-items-center rounded-lg bg-[#D4FF3A] text-[#0A0A0A]">
           <Check className="size-6" />
         </span>
         <h3 className="display text-3xl md:text-4xl">Message sent.</h3>
@@ -84,12 +84,12 @@ export default function ContactForm() {
   }
 
   const fieldClass =
-    "w-full rounded-2xl border-2 border-[var(--color-plum)]/40 bg-[var(--color-cream)]/60 px-4 py-3.5 text-[var(--color-plum)] placeholder:text-[var(--color-plum)]/45 transition-colors focus:border-[var(--color-plum)] focus:bg-[var(--color-cream)]";
+    "w-full rounded-lg border border-white/15 bg-[#0A0A0A] px-4 py-3.5 text-[var(--color-fg)] placeholder:text-white/35 transition-colors focus:border-[#D4FF3A]";
 
   return (
     <form
       onSubmit={onSubmit}
-      className="rounded-[28px] border-2 border-[var(--color-plum)] bg-[var(--color-cream)]/70 p-6 md:p-8"
+      className="rounded-xl border border-white/10 bg-[#141414] p-6 md:p-8"
     >
       {/* honeypot — hidden from humans, tempting to bots */}
       <input
@@ -103,7 +103,7 @@ export default function ContactForm() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
         <label className="block">
-          <span className="mono opacity-70 mb-2 block">your name</span>
+          <span className="mono text-[var(--color-fg-subtle)] mb-2 block">your name</span>
           <input
             name="name"
             type="text"
@@ -115,7 +115,7 @@ export default function ContactForm() {
           />
         </label>
         <label className="block">
-          <span className="mono opacity-70 mb-2 block">your email</span>
+          <span className="mono text-[var(--color-fg-subtle)] mb-2 block">your email</span>
           <input
             name="email"
             type="email"
@@ -130,7 +130,7 @@ export default function ContactForm() {
       </div>
 
       <label className="block mb-5">
-        <span className="mono opacity-70 mb-2 block">the message</span>
+        <span className="mono text-[var(--color-fg-subtle)] mb-2 block">the message</span>
         <textarea
           name="message"
           required
@@ -146,7 +146,7 @@ export default function ContactForm() {
           type="submit"
           disabled={status === "sending"}
           data-cursor="hover"
-          className="group inline-flex items-center gap-2.5 rounded-full bg-[var(--color-plum)] px-7 py-4 font-medium text-[var(--color-cream)] transition-all hover:bg-[var(--color-plum)]/90 hover:-translate-y-0.5 disabled:opacity-60"
+          className="btn btn-lime group disabled:opacity-60"
         >
           {status === "sending" ? (
             <>
@@ -161,7 +161,7 @@ export default function ContactForm() {
         </button>
 
         {status === "error" && (
-          <span role="alert" className="mono text-red-700/90">{error}</span>
+          <span role="alert" className="mono text-red-400">{error}</span>
         )}
       </div>
     </form>

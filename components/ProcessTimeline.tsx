@@ -83,7 +83,7 @@ export default function ProcessTimeline({
                   <p className="mono uppercase text-[10px] tracking-[0.22em] text-[var(--color-fg-muted)] mb-2">
                     Process · 0{i + 1}
                   </p>
-                  <p className="display text-lg md:text-[22px] leading-[1.3] text-[var(--color-fg)]">
+                  <p className="lead text-lg md:text-[20px] leading-[1.3] text-[var(--color-fg)]">
                     {step}
                   </p>
                 </div>

@@ -1,7 +1,9 @@
 "use client";
 
-import { motion } from "motion/react";
+import { useRef } from "react";
 import { Download } from "lucide-react";
+import { gsap, useGSAP } from "@/lib/gsap";
+import SplitReveal from "./anim/SplitReveal";
 import { CV_URL } from "@/lib/site";
 
 // Newest first. One line of result per stop, from the CV only.
@@ -56,51 +58,70 @@ const stops = [
   },
 ];
 
+const NOW = new Set(["Roma MPH", "Freelance"]);
+
+function highlight(text: string) {
+  return text.split(/(over 40%|30%|94%)/).map((part, i) =>
+    /^(over 40%|30%|94%)$/.test(part) ? <b key={i} className="lime font-semibold">{part}</b> : part,
+  );
+}
+
 export default function Process() {
+  const root = useRef<HTMLElement>(null);
+
+  useGSAP(() => {
+    const q = gsap.utils.selector(root);
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.fromTo(q("[data-progress]"), { scaleY: 0 }, {
+        scaleY: 1, ease: "none",
+        scrollTrigger: { trigger: q("[data-list]")[0], start: "top 70%", end: "bottom 60%", scrub: true },
+      });
+      q("[data-row]").forEach((row) => {
+        const when = row.querySelector("[data-when]") as HTMLElement;
+        const final = when.textContent || "";
+        const tl = gsap.timeline({ scrollTrigger: { trigger: row, start: "top 85%", once: true } });
+        tl.from(row, { autoAlpha: 0, x: -40, duration: 0.8, ease: "power4.out" })
+          .to(when, { duration: 0.9, scrambleText: { text: final, chars: "0123456789—", speed: 0.6 } }, 0)
+          .from(row.querySelector("[data-title]"), { yPercent: 110, duration: 0.7, ease: "power4.out" }, 0.1)
+          .fromTo(row.querySelector("[data-node]"), { scale: 0 }, { scale: 1, duration: 0.4, ease: "back.out(3)" }, 0.2);
+      });
+      gsap.to(q("[data-now]"), { opacity: 0.45, repeat: -1, yoyo: true, duration: 0.9, ease: "sine.inOut" });
+    });
+  }, { scope: root });
+
   return (
-    <section
-      id="experience"
-      className="relative border-t border-[var(--color-border)] px-5 md:px-8 py-20 md:py-28"
-    >
-      <div className="mx-auto max-w-[1400px] grid grid-cols-1 lg:grid-cols-12 gap-10">
-        <div className="lg:col-span-4">
-          <div className="lg:sticky lg:top-28">
-            <p className="mono text-[var(--color-fg-muted)] mb-3">experience · newest first</p>
-            <h2 className="display text-5xl md:text-7xl mb-6">
-              Experience<span className="italic">.</span>
-            </h2>
-            <p className="text-[var(--color-fg-muted)] max-w-sm mb-8">
-              5 years across e-commerce, fintech, healthcare and education.
-            </p>
-            <a href={CV_URL} download className="btn-pill btn-ghost">
-              <Download className="size-4" aria-hidden /> Download CV
-            </a>
+    <section ref={root} id="experience" className="relative px-5 md:px-8 py-24 md:py-32">
+      <div className="mx-auto max-w-[1400px]">
+        <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p className="mono text-[var(--color-fg-subtle)] mb-3">5 years · newest first</p>
+            <SplitReveal className="display distress text-[clamp(3.2rem,7vw,6.5rem)]">
+              Experience<span className="lime">.</span>
+            </SplitReveal>
           </div>
+          <a href={CV_URL} download className="btn btn-out"><Download className="size-4" aria-hidden /> Download CV</a>
         </div>
 
-        <ol className="lg:col-span-8 relative border-l-2 border-[var(--color-border)] ml-1.5">
-          {stops.map((s, i) => (
-            <motion.li
+        <ol data-list className="relative border-t border-white/10">
+          <span className="absolute left-0 top-0 bottom-0 w-[2px] bg-white/10 hidden md:block" aria-hidden>
+            <span data-progress className="absolute inset-0 origin-top bg-[#D4FF3A]" />
+          </span>
+          {stops.map((s) => (
+            <li
               key={s.where}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.5, delay: 0.04 * i, ease: [0.22, 1, 0.36, 1] }}
-              className="relative pl-8 md:pl-10 pb-10 last:pb-0"
+              data-row
+              className="group relative grid grid-cols-1 md:grid-cols-[200px_minmax(0,320px)_1fr_auto] gap-x-8 gap-y-2 border-b border-white/10 py-6 md:py-7 md:pl-10 transition-colors duration-300 hover:bg-white/[.03]"
             >
-              <span
-                aria-hidden
-                className={`absolute -left-[9px] top-1.5 h-4 w-4 rounded-full border-2 border-[var(--color-fg)] ${
-                  i === 0 ? "bg-[var(--color-acid)]" : "bg-[var(--color-bg)]"
-                }`}
-              />
-              <p className="mono text-[var(--color-fg-subtle)] mb-1">{s.when}</p>
-              <h3 className="display text-2xl md:text-3xl leading-tight">{s.where}</h3>
-              <p className="text-sm text-[var(--color-fg-muted)] mb-2">{s.role}</p>
-              <p className="text-base md:text-lg text-[var(--color-fg)] leading-relaxed max-w-2xl">
-                {s.result}
-              </p>
-            </motion.li>
+              <span data-node className="absolute left-[-6px] top-9 hidden md:block h-3.5 w-3.5 rounded-full border-2 border-[#D4FF3A] bg-[#0A0A0A] group-hover:bg-[#D4FF3A] transition-colors" aria-hidden />
+              <span data-when className="mono text-[#D4FF3A] pt-2">{s.when}</span>
+              <div>
+                <div className="overflow-hidden"><h3 data-title className="display text-3xl md:text-[34px]">{s.where}</h3></div>
+                <p className="mt-1.5 text-[13px] text-[var(--color-fg-subtle)]">{s.role}</p>
+              </div>
+              <p className="text-base md:text-[17px] leading-relaxed text-[var(--color-fg-muted)] max-w-2xl">{highlight(s.result)}</p>
+              <span className="pt-1">{NOW.has(s.where) && <span data-now className="chip chip-solid">Now</span>}</span>
+            </li>
           ))}
         </ol>
       </div>

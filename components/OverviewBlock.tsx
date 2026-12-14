@@ -37,7 +37,7 @@ export default function OverviewBlock({
           Overview
         </p>
         {/* Lead sentence — bigger pull-quote */}
-        <p className="display text-2xl md:text-[34px] leading-[1.22] text-[var(--color-fg)] mb-6">
+        <p className="lead text-2xl md:text-[32px] leading-[1.22] text-[var(--color-fg)] mb-6">
           {lead}
         </p>
         {/* Rest of overview */}

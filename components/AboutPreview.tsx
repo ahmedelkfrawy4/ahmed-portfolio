@@ -1,146 +1,75 @@
 "use client";
 
-import { motion } from "motion/react";
+import { useRef } from "react";
 import Image from "next/image";
-import ScrollReveal from "./ScrollReveal";
+import { gsap, Draggable, useGSAP } from "@/lib/gsap";
+import SplitReveal from "./anim/SplitReveal";
 
-type Polaroid =
-  | {
-      type: "photo";
-      src: string;
-      alt: string;
-      caption: string;
-      r: number;
-      bg: string;
-    }
-  | {
-      type: "text";
-      label: string;
-      caption: string;
-      r: number;
-      bg: string;
-    };
-
-const polaroids: Polaroid[] = [
-  {
-    type: "photo",
-    src: "/ahmed.jpg",
-    alt: "Ahmed Elkfrawy",
-    caption: "the designer ✺",
-    r: -4,
-    bg: "#FBF7F0",
-  },
-  {
-    type: "text",
-    label: "Alexandria → Cairo",
-    caption: "currently here ✺",
-    r: 6,
-    bg: "#F5B841",
-  },
-  {
-    type: "text",
-    label: "Figma is home.",
-    caption: "tool of choice",
-    r: -3,
-    bg: "#FFD6C4",
-  },
-  {
-    type: "text",
-    label: "5 years · 5 teams · 4 sectors.",
-    caption: "track record",
-    r: 7,
-    bg: "#D4FF3A",
-  },
-];
-
-// Desktop scatter positions (top, left in px) — a loose 2×2 so no card
-// covers the one beneath it and every caption stays readable.
-const FAN = [
-  { t: 0, l: 0 },
-  { t: 60, l: 250 },
-  { t: 330, l: 30 },
-  { t: 390, l: 270 },
+const stickers = [
+  { id: "years", className: "right-0 top-8 rotate-[5deg] bg-[#D4FF3A] text-[#0A0A0A] w-[210px]", big: "5 yrs", small: "5 teams · 4 sectors" },
+  { id: "city", className: "right-4 top-[210px] -rotate-[4deg] bg-[#141414] border border-white/15 w-[220px]", big: "Alexandria → Cairo", small: "open to relocation", lime: true },
+  { id: "figma", className: "left-[22%] bottom-0 rotate-[3deg] bg-[#141414] border border-white/15", big: "Figma is home." },
 ];
 
 export default function AboutPreview() {
+  const root = useRef<HTMLElement>(null);
+
+  useGSAP(() => {
+    const q = gsap.utils.selector(root);
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const tl = gsap.timeline({ scrollTrigger: { trigger: q("[data-art]")[0], start: "top 75%", once: true } });
+      tl.fromTo(q("[data-photo]"), { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 1.1, ease: "expo.inOut" })
+        .from(q("[data-photo] img"), { scale: 1.3, duration: 1.4, ease: "expo.out" }, "<0.2")
+        .from(q("[data-sticker]"), {
+          x: () => gsap.utils.random(-200, 200), y: () => gsap.utils.random(-150, 150),
+          rotate: () => gsap.utils.random(-60, 60), scale: 0.4, autoAlpha: 0,
+          stagger: 0.12, duration: 1, ease: "back.out(1.6)",
+        }, "-=0.8");
+      gsap.to(q("[data-photo]"), {
+        yPercent: -8, ease: "none",
+        scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom top", scrub: true },
+      });
+    });
+    // Stickers can be thrown around (desktop)
+    mm.add("(hover: hover) and (pointer: fine)", () => {
+      const d = Draggable.create(q("[data-sticker]"), {
+        bounds: q("[data-art]")[0],
+        onPress() { gsap.to(this.target, { scale: 1.06, rotate: 0, zIndex: 20, duration: 0.2 }); },
+        onRelease() { gsap.to(this.target, { scale: 1, rotate: gsap.utils.random(-6, 6), duration: 0.5, ease: "back.out(3)" }); },
+      });
+      return () => d.forEach((x) => x.kill());
+    });
+  }, { scope: root });
+
   return (
-    <section
-      id="about"
-      className="relative overflow-hidden px-5 md:px-8 pt-24 md:pt-32 pb-16 md:pb-20 border-t border-[var(--color-border)]"
-    >
-      <div className="mx-auto max-w-[1400px] grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
-        {/* Narrative */}
+    <section ref={root} id="about" className="relative px-5 md:px-8 py-24 md:py-32">
+      <div className="mx-auto grid max-w-[1400px] grid-cols-1 lg:grid-cols-12 gap-14 items-center">
         <div className="lg:col-span-7">
-          <p className="mono text-[var(--color-fg-muted)] mb-4">
-            about · the operating system
-          </p>
-          <h2 className="display text-5xl md:text-7xl mb-8">
-            <ScrollReveal text="The quiet *translator* between users and teams." />
-          </h2>
-          <div className="space-y-5 text-lg md:text-xl text-[var(--color-fg-muted)] leading-relaxed max-w-2xl">
-            <p>
-              I&rsquo;m Ahmed, a product designer from Alexandria, now in Cairo.
-              I turn messy research into clear,{" "}
-              <span className="text-[var(--color-fg)]">Arabic-first interfaces</span>{" "}
-              that people trust, from checkouts and wallets to patient-feedback
-              tools. Different stakes, same job:{" "}
-              <span className="display italic text-[var(--color-fg)]">
-                ship the human-centred version
-              </span>
-              .
-            </p>
-          </div>
+          <p className="hand text-xl -rotate-2 mb-2">about</p>
+          <SplitReveal className="display distress text-[clamp(2.8rem,6vw,5.6rem)]">
+            The quiet translator between users <span className="lime">&amp; teams.</span>
+          </SplitReveal>
+          <SplitReveal as="p" type="lines" stagger={0.08} className="mt-8 max-w-2xl text-lg md:text-xl leading-relaxed text-[var(--color-fg-muted)]">
+            I&rsquo;m Ahmed, a product designer from Alexandria, now in Cairo. I turn messy research into clear, Arabic-first
+            interfaces that people trust, from checkouts and wallets to patient-feedback tools. Different stakes, same job:{" "}
+            <span className="hand text-xl md:text-2xl">ship the human-centred version.</span>
+          </SplitReveal>
         </div>
 
-        {/* Polaroids — stacked fan on desktop, scatter grid on mobile */}
-        <div className="relative lg:col-span-5 grid grid-cols-2 gap-4 sm:gap-5 lg:block lg:min-h-[680px]">
-          {polaroids.map((p, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 60, rotate: 0 }}
-              whileInView={{ opacity: 1, y: 0, rotate: p.r }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{
-                duration: 0.7,
-                delay: i * 0.12,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              whileHover={{ rotate: 0, scale: 1.04, zIndex: 20 }}
-              className="force-light paper relative w-full p-3 pb-8 rounded-md sm:p-4 sm:pb-10 lg:absolute lg:w-56 lg:top-[var(--pt)] lg:left-[var(--pl)]"
-              style={
-                {
-                  backgroundColor: p.bg,
-                  zIndex:
-                    polaroids.length - i + (p.type === "photo" ? 10 : 0),
-                  "--pt": `${FAN[i].t + 10}px`,
-                  "--pl": `${FAN[i].l + 10}px`,
-                } as React.CSSProperties
-              }
-              data-cursor="hover"
-            >
-              {p.type === "photo" ? (
-                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-sm bg-[var(--color-plum)]">
-                  <Image
-                    src={p.src}
-                    alt={p.alt}
-                    fill
-                    sizes="288px"
-                    className="object-cover"
-                    priority={i === 0}
-                  />
-                </div>
-              ) : (
-                <div className="aspect-[4/3] w-full rounded-sm bg-[var(--color-plum)]/90 grid place-items-center">
-                  <span className="display italic text-[var(--color-cream)] text-xl md:text-2xl text-center px-3 leading-tight">
-                    {p.label}
-                  </span>
-                </div>
-              )}
-              <p className="hand mt-3 text-xl text-[var(--color-fg)] text-center">
-                {p.caption}
+        <div data-art className="relative lg:col-span-5 h-[500px]">
+          <div data-photo className="absolute left-4 top-0 h-[400px] w-[300px] -rotate-[3deg] overflow-hidden rounded-xl border-[6px] border-[#F2F2EE]">
+            <Image src="/ahmed.jpg" alt="Ahmed Elkfrawy" fill sizes="300px" className="object-cover grayscale contrast-[1.3]" />
+          </div>
+          {stickers.map((s) => (
+            <div key={s.id} data-sticker data-cursor="drag" className={`absolute rounded-xl px-5 py-4 shadow-[0_20px_40px_rgba(0,0,0,.5)] ${s.className}`}>
+              <p className="display text-3xl md:text-4xl leading-none">
+                {s.lime ? <>Alexandria → <span className="lime">Cairo</span></> : s.id === "figma" ? <>Figma <span className="lime">is home.</span></> : s.big}
               </p>
-            </motion.div>
+              {s.small && <p className="mono mt-2 text-[10px] font-bold opacity-80">{s.small}</p>}
+            </div>
           ))}
+          <p className="hand absolute -left-2 bottom-24 hidden lg:block text-lg -rotate-12 !text-[var(--color-fg-subtle)]">drag us ↗</p>
         </div>
       </div>
     </section>

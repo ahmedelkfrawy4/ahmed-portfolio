@@ -1,7 +1,9 @@
 "use client";
 
-import { motion } from "motion/react";
-import { Linkedin, Quote } from "lucide-react";
+import { useRef } from "react";
+import { Linkedin } from "lucide-react";
+import { gsap, useGSAP } from "@/lib/gsap";
+import SplitReveal from "./anim/SplitReveal";
 
 type Praise = {
   name: string;
@@ -78,78 +80,75 @@ const praise: Praise[] = [
 ];
 
 export default function Testimonials() {
-  return (
-    <section
-      id="praise"
-      className="relative overflow-hidden border-t border-[var(--color-border)] bg-[var(--color-plum)] text-[var(--color-cream)]"
-    >
-      {/* Testimonials wall — real LinkedIn recommendations */}
-      <div className="px-5 md:px-8 py-20 md:py-28">
-        <div className="mx-auto max-w-[1400px]">
-          <div className="flex flex-wrap items-end justify-between gap-6 mb-12 md:mb-16">
-            <div>
-              <p className="mono text-[var(--color-ochre)] mb-4">
-                the words · people I&rsquo;ve worked with
-              </p>
-              <h2 className="display text-5xl md:text-7xl max-w-3xl">
-                What teammates <span className="italic">say</span>.
-              </h2>
-            </div>
-            <p className="max-w-xs text-[var(--color-cream)]/70">
-              Engineers, a manager, and cross-team partners on what it&rsquo;s
-              like to build with me. Every name links to LinkedIn.
-            </p>
-          </div>
+  const root = useRef<HTMLElement>(null);
+  // Three columns that drift at different speeds on desktop.
+  const cols = [0, 1, 2].map((c) => praise.filter((_, i) => i % 3 === c));
 
-          <div className="columns-1 md:columns-2 lg:columns-3 gap-5">
-            {praise.map((p, i) => (
-              <motion.figure
-                key={p.name}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{
-                  duration: 0.6,
-                  delay: (i % 3) * 0.08,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="break-inside-avoid mb-5 rounded-[24px] border border-[var(--color-cream)]/15 bg-[#3A2554]/50 p-6 md:p-7"
-              >
-                <Quote
-                  className="size-6 mb-3"
-                  style={{ color: p.accent }}
-                  aria-hidden
-                />
-                <blockquote className="text-[15px] md:text-base leading-relaxed text-[var(--color-cream)]/90">
-                  {p.quote}
-                </blockquote>
-                <figcaption className="mt-5 pt-4 border-t border-[var(--color-cream)]/10 flex items-center gap-3">
-                  <span
-                    className="grid h-10 w-10 shrink-0 place-items-center rounded-full display text-sm"
-                    style={{ backgroundColor: p.accent, color: "#2B1B3D" }}
-                    aria-hidden
-                  >
-                    {p.initials}
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <a
-                      href={p.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      data-cursor="hover"
-                      className="link-underline display text-lg leading-tight inline-flex items-center gap-1.5"
-                    >
-                      {p.name}
-                      <Linkedin className="size-3.5 opacity-70" />
-                    </a>
-                    <span className="block text-xs text-[var(--color-cream)]/70 mt-0.5">
-                      {p.role} · {p.relation}
-                    </span>
-                  </span>
-                </figcaption>
-              </motion.figure>
-            ))}
+  useGSAP(() => {
+    const q = gsap.utils.selector(root);
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.from(q("[data-quote]"), {
+        y: 70, autoAlpha: 0, rotate: () => gsap.utils.random(-4, 4), stagger: 0.12, duration: 1, ease: "power4.out",
+        scrollTrigger: { trigger: q("[data-grid]")[0], start: "top 80%", once: true },
+      });
+      gsap.from(q("[data-mark]"), {
+        scale: 0, rotate: -45, stagger: 0.12, duration: 0.6, ease: "back.out(3)", delay: 0.3,
+        scrollTrigger: { trigger: q("[data-grid]")[0], start: "top 80%", once: true },
+      });
+    });
+    mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
+      [-60, 40, -30].forEach((y, i) => {
+        gsap.fromTo(q(`[data-col="${i}"]`), { y: -y }, {
+          y, ease: "none",
+          scrollTrigger: { trigger: q("[data-grid]")[0], start: "top bottom", end: "bottom top", scrub: true },
+        });
+      });
+    });
+  }, { scope: root });
+
+  return (
+    <section ref={root} id="praise" className="relative px-5 md:px-8 py-24 md:py-32 overflow-hidden">
+      <div className="mx-auto max-w-[1400px]">
+        <div className="mb-12 md:mb-16 flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p className="hand text-xl -rotate-2 mb-2">people I&rsquo;ve shipped with</p>
+            <SplitReveal className="display distress text-[clamp(3rem,6.5vw,6rem)]">
+              What teammates <span className="lime">say.</span>
+            </SplitReveal>
           </div>
+          <p className="max-w-xs text-[var(--color-fg-muted)]">
+            A manager, engineers and cross-team partners. Every name links to LinkedIn.
+          </p>
+        </div>
+
+        <div data-grid className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-start">
+          {cols.map((col, c) => (
+            <div key={c} data-col={c} className="flex flex-col gap-5 md:contents lg:flex">
+              {col.map((p) => {
+                const first = p.name === "Amr Ayad";
+                return (
+                  <figure
+                    key={p.name}
+                    data-quote
+                    className={`rounded-xl border bg-[#141414] p-6 md:p-7 ${first ? "border-[#D4FF3A]" : "border-white/10"}`}
+                  >
+                    <span data-mark className="display block text-6xl leading-[.6] text-[#D4FF3A] mb-3" aria-hidden>&ldquo;</span>
+                    <blockquote className="text-[15px] md:text-base leading-relaxed text-[var(--color-fg)]/90">{p.quote}</blockquote>
+                    <figcaption className="mt-5 flex items-center gap-3 border-t border-white/10 pt-4">
+                      <span className="display grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#D4FF3A] text-base text-[#0A0A0A]" aria-hidden>{p.initials}</span>
+                      <span className="min-w-0">
+                        <a href={p.href} target="_blank" rel="noopener noreferrer" className="link-underline inline-flex items-center gap-1.5 font-semibold">
+                          {p.name}<Linkedin className="size-3.5 opacity-70" />
+                        </a>
+                        <span className="block text-xs text-[var(--color-fg-subtle)] mt-0.5">{p.role} · {p.relation}</span>
+                      </span>
+                    </figcaption>
+                  </figure>
+                );
+              })}
+            </div>
+          ))}
         </div>
       </div>
     </section>
