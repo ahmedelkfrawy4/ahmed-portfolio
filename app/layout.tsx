@@ -181,7 +181,7 @@ export default function RootLayout({
         {/* Only when JS runs and motion is allowed: hide elements GSAP will reveal */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('anim');setTimeout(function(){document.documentElement.classList.remove('anim')},6000)}}catch(e){}`,
+            __html: `try{var d=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('anim');setTimeout(function(){d.classList.remove('anim')},6000);var s=null;try{s=sessionStorage.getItem('intro-seen');sessionStorage.setItem('intro-seen','1')}catch(e){}if(!s){d.classList.add('intro');window.__introStart=Date.now()}}}catch(e){}`,
           }}
         />
       </head>

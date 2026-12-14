@@ -210,3 +210,42 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 .case-main { counter-reset: case; }
 .case-sec { counter-increment: case; }
 .case-num::before { content: counter(case, decimal-leading-zero); }
+
+/* ── Intro loader: pure CSS, starts on first paint, removes itself ── */
+@property --n { syntax: "<integer>"; initial-value: 0; inherits: false; }
+.preloader { display: none; }
+html.intro .preloader {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  pointer-events: none;
+  /* Safety net: hidden after the intro even if JavaScript never loads */
+  animation: pl-hide 0s linear 2.7s forwards;
+}
+.preloader-lime { position: absolute; inset: 0; background: #D4FF3A; }
+.preloader-panel {
+  position: absolute; inset: 0; background: #0A0A0A;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 1.5rem;
+}
+@media (min-width: 768px) { .preloader-panel { padding: 2.5rem; } }
+html.intro .preloader-panel { animation: pl-up 0.85s cubic-bezier(.87,0,.13,1) 1.75s forwards; }
+html.intro .preloader-lime { animation: pl-up 0.85s cubic-bezier(.87,0,.13,1) 1.9s forwards; }
+.preloader-letter { display: inline-block; transform: translateY(110%); }
+html.intro .preloader-letter {
+  animation:
+    pl-in 0.7s cubic-bezier(.22,1,.36,1) calc(var(--i) * 0.05s) forwards,
+    pl-out 0.45s cubic-bezier(.55,0,1,.45) calc(1.35s + var(--i) * 0.03s) forwards;
+}
+.preloader-num { counter-reset: n var(--n); }
+.preloader-num::after { content: counter(n, decimal-leading-zero); }
+html.intro .preloader-num { animation: pl-count 1.15s ease-in-out 0.1s forwards; }
+.preloader-bar { transform: scaleX(0); transform-origin: left; }
+html.intro .preloader-bar { animation: pl-bar 1.15s ease-in-out 0.1s forwards; }
+@keyframes pl-in { to { transform: translateY(0); } }
+@keyframes pl-out { from { transform: translateY(0); } to { transform: translateY(-110%); } }
+@keyframes pl-count { to { --n: 100; } }
+@keyframes pl-bar { to { transform: scaleX(1); } }
+@keyframes pl-up { to { transform: translateY(-100%); } }
+@keyframes pl-hide { to { visibility: hidden; } }
