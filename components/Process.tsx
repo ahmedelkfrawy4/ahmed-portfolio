@@ -6,7 +6,7 @@ import { gsap, useGSAP } from "@/lib/gsap";
 import SplitReveal from "./anim/SplitReveal";
 import { CV_URL } from "@/lib/site";
 
-// Newest first. One line of result per stop, from the CV only.
+// Current roles first, then past roles newest first. One line of result per stop, from the CV only.
 const stops = [
   {
     when: "Feb 2025 – present",
@@ -16,18 +16,18 @@ const stops = [
       "Contributed to a platform that grew sales by over 40% in Q1 2026. Fittra Clinic, Stream and Training, the Fittra Center dashboard and a virtual wallet product, all on one shared design system.",
   },
   {
-    when: "Aug – Dec 2025",
-    where: "Brandi",
-    role: "UX/UI Designer · part-time, remote · Baghdad, Iraq",
-    result:
-      "Led UX/UI for a new e-commerce app from concept to public launch. Live on Google Play and the App Store.",
-  },
-  {
     when: "May 2023 – present",
     where: "Freelance",
     role: "UI/UX Designer · remote",
     result:
       "Healthcare (Mondecare), tourism (Baba Guide), education (Injaz), fashion (Geni) and portfolios (Almoin): audits, user interviews and usability testing.",
+  },
+  {
+    when: "Aug – Dec 2025",
+    where: "Brandi",
+    role: "UX/UI Designer · part-time, remote · Baghdad, Iraq",
+    result:
+      "Led UX/UI for a new e-commerce app from concept to public launch. Live on Google Play and the App Store.",
   },
   {
     when: "Jul 2024 – Jan 2025",
@@ -95,7 +95,7 @@ export default function Process() {
       <div className="mx-auto max-w-[1400px]">
         <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="mono text-[var(--color-fg-subtle)] mb-3">5 years · newest first</p>
+            <p className="mono text-[var(--color-fg-subtle)] mb-3">5 years · current roles first</p>
             <SplitReveal className="display distress text-[clamp(3.2rem,7vw,6.5rem)]">
               Experience<span className="lime">.</span>
             </SplitReveal>

@@ -13,7 +13,7 @@ import SplitReveal from "./anim/SplitReveal";
 const featured = [
   { slug: "mtn-payment", sector: "Fintech", title: "mtnPayment & MTN Wallet", oneLiner: "One secure checkout: pay in full, by transfer or in installments, then top up and pay from a wallet.", facts: ["Arabic/RTL", "Web + mobile", "Checkout + wallet live"] },
   { slug: "brandi", sector: "E-commerce", title: "Brandi", oneLiner: "An e-commerce app for Iraq, from concept to launch.", facts: ["Full UX cycle", "Mobile-first", "Google Play + App Store"] },
-  { slug: "fittra-clinic", sector: "Healthcare", title: "Fittra Clinic", oneLiner: "A calm, women-first wellness brand, designed Arabic-first.", facts: ["Arabic-first", "Web, responsive", "fittraclinic.com"] },
+  { slug: "fittra-clinic", sector: "Healthcare", title: "Fittra Clinic — clinic website", oneLiner: "A calm, women-first wellness brand, designed Arabic-first.", facts: ["Arabic-first", "Web, responsive", "fittraclinic.com"] },
 ];
 
 export default function FeaturedWork() {

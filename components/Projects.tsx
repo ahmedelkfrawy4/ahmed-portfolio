@@ -79,7 +79,7 @@ export default function Projects() {
               </div>
               <div className="flex items-center justify-between gap-3 px-5 py-4">
                 <div className="min-w-0">
-                  <h3 className="display text-2xl truncate">{p.name}</h3>
+                  <h3 className="display text-2xl leading-tight">{p.name}</h3>
                   <p className="mono mt-1 truncate text-[10px] text-[var(--color-fg-subtle)]">{p.sector}</p>
                 </div>
                 <div className="flex shrink-0 items-center gap-2">

@@ -72,12 +72,12 @@ export default function Hero() {
   }, { scope: root });
 
   return (
-    <section ref={root} id="top" className="relative overflow-hidden px-5 md:px-8 pt-28 md:pt-32 pb-14 md:pb-20">
+    <section ref={root} id="top" className="relative overflow-hidden px-5 md:px-8 pt-28 md:pt-32 short:pt-24 pb-14 md:pb-20">
       <div className="mx-auto max-w-[1400px]">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-start">
           {/* Copy */}
           <div data-copy className="lg:col-span-7 relative z-10">
-            <div data-status data-hide className="mono mb-6 lg:mb-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-[var(--color-fg-muted)]">
+            <div data-status data-hide className="mono mb-6 lg:mb-8 short:mb-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-[var(--color-fg-muted)]">
               <span className="flex items-center gap-2">
                 <span className="relative flex h-2.5 w-2.5">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#D4FF3A] opacity-70" />
@@ -87,27 +87,27 @@ export default function Hero() {
               </span>
               <span>{LOCATION_LINE}</span>
             </div>
-            <p data-eyebrow data-hide className="hand text-xl md:text-2xl -rotate-2 mb-3">{TITLE} →</p>
-            <h1 data-headline data-hide className="display distress text-[clamp(3.6rem,10.5vw,9.6rem)]">
+            <p data-eyebrow data-hide className="hand text-xl md:text-2xl short:text-lg -rotate-2 mb-3 short:mb-1">{TITLE} →</p>
+            <h1 data-headline data-hide className="display distress text-[clamp(3.6rem,10.5vw,9.6rem)] short:text-[clamp(3.6rem,min(8vw,11.5vh),7.5rem)]">
               I design products that <span className="lime">sell,</span>
             </h1>
             <div className="relative mt-1 inline-block">
-              <p data-marker data-hide className="hand text-[clamp(2.4rem,5.5vw,4.6rem)] leading-none -rotate-3">
+              <p data-marker data-hide className="hand text-[clamp(2.4rem,5.5vw,4.6rem)] short:text-[clamp(2rem,6.2vh,3.4rem)] leading-none -rotate-3">
                 heal &amp; teach.
               </p>
-              <svg data-underline viewBox="0 0 430 24" className="mt-1 block w-[min(430px,80vw)]" aria-hidden>
+              <svg data-underline viewBox="0 0 430 24" className="mt-1 block w-[min(430px,80vw)] short:w-[min(330px,80vw)]" aria-hidden>
                 <path d="M4 16 C80 6 160 20 240 10 S380 8 426 12" stroke="#D4FF3A" strokeWidth="7" fill="none" strokeLinecap="round" />
               </svg>
             </div>
 
-            <p data-sub data-hide className="mt-7 max-w-xl text-base md:text-lg leading-relaxed text-[var(--color-fg-muted)]">
+            <p data-sub data-hide className="mt-7 short:mt-4 max-w-xl short:max-w-2xl text-base md:text-lg short:text-base leading-relaxed text-[var(--color-fg-muted)]">
               I&rsquo;m <b className="text-[var(--color-fg)] font-semibold">Ahmed Elkfrawy</b>, a product designer with 5 years of shipping
               Arabic-first and bilingual products across e-commerce, fintech, healthcare and education. Most recently, I helped a
               platform at <b className="text-[var(--color-fg)] font-semibold">Roma MPH</b> grow sales by{" "}
               <b className="lime">over 40%</b> in Q1 2026.
             </p>
 
-            <div data-ctas className="mt-8 flex flex-wrap items-center gap-3">
+            <div data-ctas className="mt-8 short:mt-5 flex flex-wrap items-center gap-3">
               <Magnet><a href="#work" className="btn btn-lime" data-hide>See selected work <span aria-hidden>→</span></a></Magnet>
               <Magnet><a href={CV_URL} download className="btn btn-out" data-hide><Download className="size-4" aria-hidden /> Download CV</a></Magnet>
               {BOOKING_URL && (
@@ -115,7 +115,7 @@ export default function Hero() {
               )}
             </div>
 
-            <ul className="mt-10 flex flex-wrap gap-y-4">
+            <ul className="mt-10 short:mt-6 flex flex-wrap gap-y-4">
               {[
                 { t: "5 years\nshipping", d: "M4 24 L8 8 L16 16 L24 8 L28 24 Z" },
                 { t: "Arabic-first\n& RTL", d: "M16 4a12 12 0 1 0 0.01 0M4 16h24M16 4c5 4 5 20 0 24M16 4c-5 4-5 20 0 24" },
@@ -131,7 +131,7 @@ export default function Hero() {
 
           {/* Art */}
           <div className="lg:col-span-5 relative order-first lg:order-none pb-[150px] sm:pb-[170px] lg:pb-0 lg:min-h-[620px] [perspective:900px]">
-            <div data-portrait data-hide className="relative h-[min(440px,112vw)] w-full overflow-hidden rounded-2xl lg:absolute lg:right-0 lg:top-0 lg:h-[600px] lg:w-[88%]">
+            <div data-portrait data-hide className="relative h-[min(440px,112vw)] w-full overflow-hidden rounded-2xl lg:absolute lg:right-0 lg:top-0 lg:h-[600px] short:h-[min(600px,calc(100svh-140px))] lg:w-[88%]">
               <Image
                 src="/ahmed.jpg"
                 alt="Ahmed Elkfrawy"
@@ -151,23 +151,23 @@ export default function Hero() {
               data-proof
               data-hide
               data-cursor-label="Proof"
-              className="torn-top absolute left-2 bottom-0 lg:bottom-auto lg:left-[-24px] lg:top-[300px] w-[min(232px,60vw)] sm:w-[260px] lg:w-[300px] -rotate-[4deg] lg:-rotate-[5deg] bg-[#D4FF3A] text-[#0A0A0A] px-5 pt-6 pb-5 lg:px-6 lg:pt-7 lg:pb-6 shadow-[0_30px_70px_rgba(0,0,0,.65)] [transform-style:preserve-3d]"
+              className="torn-top absolute left-2 bottom-0 lg:bottom-auto lg:left-[-24px] lg:top-[300px] short:top-[clamp(170px,calc(100svh-460px),300px)] w-[min(232px,60vw)] sm:w-[260px] lg:w-[300px] short:w-[255px] -rotate-[4deg] lg:-rotate-[5deg] bg-[#D4FF3A] text-[#0A0A0A] px-5 pt-6 pb-5 lg:px-6 lg:pt-7 lg:pb-6 short:pt-5 short:pb-4 shadow-[0_30px_70px_rgba(0,0,0,.65)] [transform-style:preserve-3d]"
             >
               <p className="font-[family-name:var(--font-hand)] text-lg -rotate-2">the proof →</p>
-              <p className="display text-[clamp(52px,15vw,76px)] lg:text-[96px] mt-1">+<span data-count>40</span>%</p>
+              <p className="display text-[clamp(52px,15vw,76px)] lg:text-[96px] short:text-[72px] mt-1">+<span data-count>40</span>%</p>
               <p className="mt-1 text-[13px] lg:text-sm font-bold leading-snug">Sales growth in Q1 2026<br />on a Roma MPH platform</p>
-              <div className="my-3 lg:my-4 border-t-2 border-dashed border-black/40" />
+              <div className="my-3 lg:my-4 short:my-2.5 border-t-2 border-dashed border-black/40" />
               <div className="flex items-end gap-5">
-                <div><p className="display text-[32px] lg:text-4xl">30%</p><p className="text-[11px] font-bold uppercase tracking-wide">more sales</p></div>
-                <div><p className="display text-[32px] lg:text-4xl">94%</p><p className="text-[11px] font-bold uppercase tracking-wide">satisfaction</p></div>
+                <div><p className="display text-[32px] lg:text-4xl short:text-[30px]">30%</p><p className="text-[11px] font-bold uppercase tracking-wide">more sales</p></div>
+                <div><p className="display text-[32px] lg:text-4xl short:text-[30px]">94%</p><p className="text-[11px] font-bold uppercase tracking-wide">satisfaction</p></div>
               </div>
               <p className="mt-1.5 font-[family-name:var(--font-mono)] text-[10px] font-bold tracking-[0.12em] opacity-70">BOTH AT MTN · 2024–25</p>
-              <div className="mt-3 lg:mt-4 flex h-5 lg:h-6 items-end gap-[2px]" aria-hidden>
+              <div className="mt-3 lg:mt-4 short:mt-2.5 flex h-5 lg:h-6 short:h-4 items-end gap-[2px]" aria-hidden>
                 {BARS.map((w, i) => <span key={i} data-bar className="block h-full bg-[#0A0A0A]" style={{ width: w }} />)}
               </div>
             </div>
 
-            <div data-smiley data-hide className="absolute right-4 bottom-6 lg:-bottom-2 lg:right-2 origin-bottom-right scale-[.62] sm:scale-75 lg:scale-100">
+            <div data-smiley data-hide className="absolute right-4 bottom-6 lg:-bottom-2 lg:right-2 origin-bottom-right scale-[.62] sm:scale-75 lg:scale-100 short:scale-75">
               <Smiley size={130} />
             </div>
           </div>
