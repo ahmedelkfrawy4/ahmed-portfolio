@@ -4,14 +4,14 @@ const links = {
   contact: [
     { label: "Email", href: "mailto:info@ahmedelkfrawy.com" },
     { label: "Phone", href: "tel:+201093839772" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/ahmedelkfrawy" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/ahmedelkfrawy/" },
   ],
   sections: [
-    { label: "Work", href: "#work" },
-    { label: "About", href: "#about" },
-    { label: "Experience", href: "#experience" },
-    { label: "Toolbelt", href: "#toolbelt" },
-    { label: "Contact", href: "#contact" },
+    { label: "Work", href: "/#work" },
+    { label: "How I work", href: "/#how-i-work" },
+    { label: "Experience", href: "/#experience" },
+    { label: "About", href: "/#about" },
+    { label: "Contact", href: "/#contact" },
   ],
 };
 
@@ -54,7 +54,7 @@ export default function Footer() {
               Ahmed Elkfrawy
             </div>
             <p className="mono mt-2 text-[var(--color-cream)]/70">
-              UI/UX designer · Cairo, Egypt
+              Product designer · Cairo, Egypt
             </p>
           </div>
         </div>

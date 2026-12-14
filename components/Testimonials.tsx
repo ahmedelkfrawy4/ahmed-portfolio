@@ -2,18 +2,6 @@
 
 import { motion } from "motion/react";
 import { Linkedin, Quote } from "lucide-react";
-import CountUp from "./CountUp";
-import AuroraField from "./AuroraField";
-import ShinyText from "./ShinyText";
-
-const stats = [
-  { value: "+30%", label: "sales lift · MTN" },
-  { value: "94%", label: "satisfaction · in-app surveys" },
-  { value: "6", label: "products live · MTN group" },
-  { value: "5", label: "platforms · one design system" },
-  { value: "3", label: "healthcare products shipped" },
-  { value: "5+", label: "years designing" },
-];
 
 type Praise = {
   name: string;
@@ -95,45 +83,8 @@ export default function Testimonials() {
       id="praise"
       className="relative overflow-hidden border-t border-[var(--color-border)] bg-[var(--color-plum)] text-[var(--color-cream)]"
     >
-      {/* Big numbers grid */}
-      <div className="relative px-5 md:px-8 pt-24 md:pt-32 pb-16 md:pb-20">
-        <AuroraField />
-        <div className="relative z-10 mx-auto max-w-[1400px]">
-          <p className="mono mb-4">
-            <ShinyText base="#F5B841">the numbers · proof</ShinyText>
-          </p>
-          <h2 className="display text-5xl md:text-7xl mb-14 max-w-3xl">
-            Real outcomes, not pretty <span className="italic">screenshots</span>.
-          </h2>
-
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-px bg-[var(--color-cream)]/10 border border-[var(--color-cream)]/10 rounded-[28px] overflow-hidden">
-            {stats.map((s, i) => (
-              <motion.div
-                key={s.label}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{
-                  duration: 0.6,
-                  delay: i * 0.08,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="bg-[var(--color-plum)] p-8 md:p-12 hover:bg-[#3A2554] transition-colors"
-              >
-                <div className="display text-6xl md:text-8xl mb-3 text-[var(--color-ochre)] tabular-nums">
-                  <CountUp value={s.value} />
-                </div>
-                <div className="mono text-[var(--color-cream)]/70">
-                  {s.label}
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </div>
-
       {/* Testimonials wall — real LinkedIn recommendations */}
-      <div className="border-t border-[var(--color-cream)]/10 px-5 md:px-8 py-20 md:py-28">
+      <div className="px-5 md:px-8 py-20 md:py-28">
         <div className="mx-auto max-w-[1400px]">
           <div className="flex flex-wrap items-end justify-between gap-6 mb-12 md:mb-16">
             <div>

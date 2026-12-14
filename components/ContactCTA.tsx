@@ -2,13 +2,17 @@
 
 import { motion } from "motion/react";
 import { useState } from "react";
-import { Copy, Check, Mail, Phone, Linkedin, MapPin } from "lucide-react";
+import { Copy, Check, Mail, Phone, Linkedin, MapPin, Download } from "lucide-react";
 import ContactForm from "./ContactForm";
-
-const EMAIL = "info@ahmedelkfrawy.com";
-const PHONE = "+201093839772";
-const PHONE_DISPLAY = "+20 109 383 9772";
-const LINKEDIN = "https://www.linkedin.com/in/ahmedelkfrawy";
+import {
+  BOOKING_URL,
+  CV_URL,
+  EMAIL,
+  LINKEDIN,
+  LOCATION_LINE,
+  PHONE,
+  PHONE_DISPLAY,
+} from "@/lib/site";
 
 export default function ContactCTA() {
   const [copied, setCopied] = useState(false);
@@ -52,6 +56,30 @@ export default function ContactCTA() {
         <p className="hand text-3xl md:text-4xl -rotate-2 mb-14">
           say hi — I reply fast ↓
         </p>
+
+        {/* CV + optional booking */}
+        <div className="flex flex-wrap items-center gap-3 mb-12">
+          <a
+            href={CV_URL}
+            download
+            data-cursor="hover"
+            className="inline-flex items-center gap-2 rounded-full bg-[var(--color-plum)] px-6 py-3 text-[var(--color-cream)] font-medium transition-opacity hover:opacity-90"
+          >
+            <Download className="size-4" aria-hidden />
+            Download CV (PDF)
+          </a>
+          {BOOKING_URL && (
+            <a
+              href={BOOKING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="hover"
+              className="inline-flex items-center gap-2 rounded-full border-2 border-[var(--color-plum)] px-6 py-3 font-medium"
+            >
+              Book an intro call ↗
+            </a>
+          )}
+        </div>
 
         {/* Message form */}
         <div className="max-w-4xl mb-8">
@@ -139,13 +167,13 @@ export default function ContactCTA() {
           {/* Location */}
           <div className="flex items-center justify-between rounded-[28px] border-2 border-[var(--color-plum)] bg-[var(--color-cream)]/70 p-6 md:p-7">
             <div className="flex items-center gap-4">
-              <span className="grid h-12 w-12 place-items-center rounded-full bg-[var(--color-plum)] text-[var(--color-cream)]">
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[var(--color-plum)] text-[var(--color-cream)]">
                 <MapPin className="size-5" />
               </span>
               <div>
                 <div className="mono opacity-70 mb-1">based in</div>
-                <div className="display text-xl md:text-2xl">
-                  Cairo · open to remote
+                <div className="display text-lg md:text-xl leading-snug">
+                  {LOCATION_LINE}
                 </div>
               </div>
             </div>

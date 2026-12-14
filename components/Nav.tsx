@@ -10,10 +10,9 @@ import Magnet from "./Magnet";
 
 const links = [
   { label: "Work", href: "/#work" },
-  { label: "Projects", href: "/#projects" },
-  { label: "About", href: "/#about" },
+  { label: "How I work", href: "/#how-i-work" },
   { label: "Experience", href: "/#experience" },
-  { label: "Toolbelt", href: "/#toolbelt" },
+  { label: "About", href: "/#about" },
   { label: "Contact", href: "/#contact" },
 ];
 
@@ -52,8 +51,8 @@ export default function Nav() {
               />
             </span>
             <span className="display text-base md:text-xl">Ahmed Elkfrawy</span>
-            <span className="mono ml-2 hidden md:inline text-[var(--color-fg-muted)]">
-              · UI/UX
+            <span className="mono ml-2 hidden lg:inline text-[var(--color-fg-muted)]">
+              · Product Designer (UI/UX)
             </span>
           </Link>
           <nav className="hidden md:flex items-center gap-7">

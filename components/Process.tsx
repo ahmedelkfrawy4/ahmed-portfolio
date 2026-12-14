@@ -1,211 +1,108 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { motion } from "motion/react";
+import { Download } from "lucide-react";
+import { CV_URL } from "@/lib/site";
 
-const stations = [
+// Newest first. One line of result per stop, from the CV only.
+const stops = [
   {
-    year: "2020",
-    where: "ITI Alexandria",
-    role: "UI/UX Design Programme",
-    outcomes: [
-      "Intensive UI/UX training",
-      "Research → UI pipeline",
-      "Portfolio foundations",
-    ],
-    tag: "education",
-    bg: "#FFD6C4",
-  },
-  {
-    year: "2021 – 2022",
-    where: "Sectors",
-    role: "UI/UX Designer · Cairo",
-    outcomes: [
-      "Websites + mobile apps",
-      "Online teaching platform launch",
-      "Design × dev collaboration",
-    ],
-    tag: "edtech",
-    bg: "#D4FF3A",
-  },
-  {
-    year: "2022 – 2023",
-    where: "Magdi Yacoub Heart Foundation",
-    role: "UI/UX Design Intern · Aswan",
-    outcomes: [
-      "Complaint management redesign",
-      "OVR system",
-      "Patient-support mobile interface",
-    ],
-    tag: "healthcare",
-    bg: "#FBF7F0",
-  },
-  {
-    year: "2023 – now",
-    where: "Freelance",
-    role: "UI/UX Designer · Alexandria",
-    outcomes: [
-      "Healthcare · tourism · edu · fashion",
-      "UI/UX audits",
-      "User testing on real products",
-    ],
-    tag: "independent",
-    bg: "#F5B841",
-  },
-  {
-    year: "2024 – 2025",
-    where: "MTN",
-    role: "UI/UX Designer · Cairo",
-    outcomes: [
-      "+30% sales lift",
-      "94% user satisfaction",
-      "Unified design system",
-    ],
-    tag: "training & self-improvement",
-    bg: "#2B1B3D",
-    invert: true,
-  },
-  {
-    year: "Aug – Dec 2025",
-    where: "Brandi",
-    role: "UX/UI Designer · Baghdad (part-time)",
-    outcomes: [
-      "Mobile e-commerce app",
-      "Stakeholder interviews",
-      "Competitor analysis",
-    ],
-    tag: "e-commerce",
-    bg: "#FFD6C4",
-  },
-  {
-    year: "Feb 2025 – now",
+    when: "Feb 2025 – present",
     where: "Roma MPH",
-    role: "UX/UI Designer · Cairo · MTN group",
-    outcomes: [
-      "E-learning, e-commerce, fintech",
-      "Full cycle: research → UI",
-      "PM + dev partnership",
-    ],
-    tag: "multi-sector",
-    bg: "#D4FF3A",
+    role: "UX/UI Designer · full-time · Cairo",
+    result:
+      "Contributed to a platform that grew sales by over 40% in Q1 2026. Fittra Clinic, Stream and Training, the Fittra Center dashboard and a virtual wallet product, all on one shared design system.",
+  },
+  {
+    when: "Aug – Dec 2025",
+    where: "Brandi",
+    role: "UX/UI Designer · part-time, remote · Baghdad, Iraq",
+    result:
+      "Led UX/UI for a new e-commerce app from concept to public launch. Live on Google Play and the App Store.",
+  },
+  {
+    when: "May 2023 – present",
+    where: "Freelance",
+    role: "UI/UX Designer · remote",
+    result:
+      "Healthcare (Mondecare), tourism (Baba Guide), education (Injaz), fashion (Geni) and portfolios (Almoin): audits, user interviews and usability testing.",
+  },
+  {
+    when: "Jul 2024 – Jan 2025",
+    where: "MTN (Manage The Now)",
+    role: "UI/UX Designer · full-time · Cairo",
+    result:
+      "Led design of two major platforms: 30% increase in sales and 94% user satisfaction. Key project: MTN Institute.",
+  },
+  {
+    when: "Dec 2022 – Feb 2023",
+    where: "Magdi Yacoub Heart Foundation",
+    role: "UI/UX Designer · internship · Aswan",
+    result:
+      "Redesigned the complaint management process and developed the OVR system and a patient-feedback mobile interface.",
+  },
+  {
+    when: "Aug 2021 – Apr 2022",
+    where: "Sectors",
+    role: "UI/UX Designer · full-time · Cairo",
+    result:
+      "Responsive websites, mobile apps, dashboards and admin views; helped launch the company's online teaching platform.",
+  },
+  {
+    when: "Sep – Dec 2020",
+    where: "ITI Alexandria",
+    role: "UI/UX Design Diploma",
+    result: "Intensive UI/UX training, alongside a B.Sc. in Management Information Systems (Alexandria Academy, Excellent).",
   },
 ];
 
 export default function Process() {
-  const ref = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [maxTranslate, setMaxTranslate] = useState(0);
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const calc = () => {
-      const el = trackRef.current;
-      if (!el) return;
-      const distance = Math.max(0, el.scrollWidth - window.innerWidth);
-      setMaxTranslate(distance);
-    };
-    calc();
-    window.addEventListener("resize", calc);
-    return () => window.removeEventListener("resize", calc);
-  }, []);
-
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start start", "end end"],
-  });
-  const x = useTransform(scrollYProgress, [0, 0.96], [0, -maxTranslate]);
-
   return (
     <section
       id="experience"
-      ref={ref}
-      className="experience-bg relative border-t border-[var(--color-border)]"
-      style={{ height: "200vh" }}
+      className="relative border-t border-[var(--color-border)] px-5 md:px-8 py-20 md:py-28"
     >
-      <div className="sticky top-0 flex h-screen flex-col overflow-hidden">
-        <div className="mx-auto w-full max-w-[1400px] px-5 md:px-8 pt-28 md:pt-32">
-          <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
-            <div>
-              <p className="mono text-[var(--color-fg-muted)] mb-3">
-                experience · the train line
-              </p>
-              <h2 className="display text-5xl md:text-7xl">
-                Seven <span className="italic">stations</span>, one designer.
-              </h2>
-            </div>
-            <p className="mono text-[var(--color-fg-muted)]">
-              keep scrolling →
+      <div className="mx-auto max-w-[1400px] grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div className="lg:col-span-4">
+          <div className="lg:sticky lg:top-28">
+            <p className="mono text-[var(--color-fg-muted)] mb-3">experience · newest first</p>
+            <h2 className="display text-5xl md:text-7xl mb-6">
+              Experience<span className="italic">.</span>
+            </h2>
+            <p className="text-[var(--color-fg-muted)] max-w-sm mb-8">
+              5 years across e-commerce, fintech, healthcare and education.
             </p>
+            <a href={CV_URL} download className="btn-pill btn-ghost">
+              <Download className="size-4" aria-hidden /> Download CV
+            </a>
           </div>
         </div>
 
-        <motion.div
-          ref={trackRef}
-          style={{ x }}
-          className="mt-10 flex items-center gap-6 md:gap-8"
-        >
-          {/* Leading spacer that matches the title's left start position */}
-          <div className="shrink-0 w-[max(20px,calc((100vw-1400px)/2+20px))] md:w-[max(32px,calc((100vw-1400px)/2+32px))]" />
-          {stations.map((s, i) => (
-            <div key={s.where} className="flex items-center gap-6 md:gap-8">
-              {/* Card */}
-              <motion.article
-                whileHover={{ y: -6 }}
-                className="relative flex h-[360px] w-[300px] md:w-[360px] shrink-0 flex-col justify-between rounded-[28px] border border-[var(--color-border)] p-6 md:p-7"
-                style={{
-                  backgroundColor: s.bg,
-                  color: s.invert ? "#FBF7F0" : "#2B1B3D",
-                }}
-              >
-                <div className="flex items-start justify-between">
-                  <span className="mono opacity-70">{s.tag}</span>
-                  <span className="mono opacity-70">
-                    stop {String(i + 1).padStart(2, "0")}
-                  </span>
-                </div>
-                <div>
-                  <p className="mono mb-2 opacity-80">{s.year}</p>
-                  <h3 className="display text-3xl md:text-4xl leading-[0.95] mb-1">
-                    {s.where}
-                  </h3>
-                  <p className="text-sm opacity-80">{s.role}</p>
-                </div>
-                <ul className="space-y-1.5 text-sm">
-                  {s.outcomes.map((o) => (
-                    <li key={o} className="flex gap-2">
-                      <span className="opacity-60">→</span>
-                      <span>{o}</span>
-                    </li>
-                  ))}
-                </ul>
-              </motion.article>
-
-              {/* Track between cards */}
-              {i < stations.length - 1 && (
-                <div className="flex items-center">
-                  <div className="h-0.5 w-16 md:w-24 bg-[var(--color-fg)]/25 rounded-full" />
-                  <div className="h-3 w-3 rounded-full bg-[var(--color-fg)]" />
-                  <div className="h-0.5 w-16 md:w-24 bg-[var(--color-fg)]/25 rounded-full" />
-                </div>
-              )}
-            </div>
-          ))}
-          {/* Trailing spacer — mirrors the leading gutter so the last card
-              rests with the same margin the first card has, no dead void */}
-          <div className="shrink-0 w-[max(20px,calc((100vw-1400px)/2+20px))] md:w-[max(32px,calc((100vw-1400px)/2+32px))]" />
-        </motion.div>
-
-        {/* Progress bar */}
-        <div className="mt-auto px-5 md:px-8 pb-10">
-          <div className="mx-auto max-w-[1400px]">
-            <div className="relative h-1 w-full overflow-hidden rounded-full bg-[var(--color-fg)]/15">
-              <motion.div
-                style={{ scaleX: scrollYProgress, transformOrigin: "left" }}
-                className="absolute inset-0 bg-[var(--color-acid)]"
+        <ol className="lg:col-span-8 relative border-l-2 border-[var(--color-border)] ml-1.5">
+          {stops.map((s, i) => (
+            <motion.li
+              key={s.where}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.5, delay: 0.04 * i, ease: [0.22, 1, 0.36, 1] }}
+              className="relative pl-8 md:pl-10 pb-10 last:pb-0"
+            >
+              <span
+                aria-hidden
+                className={`absolute -left-[9px] top-1.5 h-4 w-4 rounded-full border-2 border-[var(--color-fg)] ${
+                  i === 0 ? "bg-[var(--color-acid)]" : "bg-[var(--color-bg)]"
+                }`}
               />
-            </div>
-          </div>
-        </div>
+              <p className="mono text-[var(--color-fg-subtle)] mb-1">{s.when}</p>
+              <h3 className="display text-2xl md:text-3xl leading-tight">{s.where}</h3>
+              <p className="text-sm text-[var(--color-fg-muted)] mb-2">{s.role}</p>
+              <p className="text-base md:text-lg text-[var(--color-fg)] leading-relaxed max-w-2xl">
+                {s.result}
+              </p>
+            </motion.li>
+          ))}
+        </ol>
       </div>
     </section>
   );
