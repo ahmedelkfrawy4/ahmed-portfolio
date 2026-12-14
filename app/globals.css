@@ -3,6 +3,9 @@
 @source "../components";
 @source "../lib";
 
+/* Desktop/laptop screens that are short (e.g. 1366×650, 1536×674, 1440×900) */
+@custom-variant short (@media (min-width: 1024px) and (max-height: 940px));
+
 /* ─────────────────────────────────────────────────────────────
    Art direction: black canvas · acid lime · condensed caps ·
    hand-brushed accent. One dark theme.
