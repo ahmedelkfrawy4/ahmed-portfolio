@@ -104,7 +104,8 @@ export default async function ProjectPage({
   const pool = projects.filter((p) => p.hero.image || p.slug === slug);
   const next = pool[(pool.indexOf(project) + 1) % pool.length];
   const shortName = (name: string) =>
-    name.split(" & ")[0].replace(/ (Mobile App|Educational Platform|Patient-Care Suite)$/, "");
+    name.split(" — ")[0].split(" & ")[0].replace(/ (Mobile App|Educational Platform|Patient-Care Suite)$/, "");
+  const [titleMain, titleSub] = project.name.split(" — ");
 
   const projectUrl = `${SITE}/projects/${project.slug}`;
   const creativeWorkLd = {
@@ -178,7 +179,8 @@ export default async function ProjectPage({
               </p>
               <p data-fade className="hand text-xl md:text-2xl -rotate-2 mb-3">case study →</p>
               <h1 data-split-intro className="display distress relative text-[clamp(3.6rem,12vw,12rem)] leading-[0.86]">
-                {project.name}<span className="lime">.</span>
+                {titleMain}<span className="lime">.</span>
+                {titleSub && <span className="block mt-3 text-[0.32em] leading-none text-[var(--color-fg-muted)]">— {titleSub}</span>}
               </h1>
               <p data-fade className="hand relative mt-5 max-w-4xl text-2xl md:text-[34px] leading-snug -rotate-1 !text-[var(--color-fg)]">
                 {project.tagline}
@@ -193,7 +195,7 @@ export default async function ProjectPage({
                   <Image data-parallax src={project.hero.image} alt={`${project.name} cover`} fill priority sizes="(min-width:1300px) 1200px, 100vw" className="object-cover" />
                 )}
               </div>
-              {live && (
+              {live && project.status === "live" && (
                 <a data-sticker href={live.href} target="_blank" rel="noopener noreferrer" className="torn absolute right-2 md:right-10 -top-6 rotate-[4deg] bg-[#D4FF3A] text-[#0A0A0A] px-5 py-3 md:px-6 md:py-4 shadow-[0_20px_40px_rgba(0,0,0,.5)]">
                   <span className="mono block text-[10px] font-bold">● Live product</span>
                   <span className="display mt-1 block text-xl md:text-3xl">{live.label} ↗</span>
@@ -234,6 +236,12 @@ export default async function ProjectPage({
           <div className="mx-auto grid max-w-[1300px] grid-cols-1 gap-8 md:grid-cols-[220px_1fr] md:gap-12">
             <p className="mono lime">{n()} · Overview</p>
             <div>
+              {story?.seeAlso && (
+                <p data-fade className="mono mb-6 text-[var(--color-fg-muted)]">
+                  {story.seeAlso.before}{" "}
+                  <Link href={story.seeAlso.href} className="lime link-underline">{story.seeAlso.label} →</Link>
+                </p>
+              )}
               <p data-statement className="text-[clamp(1.8rem,4vw,3.4rem)] font-semibold leading-[1.15] tracking-[-0.02em]">
                 <Highlight text={lead} word={story?.highlight} />
               </p>
@@ -303,6 +311,25 @@ export default async function ProjectPage({
                   ))}
                 </ol>
               </div>
+            </div>
+          </section>
+        )}
+
+        {/* ───────── KEY DECISIONS ───────── */}
+        {project.decisions && project.decisions.length > 0 && (
+          <section className="px-5 md:px-8 pt-28 md:pt-36">
+            <div className="mx-auto max-w-[1300px]">
+              <SectionHead n={n()} label="Key decisions" title={["The calls", "we made."]} />
+              <ol className="mt-12 border-t border-white/10">
+                {project.decisions.map((d, i) => (
+                  <li key={d.title} data-callout className="grid grid-cols-1 gap-3 border-b border-white/10 py-7 md:grid-cols-[90px_1fr] md:gap-8">
+                    <span data-num className="display text-5xl text-[#D4FF3A]">0{i + 1}</span>
+                    <p className="lead text-xl md:text-[28px] leading-snug">
+                      {d.title} <span className="text-[var(--color-fg-muted)]">{d.why}</span>
+                    </p>
+                  </li>
+                ))}
+              </ol>
             </div>
           </section>
         )}
@@ -389,24 +416,6 @@ export default async function ProjectPage({
           </section>
         )}
 
-        {/* ───────── KEY DECISIONS (when written) ───────── */}
-        {project.decisions && project.decisions.length > 0 && (
-          <section className="px-5 md:px-8 pt-28 md:pt-36">
-            <div className="mx-auto max-w-[1300px]">
-              <SectionHead n={n()} label="Key decisions" title={["The calls", "I made."]} />
-              <ol className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
-                {project.decisions.map((d, i) => (
-                  <li key={d.title} data-callout className="rounded-xl border border-white/10 bg-[#141414] p-6">
-                    <p className="display lime text-4xl">0{i + 1}</p>
-                    <h3 className="display mt-3 text-2xl">{d.title}</h3>
-                    <p className="mt-2 text-[15px] text-[var(--color-fg-muted)]">{d.why}</p>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </section>
-        )}
-
         {/* ───────── OUTCOME WALL ───────── */}
         <section className="torn-top mt-28 md:mt-40 bg-[#D4FF3A] px-5 md:px-8 pt-16 pb-14 md:pt-20 md:pb-16 text-[#0A0A0A]">
           <div className="mx-auto max-w-[1300px]">
@@ -424,9 +433,12 @@ export default async function ProjectPage({
                 </li>
               ))}
             </ol>
-            {project.liveLinks && project.liveLinks.length > 0 && (
+            {project.outcomeNote && (
+              <p className="mt-6 max-w-3xl text-base md:text-lg font-semibold leading-snug">{project.outcomeNote}</p>
+            )}
+            {[...(project.liveLinks ?? []), ...(project.links ?? [])].length > 0 && (
               <div className="mt-8 flex flex-wrap gap-3">
-                {project.liveLinks.map((l) => (
+                {[...(project.liveLinks ?? []), ...(project.links ?? [])].map((l) => (
                   <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="btn btn-ink">
                     <ExternalLink className="size-4" /> {l.label}
                   </a>
