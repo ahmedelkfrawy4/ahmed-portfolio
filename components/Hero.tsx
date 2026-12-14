@@ -46,6 +46,7 @@ export default function Hero() {
             I design{" "}
             <span className="italic">digital</span>{" "}
             experiences that{" "}
+            <span className="whitespace-nowrap">
             <span className="relative inline-block">
               <span className="relative z-10">sell</span>
               <svg
@@ -63,7 +64,7 @@ export default function Hero() {
                 />
               </svg>
             </span>
-            , heal, and teach.
+            ,</span> heal, and teach.
           </h1>
 
           <p className="mt-6 max-w-xl text-base md:text-lg text-[var(--color-fg-muted)] leading-relaxed">
