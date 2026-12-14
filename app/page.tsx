@@ -1,11 +1,12 @@
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
-import AboutPreview from "@/components/AboutPreview";
-import SelectedWork from "@/components/SelectedWork";
+import LogoStrip from "@/components/LogoStrip";
+import FeaturedWork from "@/components/FeaturedWork";
 import Projects from "@/components/Projects";
-import Process from "@/components/Process";
-import Services from "@/components/Services";
+import HowIWork from "@/components/HowIWork";
 import Testimonials from "@/components/Testimonials";
+import Process from "@/components/Process";
+import AboutPreview from "@/components/AboutPreview";
 import ContactCTA from "@/components/ContactCTA";
 import Footer from "@/components/Footer";
 
@@ -15,12 +16,13 @@ export default function Home() {
       <Nav />
       <main id="main-content">
         <Hero />
-        <AboutPreview />
-        <SelectedWork />
+        <LogoStrip />
+        <FeaturedWork />
         <Projects />
-        <Process />
-        <Services />
+        <HowIWork />
         <Testimonials />
+        <Process />
+        <AboutPreview />
         <ContactCTA />
       </main>
       <Footer />

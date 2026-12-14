@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Ahmed Elkfrawy — UI/UX Designer",
+    name: "Ahmed Elkfrawy — Product Designer (UI/UX)",
     short_name: "Ahmed Elkfrawy",
     description:
-      "Portfolio of Ahmed Elkfrawy, a UI/UX designer in Cairo crafting digital experiences across e-commerce, healthcare, education and fintech.",
+      "Portfolio of Ahmed Elkfrawy, a Product Designer (UI/UX) in Cairo shipping Arabic-first products across e-commerce, fintech, healthcare and education.",
     start_url: "/",
     display: "standalone",
     background_color: "#FBF7F0",

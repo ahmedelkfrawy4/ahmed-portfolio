@@ -28,11 +28,11 @@ const caveat = Caveat({
 
 export const metadata: Metadata = {
   title: {
-    default: "Ahmed Elkfrawy — UI/UX Designer in Cairo",
+    default: "Ahmed Elkfrawy — Product Designer (UI/UX) in Cairo",
     template: "%s · Ahmed Elkfrawy",
   },
   description:
-    "Ahmed Elkfrawy is a UI/UX designer in Cairo — user experience (UX), user interface (UI) and product design across healthcare, e-commerce, education and fintech. Open to freelance and remote work.",
+    "Ahmed Elkfrawy is a Product Designer (UI/UX) in Cairo, Egypt with 5 years of Arabic-first and bilingual product design across e-commerce, fintech, healthcare and education. Open to remote work and relocation.",
   metadataBase: new URL("https://ahmedelkfrawy.com"),
   applicationName: "Ahmed Elkfrawy Portfolio",
   authors: [{ name: "Ahmed Elkfrawy", url: "https://ahmedelkfrawy.com" }],
@@ -40,6 +40,7 @@ export const metadata: Metadata = {
   publisher: "Ahmed Elkfrawy",
   keywords: [
     "Ahmed Elkfrawy",
+    "Product Designer (UI/UX)",
     "UI/UX designer",
     "UI/UX designer Cairo",
     "UX designer",
@@ -77,15 +78,15 @@ export const metadata: Metadata = {
     locale: "en_GB",
     siteName: "Ahmed Elkfrawy",
     url: "https://ahmedelkfrawy.com",
-    title: "Ahmed Elkfrawy — UI/UX Designer in Cairo",
+    title: "Ahmed Elkfrawy — Product Designer (UI/UX) in Cairo",
     description:
-      "UI/UX Designer with 5+ years crafting digital experiences across e-commerce, healthcare, education and fintech. Cairo · open to remote.",
+      "Product Designer (UI/UX) with 5 years shipping Arabic-first products across e-commerce, fintech, healthcare and education. Cairo, Egypt · open to remote and relocation.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ahmed Elkfrawy — UI/UX Designer in Cairo",
+    title: "Ahmed Elkfrawy — Product Designer (UI/UX) in Cairo",
     description:
-      "UI/UX Designer with 5+ years crafting digital experiences across e-commerce, healthcare, education and fintech. Cairo · open to remote.",
+      "Product Designer (UI/UX) with 5 years shipping Arabic-first products across e-commerce, fintech, healthcare and education. Cairo, Egypt · open to remote and relocation.",
   },
 };
 
@@ -111,14 +112,14 @@ const personLd = {
     url: "https://ahmedelkfrawy.com",
     image: "https://ahmedelkfrawy.com/ahmed.jpg",
     jobTitle: [
+      "Product Designer (UI/UX)",
       "UI/UX Designer",
       "User Experience (UX) Designer",
       "User Interface (UI) Designer",
-      "Product Designer",
     ],
     hasOccupation: {
       "@type": "Occupation",
-      name: "UI/UX Designer",
+      name: "Product Designer (UI/UX)",
       occupationLocation: {
         "@type": "City",
         name: "Cairo, Egypt",
@@ -127,7 +128,7 @@ const personLd = {
         "User experience design, user interface design, product design, design systems, prototyping, user research, Arabic-first / RTL design",
     },
     description:
-      "UI/UX designer with 5+ years crafting digital experiences across e-commerce, healthcare, education and fintech.",
+      "Product Designer (UI/UX) with 5 years shipping Arabic-first and bilingual products across e-commerce, fintech, healthcare and education.",
     email: "mailto:info@ahmedelkfrawy.com",
     telephone: "+201093839772",
     address: {
@@ -135,6 +136,7 @@ const personLd = {
       addressLocality: "Cairo",
       addressCountry: "EG",
     },
+    knowsLanguage: ["Arabic", "English"],
     knowsAbout: [
       "UI Design",
       "UX Design",
@@ -147,7 +149,7 @@ const personLd = {
       "User Research",
     ],
     sameAs: [
-      "https://www.linkedin.com/in/ahmedelkfrawy",
+      "https://www.linkedin.com/in/ahmedelkfrawy/",
       "https://www.behance.net/ahmedelkfrawy",
       "https://dribbble.com/AhmedElkfrawy",
       "https://www.instagram.com/aelkfrawy/",

@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
-export const alt = "Ahmed Elkfrawy — UI/UX Designer";
+export const alt = "Ahmed Elkfrawy — Product Designer (UI/UX)";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -22,9 +22,9 @@ export default async function OgImage() {
   );
   const imgDataUrl = `data:image/jpeg;base64,${imgBuffer.toString("base64")}`;
 
-  const eyebrow = "UI/UX DESIGNER · CAIRO";
+  const eyebrow = "PRODUCT DESIGNER (UI/UX) · CAIRO";
   const headline = "Ahmed Elkfrawy";
-  const sub = "5+ years across healthcare, fintech, e-commerce & EdTech";
+  const sub = "5 years across e-commerce, fintech, healthcare & education";
   const url = "ahmedelkfrawy.com";
 
   let fraunces: ArrayBuffer | null = null;
