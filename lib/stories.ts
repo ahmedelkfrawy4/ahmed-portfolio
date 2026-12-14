@@ -5,6 +5,8 @@
 export type Story = {
   /** Words in the first overview sentence to underline in lime. */
   highlight?: string;
+  /** One line above the overview that points to a related project. */
+  seeAlso?: { before: string; label: string; href: string };
   problemTitle: [string, string];
   problemNote?: string;
   issues: { who: string; text: string }[];
@@ -37,6 +39,7 @@ export const stories: Record<string, Story> = {
   },
   "fittra-clinic": {
     highlight: "warm and trustworthy",
+    seeAlso: { before: "For the members' platform, see", label: "Bayt Al-Onoutha", href: "/projects/bayt-alonoutha" },
     problemTitle: ["Clinical", "or chaotic."],
     problemNote: "most clinic sites in the region pick one",
     issues: [
@@ -123,6 +126,7 @@ export const stories: Record<string, Story> = {
     screensTitle: ["The", "app."],
   },
   "bayt-alonoutha": {
+    seeAlso: { before: "For the clinic's website, see", label: "Fittra Clinic", href: "/projects/fittra-clinic" },
     problemTitle: ["Warm content.", "Needed a warm home."],
     problemNote: "never clinical, never overwhelming",
     issues: [

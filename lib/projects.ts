@@ -56,16 +56,20 @@ export type Project = {
   team?: string;
   /** e.g. "Web + mobile". */
   platforms?: string;
-  /** 2–3 trade-offs and why each choice was made. Hidden until filled in. */
+  /** 2–3 trade-offs: "We chose X over Y" (title) "because Z." (why). */
   decisions?: KeyDecision[];
+  /** External references that are not a live product (e.g. a Behance case study). */
+  links?: ProjectLink[];
+  /** Extra line shown under the outcome list. */
+  outcomeNote?: string;
 };
 
 export const projects: Project[] = [
   {
     slug: "fittra-clinic",
     n: "01",
-    name: "Fittra Clinic",
-    client: "Fittra Clinic — بيت الأنوثة · Roma MPH",
+    name: "Fittra Clinic — clinic website",
+    client: "Fittra Clinic · Roma MPH",
     sector: "Healthcare · Women's Wellness",
     year: "2025 — present",
     status: "live",
@@ -75,7 +79,11 @@ export const projects: Project[] = [
       "Product designer at Roma MPH. I owned the full design cycle — research with the clinic team, information architecture, Arabic-first UI and developer handoff — on the shared Roma MPH design system.",
     platforms: "Web · desktop + mobile",
     // TODO: team: "e.g. 1 designer, PM, 3 developers",
-    // TODO: decisions: [{ title: "…", why: "…" }],
+    decisions: [
+      { title: "We chose to design Arabic-first and RTL from the start over translating an English layout", why: "because the brief made Arabic the default for every surface." },
+      { title: "We chose to put services and booking front and centre over a brand-first homepage", why: "because patients struggle to find services when booking flows are buried." },
+      { title: "We chose a calm tone, generous spacing and warm colour over a clinical or decorative look", why: "because most clinic sites in the region read as one or the other." },
+    ],
     tagline:
       "A calm, women-first wellness brand — designed Arabic-first.",
     overview:
@@ -165,7 +173,10 @@ export const projects: Project[] = [
       "Design intern. I redesigned the complaint management process and designed the OVR system and a patient-feedback mobile interface.",
     platforms: "Web (internal) + mobile",
     // TODO: team: "e.g. 1 designer, PM, 3 developers",
-    // TODO: decisions: [{ title: "…", why: "…" }],
+    decisions: [
+      { title: "We chose to strip every screen to its essential action over keeping the old layouts", why: "because the complaint system was unusable when patients were already stressed." },
+      { title: "We chose calm typography, big targets and no jargon over a denser interface", why: "because patients reach these screens at stressful moments." },
+    ],
     tagline: "Calm interfaces for people in crisis — not clever ones.",
     overview:
       "A non-profit heart foundation in Aswan needed to fix the way patients submit complaints, the way staff log internal incidents (OVR), and how patients access support on mobile. None of these are 'fun' problems. All of them are critical.",
@@ -210,7 +221,11 @@ export const projects: Project[] = [
       "Led UX/UI as a part-time, remote designer from concept to public launch: stakeholder interviews, competitor analysis, personas, user flows, wireframes and prototypes.",
     platforms: "iOS + Android",
     // TODO: team: "e.g. 1 designer, PM, 3 developers",
-    // TODO: decisions: [{ title: "…", why: "…" }],
+    decisions: [
+      { title: "We chose one hero, one message and one bold CTA over stacked promotions", why: "because the hero and promotions competed for attention, so users couldn't decide what to do." },
+      { title: "We chose icon + label navigation, locked to five tabs, over icon-only tabs", why: "because varied labels and icons slowed wayfinding." },
+      { title: "We chose one language per section with a clear locale switch over mixed-language screens", why: "because mixed languages increased cognitive load." },
+    ],
     tagline:
       "Clarity-first e-commerce — five clean tabs and one bold CTA per screen.",
     overview:
@@ -310,7 +325,11 @@ export const projects: Project[] = [
       "Freelance designer. I designed the full Arabic-first / RTL experience across web and mobile — landing page, course catalogue, sign-up, subscription and the learner's library.",
     platforms: "Web + mobile",
     // TODO: team: "e.g. 1 designer, PM, 3 developers",
-    // TODO: decisions: [{ title: "…", why: "…" }],
+    decisions: [
+      { title: "We chose to lead the landing page with the exam tracks over a general course catalogue", why: "because learners needed to find the right track fast, across many different exams." },
+      { title: "We chose a calm sign-in, a step-by-step joining guide and real subscriber proof over a bare sign-up form", why: "because many students are anxious before a high-stakes test." },
+      { title: "We chose one purple-and-gold system for web and mobile over separate designs per platform", why: "because learners needed to study on any device." },
+    ],
     tagline:
       "Intensive exam prep for Saudi students and teachers — designed Arabic-first.",
     overview:
@@ -393,7 +412,11 @@ export const projects: Project[] = [
       "Freelance designer for Alvatan Tours. I designed the mobile app and the web admin, and delivered the design system and full handoff.",
     platforms: "Mobile app + web admin",
     // TODO: team: "e.g. 1 designer, PM, 3 developers",
-    // TODO: decisions: [{ title: "…", why: "…" }],
+    decisions: [
+      { title: "We chose one app for every sector over separate apps per service", why: "because tourists were juggling a dozen disconnected apps to plan a single trip." },
+      { title: "We chose a paired admin dashboard over leaving operators to manage listings elsewhere", why: "because Alvatan Tours had no unified way to publish and manage its inventory." },
+      { title: "We chose calm typography and large tap targets over denser layouts", why: "because they hold up for stressed, on-the-go travelers." },
+    ],
     tagline:
       "Discover, plan and go — one travel companion for tours, restaurants, shopping, and rides.",
     overview:
@@ -492,8 +515,8 @@ export const projects: Project[] = [
   {
     slug: "bayt-alonoutha",
     n: "06",
-    name: "Bayt Al-Onoutha",
-    client: "House of Femininity — with Roma",
+    name: "Bayt Al-Onoutha — wellness membership app",
+    client: "بيت الأنوثة · House of Femininity · with Roma",
     sector: "Women's Wellness · Membership Platform",
     year: "2026",
     status: "live",
@@ -508,7 +531,11 @@ export const projects: Project[] = [
       "Designed the full product with the Roma team — onboarding, browsing, video player, subscription tiers, wallet and account.",
     platforms: "Web + mobile",
     // TODO: team: "e.g. 1 designer, PM, 3 developers",
-    // TODO: decisions: [{ title: "…", why: "…" }],
+    decisions: [
+      { title: "We chose to organise the library into six clear content wings over one long list of courses", why: "because members needed to discover courses across many themes." },
+      { title: "We chose a calm, rose-toned design system over a busier, content-heavy look", why: "because the platform could never feel clinical or overwhelming." },
+      { title: "We chose to keep subscription tiers, wallet and profile in one place over separate account areas", why: "because members needed to subscribe with confidence." },
+    ],
     tagline: "Everything that supports you to be — you.",
     overview:
       "Bayt Al-Onoutha (House of Femininity) is a women's wellness and self-development platform, designed with Roma. Members move through six themed 'wings' of video courses, join live coaching sessions, follow a daily emotional-fitness practice, and connect through a private community. The whole experience is Arabic-first and RTL, wrapped in a calm rose-and-cream brand. I designed the full product — from onboarding and browsing to the video player, subscription tiers, wallet and account.",
@@ -593,7 +620,7 @@ export const projects: Project[] = [
     client: "E-learning Marketplace",
     sector: "EdTech · Mobile App",
     year: "2026",
-    status: "live" /* TODO: add the public store link to liveLinks */,
+    status: "case-study",
     services: [
       "UX Research",
       "Mobile App Design",
@@ -605,7 +632,13 @@ export const projects: Project[] = [
       "Designed both sides of the app — the student store and the teacher studio — in English and Arabic (RTL) on one design system.",
     platforms: "Mobile app",
     // TODO: team: "e.g. 1 designer, PM, 3 developers",
-    // TODO: decisions: [{ title: "…", why: "…" }],
+    decisions: [
+      { title: "We chose one app with two modes over separate student and teacher apps", why: "because the product had to serve both audiences without splitting into two disjointed apps." },
+      { title: "We chose to design every flow twice, in English and Arabic RTL, over adding Arabic later", why: "because Arabic parity could not be an afterthought." },
+    ],
+    links: [
+      { label: "Behance case study", href: "https://www.behance.net/gallery/257770855/Edu-Xspace-E-learning-Marketplace-App" },
+    ],
     tagline: "Learn anything, anytime, anywhere — teachers publish, students learn.",
     overview:
       "Edu-Xspace is a two-sided learning marketplace built as one mobile app. Students browse courses, books and booklets, buy them, then watch lessons and read PDFs in-app or book live sessions. Teachers get a full studio to create courses and books, go live, manage their catalog and track earnings. Every flow is designed twice — English and Arabic (RTL) — on one shared design system spanning 50+ screens.",
@@ -659,7 +692,7 @@ export const projects: Project[] = [
     client: "Hiring Platform · B2B + B2C",
     sector: "HR Tech · Recruitment",
     year: "2026",
-    status: "live" /* TODO: add the public link to liveLinks */,
+    status: "case-study",
     services: [
       "UI/UX Design",
       "Mobile App Design",
@@ -671,7 +704,14 @@ export const projects: Project[] = [
       "Designed the candidate app with its voice-first onboarding, and the company dashboard and app, on one mobile design system.",
     platforms: "Mobile app + web dashboard",
     // TODO: team: "e.g. 1 designer, PM, 3 developers",
-    // TODO: decisions: [{ title: "…", why: "…" }],
+    decisions: [
+      { title: "We chose voice-first onboarding over forms", why: "because candidates dropped off while retyping their whole life into forms on a phone." },
+      { title: "We chose to let candidates confirm an AI-built profile over writing one from scratch", why: "because hand-built profiles came out thin and generic." },
+      { title: "We chose a clear consent step before candidates become discoverable over publishing profiles automatically", why: "because candidates had to feel like people, not rows in a database." },
+    ],
+    links: [
+      { label: "Behance case study", href: "https://www.behance.net/gallery/257972955/ISiRA-Voice-First-Hiring-Platform-UXUI-Case-Study" },
+    ],
     tagline: "Get discovered by great companies — build your profile with your voice.",
     overview:
       "ISiRA is a hiring platform that connects candidates with companies. It serves two sides: a candidate mobile app whose hook is voice, and a company dashboard and app for finding and unlocking talent. Instead of filling endless forms, you record a 30–60 second voice intro and the app builds your profile automatically from what you say. You confirm the details across a few quick steps, add your CV and documents, then publish and get discovered by great companies. On the company side, hiring teams filter the talent pool with a live candidate count, see a masked preview of matches, buy a bundle and unlock the profiles they want — then contact, export and hire. Candidates choose when to become discoverable, through a clear consent step.",
@@ -744,8 +784,12 @@ export const projects: Project[] = [
       "Designed the four-step checkout, the approval workflow for sales and accounting, and MTN Wallet — a virtual wallet for cross-platform payments and personal finance tracking — in Arabic and English, on desktop and mobile.",
     platforms: "Web + mobile",
     // TODO: team: "e.g. 1 designer, PM, 3 developers",
-    // TODO: decisions: [{ title: "…", why: "…" }],
-    // TODO: if Ahmed confirms the MTN results (30% sales, 94% satisfaction) came from this product, add them to outcomes.
+    decisions: [
+      { title: "We chose a four-step checkout over explaining terms in chat", why: "because installment terms and bank details sent over chat felt unsafe and slow for clients." },
+      { title: "We chose one approval workflow with a clear status over receipts in different channels", why: "because sales had no single status to check and accounting tracked installment schedules by hand." },
+    ],
+    outcomeNote:
+      "Part of Ahmed's MTN work, where the two main platforms saw a 30% increase in sales and 94% user satisfaction.",
     tagline: "One secure checkout — pay in full, by transfer or in installments.",
     overview:
       "mtnPayment is the payment layer behind MTN's learning and wellness platforms. It takes a client from their cart to a confirmed payment in four steps — in Arabic or English, on desktop or mobile — whether they pay in full, by bank transfer or in installments. After the checkout, we released MTN Wallet: a separate service added to every system and linked to the payment solution, where learners top up once, pay for courses and installments from their balance, and always see what they owe.",
