@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, ArrowUpRight, ExternalLink } from "lucide-react";
-import { projects, getProject } from "@/lib/projects";
+import { projects, getProject, statusLabel } from "@/lib/projects";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { PhoneMock, BrowserMock } from "@/components/Mockups";
@@ -148,7 +148,10 @@ export default async function ProjectPage({
         <header className="px-5 md:px-8 pt-10 pb-14 md:pb-20">
           <div className="mx-auto max-w-[1100px] text-center">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-5 mb-12 md:mb-16 max-w-3xl mx-auto">
-              <MetaCell label="Project" value={`${project.n} / 0${projects.length}`} />
+              <MetaCell
+                label="Project"
+                value={`${String(projects.indexOf(project) + 1).padStart(2, "0")} / ${String(projects.length).padStart(2, "0")}`}
+              />
               <MetaCell label="Client" value={project.client} />
               <MetaCell label="Year" value={project.year} />
               <MetaCell label="Services" value={project.services.join(", ")} />
@@ -161,6 +164,32 @@ export default async function ProjectPage({
             </p>
           </div>
         </header>
+
+        {/* TL;DR — the 10-second version for recruiters */}
+        <section className="px-5 md:px-8 pb-10 md:pb-14">
+          <div className="mx-auto max-w-[1100px]">
+            <div
+              className="rounded-[24px] border border-[var(--color-border)] p-6 md:p-8"
+              style={{ backgroundColor: `${project.hero.accent}14` }}
+            >
+              <p className="mono uppercase text-[10px] tracking-[0.22em] text-[var(--color-fg-muted)] mb-5">
+                TL;DR
+              </p>
+              <dl className="grid grid-cols-2 md:grid-cols-5 gap-x-6 gap-y-5">
+                {project.roleTitle && (
+                  <TldrCell label="My role" value={project.roleTitle} />
+                )}
+                {project.team && <TldrCell label="Team" value={project.team} />}
+                <TldrCell label="Timeline" value={project.year} />
+                {project.platforms && (
+                  <TldrCell label="Platforms" value={project.platforms} />
+                )}
+                <TldrCell label="Status" value={statusLabel[project.status]} />
+                <TldrCell label="Sector" value={project.sector} />
+              </dl>
+            </div>
+          </div>
+        </section>
 
         {/* Hero visual — real promo render if provided, otherwise mockup grid */}
         <section className="px-5 md:px-8">
@@ -215,6 +244,20 @@ export default async function ProjectPage({
             </div>
           </div>
         </section>
+
+        {/* My role — what Ahmed personally owned */}
+        {project.role && (
+          <CaseSection label="My role">
+            <p className="display text-xl md:text-[26px] leading-[1.35]">
+              {project.role}
+            </p>
+            {project.team && (
+              <p className="mt-4 text-[var(--color-fg-muted)]">
+                Team: {project.team}
+              </p>
+            )}
+          </CaseSection>
+        )}
 
         {/* Overview — sidebar label + sentence-per-line body */}
         <CaseSection label="Overview">
@@ -381,6 +424,30 @@ export default async function ProjectPage({
           </CaseSection>
         )}
 
+        {/* Key decisions — trade-offs and why */}
+        {project.decisions && project.decisions.length > 0 && (
+          <CaseSection label="Key decisions">
+            <ol className="space-y-6">
+              {project.decisions.map((d, i) => (
+                <li
+                  key={d.title}
+                  className="border-b border-[var(--color-border)] pb-6 last:border-b-0"
+                >
+                  <p className="mono text-[var(--color-fg-subtle)] mb-2 text-sm">
+                    {String(i + 1).padStart(2, "0")}
+                  </p>
+                  <p className="display text-xl md:text-[26px] leading-[1.3] mb-2">
+                    {d.title}
+                  </p>
+                  <p className="text-[var(--color-fg-muted)] leading-relaxed">
+                    {d.why}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </CaseSection>
+        )}
+
         {/* Outcome */}
         <CaseSection label="Outcome">
           <OutcomeBlock
@@ -424,6 +491,19 @@ export default async function ProjectPage({
       </main>
       <Footer />
     </>
+  );
+}
+
+function TldrCell({ label, value }: { label: string; value: string }) {
+  return (
+    <div>
+      <dt className="mono text-[var(--color-fg-subtle)] uppercase text-[11px] tracking-[0.12em] mb-1.5">
+        {label}
+      </dt>
+      <dd className="text-sm md:text-base text-[var(--color-fg)] leading-snug">
+        {value}
+      </dd>
+    </div>
   );
 }
 
