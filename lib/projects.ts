@@ -1,4 +1,16 @@
-export type ProjectStatus = "live" | "internal" | "in-progress" | "completed";
+// Status labels shown on cards and case-study pages:
+//   live       → a public product people can use today
+//   case-study → shipped or delivered work shown as a case study, no public link
+//   internal   → shipped inside a company, not public
+export type ProjectStatus = "live" | "case-study" | "internal";
+
+export const statusLabel: Record<ProjectStatus, string> = {
+  live: "Live",
+  "case-study": "Case study",
+  internal: "Internal",
+};
+
+export type KeyDecision = { title: string; why: string };
 
 export type ProjectLink = { label: string; href: string };
 
@@ -36,6 +48,16 @@ export type Project = {
   hero: { bg: string; fg: string; accent: string; image?: string; imageAspect?: string };
   mockups: ProjectMockup[];
   artifacts?: ProjectArtifact[];
+  /** Short role title for the TL;DR box, e.g. "Lead UX/UI designer". */
+  roleTitle?: string;
+  /** What Ahmed personally owned on this project. */
+  role?: string;
+  /** e.g. "1 designer, 1 PM, 3 developers". Hidden until filled in. */
+  team?: string;
+  /** e.g. "Web + mobile". */
+  platforms?: string;
+  /** 2–3 trade-offs and why each choice was made. Hidden until filled in. */
+  decisions?: KeyDecision[];
 };
 
 export const projects: Project[] = [
@@ -43,11 +65,17 @@ export const projects: Project[] = [
     slug: "fittra-clinic",
     n: "01",
     name: "Fittra Clinic",
-    client: "Fittra Clinic — بيت الأنوثة",
+    client: "Fittra Clinic — بيت الأنوثة · Roma MPH",
     sector: "Healthcare · Women's Wellness",
-    year: "2024 — present",
+    year: "2025 — present",
     status: "live",
     services: ["UI/UX Design", "Web Design", "Brand UI", "Arabic-first / RTL"],
+    roleTitle: "Product designer · Roma MPH",
+    role:
+      "Product designer at Roma MPH. I owned the full design cycle — research with the clinic team, information architecture, Arabic-first UI and developer handoff — on the shared Roma MPH design system.",
+    platforms: "Web · desktop + mobile",
+    // TODO: team: "e.g. 1 designer, PM, 3 developers",
+    // TODO: decisions: [{ title: "…", why: "…" }],
     tagline:
       "A calm, women-first wellness brand — designed Arabic-first.",
     overview:
@@ -67,6 +95,8 @@ export const projects: Project[] = [
     outcomes: ["Live in Arabic", "Warm clinic brand", "Clear booking flow"],
     liveLinks: [
       { label: "fittraclinic.com", href: "https://fittraclinic.com/ar" },
+      { label: "fittrastream.com", href: "https://fittrastream.com/en" },
+      { label: "fittratraining.com", href: "https://www.fittratraining.com/ar" },
     ],
     hero: {
       bg: "#FBF7F0",
@@ -130,6 +160,12 @@ export const projects: Project[] = [
     year: "2022 — 2023",
     status: "internal",
     services: ["UI/UX Design", "Mobile App", "Internal Systems"],
+    roleTitle: "Design intern",
+    role:
+      "Design intern. I redesigned the complaint management process and designed the OVR system and a patient-feedback mobile interface.",
+    platforms: "Web (internal) + mobile",
+    // TODO: team: "e.g. 1 designer, PM, 3 developers",
+    // TODO: decisions: [{ title: "…", why: "…" }],
     tagline: "Calm interfaces for people in crisis — not clever ones.",
     overview:
       "A non-profit heart foundation in Aswan needed to fix the way patients submit complaints, the way staff log internal incidents (OVR), and how patients access support on mobile. None of these are 'fun' problems. All of them are critical.",
@@ -160,7 +196,7 @@ export const projects: Project[] = [
     name: "Brandi Mobile App",
     client: "Brandi — E-commerce",
     sector: "E-commerce · Mobile",
-    year: "2025",
+    year: "Aug – Dec 2025",
     status: "live",
     services: [
       "UX Research",
@@ -169,6 +205,12 @@ export const projects: Project[] = [
       "Mobile App Design",
       "Design System",
     ],
+    roleTitle: "Lead UX/UI designer",
+    role:
+      "Led UX/UI as a part-time, remote designer from concept to public launch: stakeholder interviews, competitor analysis, personas, user flows, wireframes and prototypes.",
+    platforms: "iOS + Android",
+    // TODO: team: "e.g. 1 designer, PM, 3 developers",
+    // TODO: decisions: [{ title: "…", why: "…" }],
     tagline:
       "Clarity-first e-commerce — five clean tabs and one bold CTA per screen.",
     overview:
@@ -187,7 +229,7 @@ export const projects: Project[] = [
       "Implementation in four sprints — IA cleanup, visual system, sticky CTA + checkout + personalization, localization policy",
     ],
     outcomes: [
-      "Live on Google Play",
+      "Live on Google Play and the App Store",
       "5-tab navigation, locked",
       "3-step checkout",
       "Single-hero home pattern",
@@ -253,16 +295,22 @@ export const projects: Project[] = [
     slug: "injaz",
     n: "04",
     name: "Injaz Educational Platform",
-    client: "Injaz — منصة إنجاز التعليمية",
+    client: "Injaz — منصة إنجاز التعليمية · Freelance",
     sector: "EdTech · Exam Prep",
-    year: "2021 — 2022",
-    status: "completed",
+    year: "2023 onward" /* TODO: confirm exact freelance dates */,
+    status: "live",
     services: [
       "UI/UX Design",
       "Web + Mobile",
       "Arabic-first / RTL",
       "Design System",
     ],
+    roleTitle: "Freelance designer",
+    role:
+      "Freelance designer. I designed the full Arabic-first / RTL experience across web and mobile — landing page, course catalogue, sign-up, subscription and the learner's library.",
+    platforms: "Web + mobile",
+    // TODO: team: "e.g. 1 designer, PM, 3 developers",
+    // TODO: decisions: [{ title: "…", why: "…" }],
     tagline:
       "Intensive exam prep for Saudi students and teachers — designed Arabic-first.",
     overview:
@@ -333,13 +381,19 @@ export const projects: Project[] = [
     client: "Alvatan Tours — Freelance",
     sector: "Travel & Tourism",
     year: "2023 — 2025",
-    status: "completed",
+    status: "case-study",
     services: [
       "UX Research",
       "Mobile App Design",
       "Admin Dashboard",
       "Design System",
     ],
+    roleTitle: "Freelance designer",
+    role:
+      "Freelance designer for Alvatan Tours. I designed the mobile app and the web admin, and delivered the design system and full handoff.",
+    platforms: "Mobile app + web admin",
+    // TODO: team: "e.g. 1 designer, PM, 3 developers",
+    // TODO: decisions: [{ title: "…", why: "…" }],
     tagline:
       "Discover, plan and go — one travel companion for tours, restaurants, shopping, and rides.",
     overview:
@@ -449,6 +503,12 @@ export const projects: Project[] = [
       "Arabic-first / RTL",
       "Design System",
     ],
+    roleTitle: "Product designer · with Roma",
+    role:
+      "Designed the full product with the Roma team — onboarding, browsing, video player, subscription tiers, wallet and account.",
+    platforms: "Web + mobile",
+    // TODO: team: "e.g. 1 designer, PM, 3 developers",
+    // TODO: decisions: [{ title: "…", why: "…" }],
     tagline: "Everything that supports you to be — you.",
     overview:
       "Bayt Al-Onoutha (House of Femininity) is a women's wellness and self-development platform, designed with Roma. Members move through six themed 'wings' of video courses, join live coaching sessions, follow a daily emotional-fitness practice, and connect through a private community. The whole experience is Arabic-first and RTL, wrapped in a calm rose-and-cream brand. I designed the full product — from onboarding and browsing to the video player, subscription tiers, wallet and account.",
@@ -533,13 +593,19 @@ export const projects: Project[] = [
     client: "E-learning Marketplace",
     sector: "EdTech · Mobile App",
     year: "2026",
-    status: "completed",
+    status: "live" /* TODO: add the public store link to liveLinks */,
     services: [
       "UX Research",
       "Mobile App Design",
       "Design System",
       "EN + Arabic (RTL)",
     ],
+    roleTitle: "Product designer",
+    role:
+      "Designed both sides of the app — the student store and the teacher studio — in English and Arabic (RTL) on one design system.",
+    platforms: "Mobile app",
+    // TODO: team: "e.g. 1 designer, PM, 3 developers",
+    // TODO: decisions: [{ title: "…", why: "…" }],
     tagline: "Learn anything, anytime, anywhere — teachers publish, students learn.",
     overview:
       "Edu-Xspace is a two-sided learning marketplace built as one mobile app. Students browse courses, books and booklets, buy them, then watch lessons and read PDFs in-app or book live sessions. Teachers get a full studio to create courses and books, go live, manage their catalog and track earnings. Every flow is designed twice — English and Arabic (RTL) — on one shared design system spanning 50+ screens.",
@@ -593,13 +659,19 @@ export const projects: Project[] = [
     client: "Hiring Platform · B2B + B2C",
     sector: "HR Tech · Recruitment",
     year: "2026",
-    status: "completed",
+    status: "live" /* TODO: add the public link to liveLinks */,
     services: [
       "UI/UX Design",
       "Mobile App Design",
       "Voice-first UX",
       "Design System",
     ],
+    roleTitle: "Product designer",
+    role:
+      "Designed the candidate app with its voice-first onboarding, and the company dashboard and app, on one mobile design system.",
+    platforms: "Mobile app + web dashboard",
+    // TODO: team: "e.g. 1 designer, PM, 3 developers",
+    // TODO: decisions: [{ title: "…", why: "…" }],
     tagline: "Get discovered by great companies — build your profile with your voice.",
     overview:
       "ISiRA is a hiring platform that connects candidates with companies. It serves two sides: a candidate mobile app whose hook is voice, and a company dashboard and app for finding and unlocking talent. Instead of filling endless forms, you record a 30–60 second voice intro and the app builds your profile automatically from what you say. You confirm the details across a few quick steps, add your CV and documents, then publish and get discovered by great companies. On the company side, hiring teams filter the talent pool with a live candidate count, see a masked preview of matches, buy a bundle and unlock the profiles they want — then contact, export and hire. Candidates choose when to become discoverable, through a clear consent step.",
@@ -667,6 +739,13 @@ export const projects: Project[] = [
       "Web + Mobile",
       "Arabic-first / RTL",
     ],
+    roleTitle: "Product designer",
+    role:
+      "Designed the four-step checkout, the approval workflow for sales and accounting, and MTN Wallet — a virtual wallet for cross-platform payments and personal finance tracking — in Arabic and English, on desktop and mobile.",
+    platforms: "Web + mobile",
+    // TODO: team: "e.g. 1 designer, PM, 3 developers",
+    // TODO: decisions: [{ title: "…", why: "…" }],
+    // TODO: if Ahmed confirms the MTN results (30% sales, 94% satisfaction) came from this product, add them to outcomes.
     tagline: "One secure checkout — pay in full, by transfer or in installments.",
     overview:
       "mtnPayment is the payment layer behind MTN's learning and wellness platforms. It takes a client from their cart to a confirmed payment in four steps — in Arabic or English, on desktop or mobile — whether they pay in full, by bank transfer or in installments. After the checkout, we released MTN Wallet: a separate service added to every system and linked to the payment solution, where learners top up once, pay for courses and installments from their balance, and always see what they owe.",
@@ -686,7 +765,7 @@ export const projects: Project[] = [
       "One tracked payment flow",
       "Installments made clear",
       "Arabic RTL + mobile",
-      "Grew into MTN Wallet",
+      "MTN Wallet released",
     ],
     liveLinks: [
       { label: "mtnpayment.com", href: "https://www.mtnpayment.com/en" },
