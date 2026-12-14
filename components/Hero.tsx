@@ -42,10 +42,16 @@ export default function Hero() {
 
       // Scroll: parallax layers drift at different speeds as the hero leaves
       const st = { trigger: root.current, start: "top top", end: "bottom top", scrub: true };
-      gsap.to(q("[data-portrait]"), { yPercent: 18, ease: "none", scrollTrigger: st });
-      gsap.to(q("[data-proof]"), { yPercent: -60, rotate: -14, ease: "none", scrollTrigger: st });
-      gsap.to(q("[data-smiley]"), { yPercent: -120, rotate: 40, ease: "none", scrollTrigger: st });
-      gsap.to(q("[data-copy]"), { yPercent: -10, autoAlpha: 0.2, ease: "none", scrollTrigger: { ...st, start: "30% top" } });
+      if (window.matchMedia("(min-width: 1024px)").matches) {
+        gsap.to(q("[data-portrait]"), { yPercent: 18, ease: "none", scrollTrigger: st });
+        gsap.to(q("[data-proof]"), { yPercent: -60, rotate: -14, ease: "none", scrollTrigger: st });
+        gsap.to(q("[data-smiley]"), { yPercent: -120, rotate: 40, ease: "none", scrollTrigger: st });
+        gsap.to(q("[data-copy]"), { yPercent: -10, autoAlpha: 0.2, ease: "none", scrollTrigger: { ...st, start: "30% top" } });
+      } else {
+        // Phones: gentle drift only, the copy never fades
+        gsap.to(q("[data-portrait] img"), { yPercent: 8, ease: "none", scrollTrigger: { trigger: q("[data-portrait]")[0], start: "top top", end: "bottom top", scrub: true } });
+        gsap.to(q("[data-proof]"), { yPercent: -18, ease: "none", scrollTrigger: { trigger: q("[data-portrait]")[0], start: "top top", end: "bottom top", scrub: true } });
+      }
       gsap.to(q("[data-scroll] svg"), { y: 6, repeat: -1, yoyo: true, duration: 0.8, ease: "sine.inOut" });
 
       // Proof card tilts toward the pointer
@@ -68,20 +74,19 @@ export default function Hero() {
   return (
     <section ref={root} id="top" className="relative overflow-hidden px-5 md:px-8 pt-28 md:pt-32 pb-14 md:pb-20">
       <div className="mx-auto max-w-[1400px]">
-        <div data-status data-hide className="mono mb-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-[var(--color-fg-muted)]">
-          <span className="flex items-center gap-2">
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#D4FF3A] opacity-70" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#D4FF3A]" />
-            </span>
-            Available for work
-          </span>
-          <span>{LOCATION_LINE}</span>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-start">
           {/* Copy */}
           <div data-copy className="lg:col-span-7 relative z-10">
+            <div data-status data-hide className="mono mb-6 lg:mb-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-[var(--color-fg-muted)]">
+              <span className="flex items-center gap-2">
+                <span className="relative flex h-2.5 w-2.5">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#D4FF3A] opacity-70" />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#D4FF3A]" />
+                </span>
+                Available for work
+              </span>
+              <span>{LOCATION_LINE}</span>
+            </div>
             <p data-eyebrow data-hide className="hand text-xl md:text-2xl -rotate-2 mb-3">{TITLE} →</p>
             <h1 data-headline data-hide className="display distress text-[clamp(3.6rem,10.5vw,9.6rem)]">
               I design products that <span className="lime">sell,</span>
@@ -125,8 +130,8 @@ export default function Hero() {
           </div>
 
           {/* Art */}
-          <div className="lg:col-span-5 relative min-h-[520px] md:min-h-[620px] [perspective:900px]">
-            <div data-portrait data-hide className="absolute right-0 top-0 h-[480px] md:h-[600px] w-[82%] md:w-[88%] overflow-hidden rounded-2xl">
+          <div className="lg:col-span-5 relative order-first lg:order-none pb-[150px] sm:pb-[170px] lg:pb-0 lg:min-h-[620px] [perspective:900px]">
+            <div data-portrait data-hide className="relative h-[min(440px,112vw)] w-full overflow-hidden rounded-2xl lg:absolute lg:right-0 lg:top-0 lg:h-[600px] lg:w-[88%]">
               <Image
                 src="/ahmed.jpg"
                 alt="Ahmed Elkfrawy"
@@ -138,7 +143,7 @@ export default function Hero() {
               <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#0A0A0A]" />
             </div>
 
-            <p data-note data-hide className="hand absolute right-4 top-6 rotate-[-6deg] text-lg md:text-2xl !text-[#F2F2EE] text-right leading-tight">
+            <p data-note data-hide className="hand absolute right-4 top-5 lg:top-6 rotate-[-6deg] text-base sm:text-lg md:text-2xl !text-[#F2F2EE] text-right leading-tight drop-shadow-[0_2px_8px_rgba(0,0,0,.8)]">
               no dark patterns.<br />just good UX.
             </p>
 
@@ -146,22 +151,23 @@ export default function Hero() {
               data-proof
               data-hide
               data-cursor-label="Proof"
-              className="torn-top absolute left-0 md:-left-6 top-[300px] md:top-[300px] w-[270px] md:w-[300px] -rotate-[5deg] bg-[#D4FF3A] text-[#0A0A0A] px-6 pt-7 pb-6 shadow-[0_30px_70px_rgba(0,0,0,.65)] [transform-style:preserve-3d]"
+              className="torn-top absolute left-2 bottom-0 lg:bottom-auto lg:left-[-24px] lg:top-[300px] w-[min(232px,60vw)] sm:w-[260px] lg:w-[300px] -rotate-[4deg] lg:-rotate-[5deg] bg-[#D4FF3A] text-[#0A0A0A] px-5 pt-6 pb-5 lg:px-6 lg:pt-7 lg:pb-6 shadow-[0_30px_70px_rgba(0,0,0,.65)] [transform-style:preserve-3d]"
             >
               <p className="font-[family-name:var(--font-hand)] text-lg -rotate-2">the proof →</p>
-              <p className="display text-[84px] md:text-[96px] mt-1">+<span data-count>40</span>%</p>
-              <p className="mt-1 text-sm font-bold leading-snug">Sales growth in Q1 2026<br />on a Roma MPH platform</p>
-              <div className="my-4 border-t-2 border-dashed border-black/40" />
-              <div className="flex gap-6">
-                <div><p className="display text-4xl">30%</p><p className="font-[family-name:var(--font-mono)] text-[10px] font-bold tracking-[0.1em]">SALES · MTN</p></div>
-                <div><p className="display text-4xl">94%</p><p className="font-[family-name:var(--font-mono)] text-[10px] font-bold tracking-[0.1em]">SATISFACTION · MTN</p></div>
+              <p className="display text-[clamp(52px,15vw,76px)] lg:text-[96px] mt-1">+<span data-count>40</span>%</p>
+              <p className="mt-1 text-[13px] lg:text-sm font-bold leading-snug">Sales growth in Q1 2026<br />on a Roma MPH platform</p>
+              <div className="my-3 lg:my-4 border-t-2 border-dashed border-black/40" />
+              <div className="flex items-end gap-5">
+                <div><p className="display text-[32px] lg:text-4xl">30%</p><p className="text-[11px] font-bold uppercase tracking-wide">more sales</p></div>
+                <div><p className="display text-[32px] lg:text-4xl">94%</p><p className="text-[11px] font-bold uppercase tracking-wide">satisfaction</p></div>
               </div>
-              <div className="mt-4 flex h-6 items-end gap-[2px]" aria-hidden>
+              <p className="mt-1.5 font-[family-name:var(--font-mono)] text-[10px] font-bold tracking-[0.12em] opacity-70">BOTH AT MTN · 2024–25</p>
+              <div className="mt-3 lg:mt-4 flex h-5 lg:h-6 items-end gap-[2px]" aria-hidden>
                 {BARS.map((w, i) => <span key={i} data-bar className="block h-full bg-[#0A0A0A]" style={{ width: w }} />)}
               </div>
             </div>
 
-            <div data-smiley data-hide className="absolute -bottom-2 right-0 md:right-2">
+            <div data-smiley data-hide className="absolute right-4 bottom-6 lg:-bottom-2 lg:right-2 origin-bottom-right scale-[.62] sm:scale-75 lg:scale-100">
               <Smiley size={130} />
             </div>
           </div>
