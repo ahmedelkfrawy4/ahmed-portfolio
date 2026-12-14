@@ -16,6 +16,10 @@ import OutcomeBlock from "@/components/OutcomeBlock";
 import ResponsivePairs from "@/components/ResponsivePairs";
 import ArtifactsBlock from "@/components/ArtifactsBlock";
 import JsonLd from "@/components/JsonLd";
+import SplitReveal from "@/components/anim/SplitReveal";
+import Reveal from "@/components/anim/Reveal";
+import CaseHero from "@/components/anim/CaseHero";
+import ScrollProgress from "@/components/anim/ScrollProgress";
 
 const SITE = "https://ahmedelkfrawy.com";
 
@@ -128,127 +132,92 @@ export default async function ProjectPage({
       <JsonLd data={creativeWorkLd} />
       <JsonLd data={breadcrumbLd} />
       <Nav />
-      <main id="main-content" className="relative">
+      <main id="main-content" className="case-main relative">
         {project.slug === "baba-guide" && <CaseMotifs />}
+        <ScrollProgress />
         {/* Back link */}
         <div className="px-5 md:px-8 pt-28 md:pt-32">
-          <div className="mx-auto max-w-[1100px]">
-            <Link
-              href="/#projects"
-              data-cursor="hover"
-              className="mono inline-flex items-center gap-2 text-[var(--color-fg-muted)] hover:text-[var(--color-fg)] transition-colors"
-            >
+          <div className="mx-auto max-w-[1200px]">
+            <Link href="/#projects" className="mono inline-flex items-center gap-2 text-[var(--color-fg-subtle)] hover:text-[#D4FF3A] transition-colors">
               <ArrowLeft className="size-3.5" />
-              back to all projects
+              Back to all projects
+              <span className="ml-3 lime">Case study {String(projects.indexOf(project) + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}</span>
             </Link>
           </div>
         </div>
 
-        {/* Header — meta row on top, big title, tagline underneath */}
-        <header className="px-5 md:px-8 pt-10 pb-14 md:pb-20">
-          <div className="mx-auto max-w-[1100px] text-center">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-5 mb-12 md:mb-16 max-w-3xl mx-auto">
-              <MetaCell
-                label="Project"
-                value={`${String(projects.indexOf(project) + 1).padStart(2, "0")} / ${String(projects.length).padStart(2, "0")}`}
-              />
-              <MetaCell label="Client" value={project.client} />
-              <MetaCell label="Year" value={project.year} />
-              <MetaCell label="Services" value={project.services.join(", ")} />
+        {/* Header */}
+        <header className="px-5 md:px-8 pt-8 pb-10">
+          <div className="mx-auto max-w-[1200px]">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="chip">{project.sector}</span>
+              <span className={`chip ${project.status === "live" ? "chip-solid" : "chip-muted"}`}>
+                {project.status === "live" ? "● " : ""}{statusLabel[project.status]}
+              </span>
             </div>
-            <h1 className="display uppercase text-[clamp(3rem,11vw,9rem)] leading-[0.92] tracking-tight mb-6">
-              {project.name}
-            </h1>
-            <p className="display italic text-xl md:text-3xl text-[var(--color-fg-muted)] max-w-3xl mx-auto leading-snug">
+            <SplitReveal as="h1" mode="intro" stagger={0.02} className="display distress mt-5 text-[clamp(3.4rem,10vw,9.5rem)]">
+              {project.name}<span className="lime">.</span>
+            </SplitReveal>
+            <SplitReveal as="p" mode="intro" type="lines" delay={0.4} className="hand mt-4 max-w-4xl text-2xl md:text-3xl -rotate-1 !text-[var(--color-fg)]">
               {project.tagline}
-            </p>
+            </SplitReveal>
+
+            {/* TL;DR bar */}
+            <Reveal stagger={0.06} className="mt-10 grid grid-cols-2 md:grid-cols-5 overflow-hidden rounded-xl border border-white/10">
+              {[
+                project.roleTitle && ["My role", project.roleTitle],
+                project.team && ["Team", project.team],
+                ["Timeline", project.year],
+                project.platforms && ["Platforms", project.platforms],
+                ["Status", statusLabel[project.status]],
+                ["Client", project.client],
+              ]
+                .filter(Boolean)
+                .slice(0, 5)
+                .map((cell) => {
+                  const [label, value] = cell as string[];
+                  return (
+                    <div key={label} className="border-white/10 p-4 md:p-5 [&:not(:first-child)]:border-l max-md:[&:nth-child(odd)]:border-l-0 max-md:border-t max-md:[&:nth-child(-n+2)]:border-t-0">
+                      <p className="mono text-[10px] text-[var(--color-fg-subtle)]">{label}</p>
+                      <p className={`mt-1.5 text-sm md:text-[15px] font-medium leading-snug ${label === "Status" && project.status === "live" ? "lime" : ""}`}>{value}</p>
+                    </div>
+                  );
+                })}
+            </Reveal>
           </div>
         </header>
 
-        {/* TL;DR — the 10-second version for recruiters */}
-        <section className="px-5 md:px-8 pb-10 md:pb-14">
-          <div className="mx-auto max-w-[1100px]">
-            <div
-              className="rounded-[24px] border border-[var(--color-border)] p-6 md:p-8"
-              style={{ backgroundColor: `${project.hero.accent}14` }}
-            >
-              <p className="mono uppercase text-[10px] tracking-[0.22em] text-[var(--color-fg-muted)] mb-5">
-                TL;DR
-              </p>
-              <dl className="grid grid-cols-2 md:grid-cols-5 gap-x-6 gap-y-5">
-                {project.roleTitle && (
-                  <TldrCell label="My role" value={project.roleTitle} />
-                )}
-                {project.team && <TldrCell label="Team" value={project.team} />}
-                <TldrCell label="Timeline" value={project.year} />
-                {project.platforms && (
-                  <TldrCell label="Platforms" value={project.platforms} />
-                )}
-                <TldrCell label="Status" value={statusLabel[project.status]} />
-                <TldrCell label="Sector" value={project.sector} />
-              </dl>
-            </div>
-          </div>
-        </section>
-
-        {/* Hero visual — real promo render if provided, otherwise mockup grid */}
-        <section className="px-5 md:px-8">
-          <div className="mx-auto max-w-[1100px]">
-            <div
-              className="relative rounded-[28px] overflow-hidden p-6 md:p-10"
-              style={{ backgroundColor: project.hero.bg, color: project.hero.fg }}
-            >
+        {/* Hero visual */}
+        <section className="px-5 md:px-8 pb-6">
+          <div className="mx-auto max-w-[1200px]">
+            <CaseHero>
               {project.hero.image ? (
-                <div
-                  className="relative w-full overflow-hidden rounded-2xl"
-                  style={{ aspectRatio: project.hero.imageAspect ?? "16 / 10" }}
-                >
-                  <Image
-                    src={project.hero.image}
-                    alt={`${project.name} hero`}
-                    fill
-                    priority
-                    sizes="(min-width: 1100px) 1040px, 100vw"
-                    className="object-cover"
-                  />
+                <div className="relative w-full overflow-hidden rounded-2xl border border-white/10" style={{ aspectRatio: project.hero.imageAspect ?? "16 / 10" }}>
+                  <Image data-parallax src={project.hero.image} alt={`${project.name} hero`} fill priority sizes="(min-width: 1200px) 1200px, 100vw" className="object-cover" />
                 </div>
               ) : (
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 max-w-3xl mx-auto">
-                  {project.mockups.slice(0, 3).map((m, i) =>
-                    m.type === "browser" ? (
-                      <div
-                        key={m.label}
-                        className={
-                          i === 0
-                            ? "col-span-2 md:col-span-2"
-                            : "col-span-2 md:col-span-1"
-                        }
-                      >
-                        <BrowserMock
-                          bg={project.hero.bg}
-                          fg={project.hero.fg}
-                          accent={project.hero.accent}
-                        />
-                      </div>
-                    ) : (
-                      <PhoneMock
-                        key={m.label}
-                        bg={project.hero.bg}
-                        fg={project.hero.fg}
-                        accent={project.hero.accent}
-                      />
-                    ),
-                  )}
+                <div className="rounded-2xl p-6 md:p-10" style={{ backgroundColor: project.hero.bg }}>
+                  <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 max-w-3xl mx-auto">
+                    {project.mockups.slice(0, 3).map((m, i) =>
+                      m.type === "browser" ? (
+                        <div key={m.label} className={i === 0 ? "col-span-2" : "col-span-2 md:col-span-1"}>
+                          <BrowserMock bg={project.hero.bg} fg={project.hero.fg} accent={project.hero.accent} />
+                        </div>
+                      ) : (
+                        <PhoneMock key={m.label} bg={project.hero.bg} fg={project.hero.fg} accent={project.hero.accent} />
+                      ),
+                    )}
+                  </div>
                 </div>
               )}
-            </div>
+            </CaseHero>
           </div>
         </section>
 
         {/* My role — what Ahmed personally owned */}
         {project.role && (
           <CaseSection label="My role">
-            <p className="display text-xl md:text-[26px] leading-[1.35]">
+            <p className="lead text-xl md:text-[26px] leading-[1.4]">
               {project.role}
             </p>
             {project.team && (
@@ -436,7 +405,7 @@ export default async function ProjectPage({
                   <p className="mono text-[var(--color-fg-subtle)] mb-2 text-sm">
                     {String(i + 1).padStart(2, "0")}
                   </p>
-                  <p className="display text-xl md:text-[26px] leading-[1.3] mb-2">
+                  <p className="lead text-xl md:text-[24px] leading-[1.3] mb-2">
                     {d.title}
                   </p>
                   <p className="text-[var(--color-fg-muted)] leading-relaxed">
@@ -458,35 +427,17 @@ export default async function ProjectPage({
         </CaseSection>
 
         {/* Prev / Next */}
-        <section className="px-5 md:px-8 py-16 md:py-20 border-t border-[var(--color-border)]">
-          <div className="mx-auto max-w-[1100px] grid grid-cols-1 md:grid-cols-2 gap-5">
-            <Link
-              href={`/projects/${prev.slug}`}
-              data-cursor="hover"
-              className="group block rounded-[24px] border border-[var(--color-border)] p-6 md:p-7 hover:bg-[var(--color-surface)] transition-colors"
-            >
-              <p className="mono text-[var(--color-fg-muted)] mb-2 flex items-center gap-2 text-sm uppercase tracking-wide">
-                <ArrowLeft className="size-3.5" />
-                Previous
-              </p>
-              <p className="display text-2xl md:text-3xl leading-tight">
-                {prev.name}
-              </p>
+        <section className="px-5 md:px-8 py-16 md:py-20 border-t border-white/10">
+          <Reveal className="mx-auto max-w-[1200px] grid grid-cols-1 md:grid-cols-2 gap-5">
+            <Link href={`/projects/${prev.slug}`} data-cursor-label="Prev" className="group block rounded-xl border border-white/10 p-6 md:p-8 transition-colors hover:border-[#D4FF3A]">
+              <p className="mono text-[var(--color-fg-subtle)] flex items-center gap-2"><ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-1" />Previous</p>
+              <p className="display mt-3 text-3xl md:text-5xl">{prev.name}</p>
             </Link>
-            <Link
-              href={`/projects/${next.slug}`}
-              data-cursor="hover"
-              className="group block rounded-[24px] border border-[var(--color-border)] p-6 md:p-7 hover:bg-[var(--color-surface)] transition-colors text-right md:text-left"
-            >
-              <p className="mono text-[var(--color-fg-muted)] mb-2 flex items-center gap-2 md:justify-end text-sm uppercase tracking-wide">
-                Next
-                <ArrowUpRight className="size-3.5" />
-              </p>
-              <p className="display text-2xl md:text-3xl leading-tight md:text-right">
-                {next.name}
-              </p>
+            <Link href={`/projects/${next.slug}`} data-cursor-label="Next" className="group block rounded-xl bg-[#D4FF3A] p-6 md:p-8 text-[#0A0A0A] md:text-right">
+              <p className="mono font-bold flex items-center gap-2 md:justify-end">Next case study<ArrowUpRight className="size-3.5 transition-transform group-hover:rotate-45" /></p>
+              <p className="display mt-3 text-3xl md:text-5xl">{next.name}</p>
             </Link>
-          </div>
+          </Reveal>
         </section>
       </main>
       <Footer />
@@ -494,31 +445,7 @@ export default async function ProjectPage({
   );
 }
 
-function TldrCell({ label, value }: { label: string; value: string }) {
-  return (
-    <div>
-      <dt className="mono text-[var(--color-fg-subtle)] uppercase text-[11px] tracking-[0.12em] mb-1.5">
-        {label}
-      </dt>
-      <dd className="text-sm md:text-base text-[var(--color-fg)] leading-snug">
-        {value}
-      </dd>
-    </div>
-  );
-}
 
-function MetaCell({ label, value }: { label: string; value: string }) {
-  return (
-    <div>
-      <p className="mono text-[var(--color-fg-subtle)] uppercase text-[11px] tracking-[0.12em] mb-2">
-        {label}
-      </p>
-      <p className="text-sm md:text-base text-[var(--color-fg)] leading-snug">
-        {value}
-      </p>
-    </div>
-  );
-}
 
 function CaseSection({
   label,
@@ -528,23 +455,15 @@ function CaseSection({
   children: React.ReactNode;
 }) {
   return (
-    <section className="px-5 md:px-8 py-14 md:py-20 border-t border-[var(--color-border)]">
-      <div className="mx-auto max-w-[1100px] grid grid-cols-1 md:grid-cols-[200px_1fr] gap-6 md:gap-16">
+    <section className="case-sec px-5 md:px-8 py-14 md:py-20 border-t border-white/10">
+      <div className="mx-auto max-w-[1200px] grid grid-cols-1 md:grid-cols-[220px_1fr] gap-6 md:gap-14">
         <div>
           <div className="md:sticky md:top-28">
-            <p className="mono text-[var(--color-fg-subtle)] uppercase text-[10px] tracking-[0.2em] mb-3">
-              Section
-            </p>
-            <p className="display uppercase text-2xl md:text-[28px] text-[var(--color-fg)] leading-[0.92]">
-              {label}
-            </p>
-            <span
-              aria-hidden
-              className="block w-8 h-[2px] bg-[var(--color-fg)] opacity-50 mt-4"
-            />
+            <p className="case-num mono lime mb-2" />
+            <SplitReveal as="p" className="display text-3xl md:text-[34px]">{label}</SplitReveal>
           </div>
         </div>
-        <div>{children}</div>
+        <Reveal y={50}>{children}</Reveal>
       </div>
     </section>
   );
@@ -561,7 +480,7 @@ function BulletList({ items }: { items: string[] }) {
           <span className="mono text-[var(--color-fg-subtle)] shrink-0 mt-2 text-sm">
             0{i + 1}
           </span>
-          <span className="display text-xl md:text-[26px] leading-[1.35]">
+          <span className="lead text-xl md:text-[24px] leading-[1.4]">
             {item}
           </span>
         </li>
