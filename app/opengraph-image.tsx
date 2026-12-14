@@ -31,7 +31,7 @@ export default async function OgImage() {
   let inter: ArrayBuffer | null = null;
   try {
     [fraunces, inter] = await Promise.all([
-      loadGoogleFont("Fraunces", 600, headline),
+      loadGoogleFont("Anton", 400, headline.toUpperCase()),
       loadGoogleFont("Inter", 500, eyebrow + sub + url),
     ]);
   } catch {
@@ -44,10 +44,10 @@ export default async function OgImage() {
         style={{
           width: "100%",
           height: "100%",
-          background: "#FBF7F0",
+          background: "#0A0A0A",
           display: "flex",
           padding: "80px",
-          color: "#2B1B3D",
+          color: "#F2F2EE",
           fontFamily: "Inter, system-ui, sans-serif",
           position: "relative",
         }}
@@ -104,7 +104,7 @@ export default async function OgImage() {
             style={{
               fontSize: 20,
               letterSpacing: 4,
-              color: "#6B5875",
+              color: "#D4FF3A",
               marginBottom: 28,
             }}
           >
@@ -112,11 +112,11 @@ export default async function OgImage() {
           </div>
           <div
             style={{
-              fontFamily: "Fraunces, Georgia, serif",
+              fontFamily: "Anton, Impact, sans-serif", textTransform: "uppercase",
               fontSize: 104,
               lineHeight: 0.96,
-              fontWeight: 600,
-              color: "#2B1B3D",
+              fontWeight: 400,
+              color: "#F2F2EE",
               marginBottom: 32,
             }}
           >
@@ -126,7 +126,7 @@ export default async function OgImage() {
             style={{
               fontSize: 28,
               lineHeight: 1.3,
-              color: "#2B1B3D",
+              color: "#F2F2EE",
               opacity: 0.78,
               marginBottom: 40,
             }}
@@ -138,7 +138,7 @@ export default async function OgImage() {
               display: "flex",
               alignItems: "center",
               fontSize: 22,
-              color: "#2B1B3D",
+              color: "#F2F2EE",
               marginTop: "auto",
             }}
           >
@@ -147,7 +147,7 @@ export default async function OgImage() {
                 width: 10,
                 height: 10,
                 borderRadius: 999,
-                background: "#F5B841",
+                background: "#D4FF3A",
                 marginRight: 14,
               }}
             />
@@ -162,10 +162,10 @@ export default async function OgImage() {
         fraunces && inter
           ? [
               {
-                name: "Fraunces",
+                name: "Anton",
                 data: fraunces,
                 style: "normal",
-                weight: 600,
+                weight: 400,
               },
               { name: "Inter", data: inter, style: "normal", weight: 500 },
             ]

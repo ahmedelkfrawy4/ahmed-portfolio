@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Fraunces, Caveat } from "next/font/google";
+import { Inter, Anton, Permanent_Marker, Space_Mono } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import Cursor from "@/components/Cursor";
+import Preloader from "@/components/Preloader";
 import Script from "next/script";
 import MotionProvider from "@/components/MotionProvider";
 import JsonLd from "@/components/JsonLd";
@@ -13,16 +14,24 @@ const inter = Inter({
   display: "swap",
 });
 
-const fraunces = Fraunces({
+const anton = Anton({
   subsets: ["latin"],
-  variable: "--font-fraunces",
-  axes: ["SOFT", "WONK", "opsz"],
+  weight: "400",
+  variable: "--font-anton",
   display: "swap",
 });
 
-const caveat = Caveat({
+const marker = Permanent_Marker({
   subsets: ["latin"],
-  variable: "--font-caveat",
+  weight: "400",
+  variable: "--font-marker",
+  display: "swap",
+});
+
+const spaceMono = Space_Mono({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-space-mono",
   display: "swap",
 });
 
@@ -92,10 +101,10 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FBF7F0" },
-    { media: "(prefers-color-scheme: dark)", color: "#0D0B14" },
+    { media: "(prefers-color-scheme: light)", color: "#0A0A0A" },
+    { media: "(prefers-color-scheme: dark)", color: "#0A0A0A" },
   ],
-  colorScheme: "light dark",
+  colorScheme: "dark",
 };
 
 // Person + ProfilePage schema — the strongest signal for owning the
@@ -165,13 +174,16 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${fraunces.variable} ${caveat.variable}`}
+      className={`${inter.variable} ${anton.variable} ${marker.variable} ${spaceMono.variable}`}
       suppressHydrationWarning
     >
       <head>
-        <Script id="theme-init" strategy="beforeInteractive">
-          {`try{var s=localStorage.getItem('theme');var m=window.matchMedia('(prefers-color-scheme: dark)').matches;if(s==='dark'||(s===null&&m)){document.documentElement.classList.add('dark');}}catch(e){}`}
-        </Script>
+        {/* Only when JS runs and motion is allowed: hide elements GSAP will reveal */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('anim');setTimeout(function(){document.documentElement.classList.remove('anim')},6000)}}catch(e){}`,
+          }}
+        />
       </head>
       <body className="grain" suppressHydrationWarning>
         <JsonLd data={personLd} />
@@ -182,6 +194,7 @@ export default function RootLayout({
           Skip to content
         </a>
         <MotionProvider>
+          <Preloader />
           <SmoothScroll />
           <Cursor />
           {children}

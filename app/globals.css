@@ -1,82 +1,38 @@
 @import "tailwindcss";
+@source "../app";
+@source "../components";
+@source "../lib";
 
+/* ─────────────────────────────────────────────────────────────
+   Art direction: black canvas · acid lime · condensed caps ·
+   hand-brushed accent. One dark theme.
+   ───────────────────────────────────────────────────────────── */
 @theme {
-  /* Type */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
-  --font-hand: var(--font-caveat), "Segoe Script", cursive;
-  --font-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, monospace;
+  --font-display: var(--font-anton), Impact, "Arial Narrow", sans-serif;
+  --font-hand: var(--font-marker), "Segoe Script", cursive;
+  --font-mono: var(--font-space-mono), ui-monospace, Menlo, monospace;
 
-  /* Cairo Sunset palette */
-  --color-cream: #FBF7F0;
-  --color-blush: #FFD6C4;
-  --color-ochre: #F5B841;
-  --color-plum: #2B1B3D;
-  --color-ink: #0A0A0A;
   --color-acid: #D4FF3A;
-  --color-bg: #FBF7F0;
-  --color-surface: #FFEDDF;
-  --color-fg: #2B1B3D;
-  --color-fg-muted: #4D3B5E;       /* AAA: 7.7:1 on cream (was #6B5A7A → 5.2:1, failed) */
-  --color-fg-subtle: #6F5D80;      /* AAA large: 4.6:1 on cream (was #A89BB2 → 2.3:1, failed) */
-  --color-border: rgba(43, 27, 61, 0.18);
+  --color-ink: #0A0A0A;
+  --color-bg: #0A0A0A;
+  --color-surface: #141414;
+  --color-surface-2: #1B1B1B;
+  --color-fg: #F2F2EE;
+  --color-fg-muted: rgba(242, 242, 238, 0.78);
+  --color-fg-subtle: rgba(242, 242, 238, 0.55);
+  --color-border: rgba(255, 255, 255, 0.12);
 
-  /* Radius */
-  --radius-card: 28px;
-  --radius-pill: 999px;
+  /* Legacy names some components still use — mapped to the new palette */
+  --color-cream: #F2F2EE;
+  --color-plum: #0A0A0A;
+  --color-ochre: #D4FF3A;
+  --color-blush: #F2F2EE;
 
-  /* Easing */
   --ease-out-quart: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-:root {
-  color-scheme: light;
-}
-
-/* Dark mood — "Cairo after dark": deep violet-ink + warm cream + acid-lime pop */
-.dark {
-  color-scheme: dark;
-  --color-bg: #0D0B14;          /* near-black with a 3% violet undertone — warmer than pure black */
-  --color-surface: #16131F;     /* elevated card surface */
-  --color-fg: #F5F1EA;                          /* warm cream — keeps the Cairo warmth */
-  --color-fg-muted: rgba(245, 241, 234, 0.85);  /* AAA: ~12:1 on dark ink (was 0.62 → 6.7:1, failed body) */
-  --color-fg-subtle: rgba(245, 241, 234, 0.6);  /* AAA large: ~7.5:1 (was 0.38 → 3.4:1, failed AA) */
-  --color-border: rgba(245, 241, 234, 0.16);
-}
-
-/* Grain plays differently against dark — switch blend for readability */
-.dark.grain::before,
-.dark .grain::before {
-  opacity: 0.08;
-  mix-blend-mode: soft-light;
-}
-
-/* Force-light — for sections that always have a light bg regardless of theme */
-.force-light {
-  --color-fg: #2B1B3D;
-  --color-fg-muted: #4D3B5E;       /* AAA body 7.7:1 on cream */
-  --color-fg-subtle: #6F5D80;      /* AAA large 4.6:1 on cream */
-  --color-border: rgba(43, 27, 61, 0.18);
-  color: #2B1B3D;
-}
-
-/* In dark mode: disable the multiply blend that makes shapes invisible on dark bg */
-.dark .mix-blend-multiply {
-  mix-blend-mode: normal;
-}
-
-/* In dark mode: swap the "plum" Hero shape to cream so it stays visible on dark ink */
-.dark [data-invert-on-dark="true"] {
-  background-color: var(--color-fg) !important;
-}
-.dark [data-invert-on-dark="true"] > span {
-  color: var(--color-bg) !important;
-}
-
-html {
-  scroll-behavior: smooth;
-}
+:root { color-scheme: dark; }
 
 html, body {
   background: var(--color-bg);
@@ -85,172 +41,136 @@ html, body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
+main { overflow-x: clip; }
+::selection { background: var(--color-acid); color: var(--color-ink); }
 
-main {
-  overflow-x: clip;
-}
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
 
-::selection {
-  background: var(--color-acid);
-  color: var(--color-plum);
-}
-
+/* ── Type ── */
 .display {
   font-family: var(--font-display);
   font-weight: 400;
-  letter-spacing: -0.035em;
-  line-height: 0.96;
-  font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  line-height: 0.92;
 }
-
+.lead {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
 .hand {
   font-family: var(--font-hand);
-  font-weight: 500;
+  color: var(--color-acid);
+  font-weight: 400;
 }
-
 .mono {
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
+.lime { color: var(--color-acid); }
 
-/* Film grain overlay */
+/* Printed / distressed texture — headlines only */
+.distress {
+  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='d'><feTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -9 7.4'/></filter><rect width='220' height='220' filter='url(%23d)'/></svg>");
+  mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='d'><feTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -9 7.4'/></filter><rect width='220' height='220' filter='url(%23d)'/></svg>");
+  -webkit-mask-size: 220px;
+  mask-size: 220px;
+}
+
+/* Film grain — animated, sits over everything */
 .grain::before {
   content: "";
   position: fixed;
-  inset: 0;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
   pointer-events: none;
-  z-index: 100;
-  opacity: 0.06;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.9'/></svg>");
+  z-index: 90;
+  opacity: 0.09;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  animation: grain 0.8s steps(4) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-3%, 2%); }
+  50% { transform: translate(2%, -3%); }
+  75% { transform: translate(-2%, -1%); }
+  100% { transform: translate(1%, 3%); }
 }
 
-/* Marquee */
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+/* Torn-paper edges */
+.torn {
+  clip-path: polygon(0 8%,3% 0,9% 6%,15% 1%,22% 7%,30% 0,38% 5%,47% 0,55% 6%,63% 1%,71% 7%,80% 0,88% 6%,95% 1%,100% 6%,99% 94%,93% 100%,86% 94%,78% 100%,70% 95%,61% 100%,52% 94%,43% 100%,35% 95%,26% 100%,18% 94%,10% 100%,4% 95%,0 100%);
 }
-.marquee-track {
-  animation: marquee 40s linear infinite;
+.torn-top {
+  clip-path: polygon(0 4%,7% 0,15% 4%,24% 0,33% 5%,43% 1%,52% 5%,62% 0,72% 4%,82% 0,91% 5%,100% 1%,100% 100%,0 100%);
 }
-
-/* Shiny sweep for small labels (ShinyText.tsx) — a bright band rides across the
-   base color, clipped to the glyphs. --shiny-base is set inline per use. */
-@keyframes shine {
-  0% { background-position: 200% center; }
-  100% { background-position: -200% center; }
-}
-.shiny {
-  --shiny-base: currentColor;
-  background-image: linear-gradient(
-    100deg,
-    var(--shiny-base) 0%,
-    var(--shiny-base) 42%,
-    rgba(255, 255, 255, 0.95) 50%,
-    var(--shiny-base) 58%,
-    var(--shiny-base) 100%
-  );
-  background-size: 200% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: shine 4s linear infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .shiny {
-    animation: none;
-    color: var(--shiny-base);
-    -webkit-text-fill-color: var(--shiny-base);
-  }
+.torn-left {
+  clip-path: polygon(8% 0,100% 0,100% 100%,0 100%,5% 88%,2% 76%,7% 62%,3% 48%,8% 34%,4% 20%);
 }
 
-/* Infinite soft pulse */
-@keyframes pulse-soft {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.04); opacity: 0.85; }
-}
-.pulse-soft { animation: pulse-soft 2.4s ease-in-out infinite; }
-
-/* Paper texture card */
-.paper {
-  background: var(--color-cream);
-  box-shadow:
-    0 1px 0 rgba(43, 27, 61, 0.04),
-    0 20px 40px -20px rgba(43, 27, 61, 0.2);
-}
-/* On dark ink a plum shadow disappears — give the cards a real lift + hairline edge */
-.dark .paper {
-  box-shadow:
-    0 0 0 1px rgba(245, 241, 234, 0.08),
-    0 24px 48px -24px rgba(0, 0, 0, 0.75);
-}
-
-/* Experience band — soft blush in light, an elevated violet-charcoal in dark
-   (the raw blush tint over dark ink turned muddy brown) */
-.experience-bg {
-  background: color-mix(in srgb, var(--color-blush) 30%, var(--color-bg));
-}
-.dark .experience-bg {
-  background: #17131F;
-}
-
-/* Nav pill — give it a defined, slightly-elevated edge in dark */
-.dark .nav-pill {
-  background-color: color-mix(in srgb, var(--color-surface) 88%, transparent);
-  border-color: rgba(245, 241, 234, 0.22);
-}
-
-/* Hero play-frame — keep the dashed boundary readable on dark ink */
-.dark .play-frame {
-  border-color: rgba(245, 241, 234, 0.14);
-}
-
-/* Sticker tilt */
-.sticker {
-  transform: rotate(var(--r, -3deg));
-  transition: transform 0.4s var(--ease-spring);
-}
-.sticker:hover { transform: rotate(0deg) scale(1.02); }
-
-/* Outline button */
-.btn-pill {
+/* ── Buttons ── */
+.btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.9rem 1.4rem;
-  border-radius: 999px;
-  font-weight: 500;
-  transition: all 0.3s var(--ease-out-quart);
+  gap: 0.6rem;
+  padding: 0.95rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.35s var(--ease-out-quart), transform 0.35s var(--ease-out-quart);
 }
-.btn-primary {
-  background: var(--color-fg);
-  color: var(--color-bg);
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: translateY(101%);
+  transition: transform 0.45s var(--ease-out-quart);
 }
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px -8px rgba(43, 27, 61, 0.5);
-  opacity: 0.92;
-}
-.btn-ghost {
-  border: 1.5px solid var(--color-fg);
-  color: var(--color-fg);
-}
-.btn-ghost:hover {
-  background: var(--color-fg);
-  color: var(--color-bg);
-}
-.dark .btn-primary {
-  background: var(--color-acid);
-  color: #0D0B14;
-}
-.dark .btn-primary:hover {
-  box-shadow: 0 0 0 3px rgba(212, 255, 58, 0.25),
-              0 12px 28px -10px rgba(212, 255, 58, 0.4);
-}
+.btn:hover::before { transform: translateY(0); }
+.btn-lime { background: var(--color-acid); color: var(--color-ink); }
+.btn-lime::before { background: var(--color-fg); }
+.btn-out { box-shadow: inset 0 0 0 1.5px var(--color-fg); color: var(--color-fg); }
+.btn-out::before { background: var(--color-acid); }
+.btn-out:hover { color: var(--color-ink); box-shadow: inset 0 0 0 1.5px var(--color-acid); }
+.btn-ink { background: var(--color-ink); color: var(--color-acid); }
+.btn-ink::before { background: var(--color-fg); }
+.btn-ink:hover { color: var(--color-ink); }
 
-/* Underline link */
+/* Legacy button names kept working */
+.btn-pill { display: inline-flex; align-items: center; gap: .5rem; padding: .9rem 1.4rem; border-radius: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: .85rem; }
+.btn-primary { background: var(--color-acid); color: var(--color-ink); }
+.btn-ghost { box-shadow: inset 0 0 0 1.5px var(--color-fg); color: var(--color-fg); }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid var(--color-acid);
+  color: var(--color-acid);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+}
+.chip-muted { border-color: rgba(255,255,255,.3); color: var(--color-fg-muted); }
+.chip-solid { background: var(--color-acid); color: var(--color-ink); font-weight: 700; }
+
 .link-underline {
   background-image: linear-gradient(currentColor, currentColor);
   background-size: 0% 1.5px;
@@ -258,39 +178,35 @@ main {
   background-repeat: no-repeat;
   transition: background-size 0.35s var(--ease-out-quart);
 }
-.link-underline:hover {
-  background-size: 100% 1.5px;
-}
+.link-underline:hover { background-size: 100% 1.5px; }
 
-/* No horizontal scroll bars visible on drag rails */
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
 
-/* AAA — visible focus indicators on every interactive element */
-:focus { outline: none; }
-:focus-visible {
-  outline: 3px solid var(--color-acid);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-.dark :focus-visible {
-  outline-color: var(--color-acid);
-  box-shadow: 0 0 0 5px rgba(13, 11, 20, 0.6);
-}
-button:focus-visible,
-a:focus-visible {
-  outline-offset: 4px;
-}
+/* Hidden until GSAP reveals them (only when JS + motion are on) */
+html.anim [data-hide] { visibility: hidden; }
 
-/* AAA — honor user's reduced-motion preference */
+/* Hide native cursor on fine pointers when the custom one is active */
+html.has-cursor, html.has-cursor * { cursor: none !important; }
+
+/* Kept for components that still reference them */
+.force-light { color: var(--color-ink); --color-fg: #0A0A0A; --color-fg-muted: rgba(10,10,10,.75); --color-fg-subtle: rgba(10,10,10,.55); --color-border: rgba(10,10,10,.18); }
+.paper { background: var(--color-surface); }
+
+/* Focus */
+:focus { outline: none; }
+:focus-visible { outline: 3px solid var(--color-acid); outline-offset: 4px; border-radius: 4px; }
+
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  html { scroll-behavior: auto; }
 }
+
+/* Case-study section numbering */
+.case-main { counter-reset: case; }
+.case-sec { counter-increment: case; }
+.case-num::before { content: counter(case, decimal-leading-zero); }
