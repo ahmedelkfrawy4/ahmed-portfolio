@@ -233,7 +233,8 @@ function ImageField({ value, onChange, folder = "misc", onSize, notify, label = 
   const pick = async (e) => {
     const f = e.target.files?.[0]; e.target.value = "";
     if (!f) return;
-    if (!/^image\//.test(f.type)) return notify("Please choose an image file (JPG, PNG, WebP, SVG or GIF).", "error");
+    if (f.type === "image/svg+xml" || /\.svg$/i.test(f.name)) return notify("SVG files aren't allowed (they can carry scripts). Please use JPG, PNG, WebP or GIF.", "error");
+    if (!/^image\/(png|jpe?g|webp|gif)$/.test(f.type)) return notify("Please choose a JPG, PNG, WebP or GIF image.", "error");
     if (f.size > 25e6) return notify("That image is over 25 MB. Please export a smaller one.", "error");
     setBusy(true);
     try {
@@ -253,7 +254,7 @@ function ImageField({ value, onChange, folder = "misc", onSize, notify, label = 
       ${busy && html`<div class="uploading"><div style="display:grid;gap:8px;place-items:center"><div class="spin"></div>Uploading…</div></div>`}
     </div>
     <div class="image-actions">
-      <input ref=${ref} type="file" accept="image/*" hidden onChange=${pick} />
+      <input ref=${ref} type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden onChange=${pick} />
       <button type="button" class="btn small" disabled=${busy} onClick=${() => ref.current.click()}><${Icon} n="upload" s=${15} /> ${value ? "Replace" : label}</button>
       ${value && html`<button type="button" class="btn small" onClick=${() => onChange("")}>Remove</button>`}
       ${value && html`<code title=${value}>${value}</code>`}
