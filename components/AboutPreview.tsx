@@ -4,12 +4,15 @@ import { useRef } from "react";
 import Image from "next/image";
 import { gsap, Draggable, useGSAP } from "@/lib/gsap";
 import SplitReveal from "./anim/SplitReveal";
+import { HOME } from "@/lib/home";
+import { rich } from "@/lib/rich";
 
-const stickers = [
-  { id: "years", className: "right-0 top-8 rotate-[5deg] bg-[#D4FF3A] text-[#0A0A0A] w-[210px]", big: "5 yrs", small: "5 teams · 4 sectors" },
-  { id: "city", className: "right-4 top-[210px] -rotate-[4deg] bg-[#141414] border border-white/15 w-[220px]", big: "Alexandria → Cairo", small: "open to relocation", lime: true },
-  { id: "figma", className: "left-[22%] bottom-0 rotate-[3deg] bg-[#141414] border border-white/15", big: "Figma is home." },
+const STICKER_STYLES = [
+  "right-0 top-8 rotate-[5deg] bg-[#D4FF3A] text-[#0A0A0A] w-[210px]",
+  "right-4 top-[210px] -rotate-[4deg] bg-[#141414] border border-white/15 w-[220px]",
+  "left-[22%] bottom-0 rotate-[3deg] bg-[#141414] border border-white/15",
 ];
+const stickers = (HOME.about.stickers ?? []).filter((s) => s?.big).slice(0, 3).map((s, i) => ({ ...s, id: String(i), className: STICKER_STYLES[i] }));
 
 export default function AboutPreview() {
   const root = useRef<HTMLElement>(null);
@@ -48,12 +51,10 @@ export default function AboutPreview() {
         <div className="lg:col-span-7">
           <p className="hand text-xl -rotate-2 mb-2">about</p>
           <SplitReveal className="display distress text-[clamp(2.8rem,6vw,5.6rem)]">
-            The quiet translator between users <span className="lime">&amp; teams.</span>
+            {rich(HOME.about.title)}
           </SplitReveal>
           <SplitReveal as="p" type="lines" stagger={0.08} className="mt-8 max-w-2xl text-lg md:text-xl leading-relaxed text-[var(--color-fg-muted)]">
-            I&rsquo;m Ahmed, a product designer from Alexandria, now in Cairo. I turn messy research into clear, Arabic-first
-            interfaces that people trust, from checkouts and wallets to patient-feedback tools. Different stakes, same job:{" "}
-            <span className="hand text-xl md:text-2xl">ship the human-centred version.</span>
+            {rich(HOME.about.text)}
           </SplitReveal>
         </div>
 
@@ -64,7 +65,7 @@ export default function AboutPreview() {
           {stickers.map((s) => (
             <div key={s.id} data-sticker data-cursor="drag" className={`absolute rounded-xl px-5 py-4 shadow-[0_20px_40px_rgba(0,0,0,.5)] ${s.className}`}>
               <p className="display text-3xl md:text-4xl leading-none">
-                {s.lime ? <>Alexandria → <span className="lime">Cairo</span></> : s.id === "figma" ? <>Figma <span className="lime">is home.</span></> : s.big}
+                {rich(s.big)}
               </p>
               {s.small && <p className="mono mt-2 text-[10px] font-bold opacity-80">{s.small}</p>}
             </div>

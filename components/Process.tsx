@@ -5,58 +5,10 @@ import { Download } from "lucide-react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import SplitReveal from "./anim/SplitReveal";
 import { CV_URL } from "@/lib/site";
+import { EXPERIENCE } from "@/lib/home";
 
-// Current roles first, then past roles newest first. One line of result per stop, from the CV only.
-const stops = [
-  {
-    when: "Feb 2025 – present",
-    where: "Roma MPH",
-    role: "UX/UI Designer · full-time · Cairo",
-    result:
-      "Contributed to a platform that grew sales by over 40% in Q1 2026. Fittra Clinic, Stream and Training, the Fittra Center dashboard and a virtual wallet product, all on one shared design system.",
-  },
-  {
-    when: "May 2023 – present",
-    where: "Freelance",
-    role: "UI/UX Designer · remote",
-    result:
-      "Healthcare (Mondecare), tourism (Baba Guide), education (Injaz), fashion (Geni) and portfolios (Almoin): audits, user interviews and usability testing.",
-  },
-  {
-    when: "Aug – Dec 2025",
-    where: "Brandi",
-    role: "UX/UI Designer · part-time, remote · Baghdad, Iraq",
-    result:
-      "Led UX/UI for a new e-commerce app from concept to public launch. Live on Google Play and the App Store.",
-  },
-  {
-    when: "Jul 2024 – Jan 2025",
-    where: "MTN (Manage The Now)",
-    role: "UI/UX Designer · full-time · Cairo",
-    result:
-      "Led design of two major platforms: 30% increase in sales and 94% user satisfaction. Key project: MTN Institute.",
-  },
-  {
-    when: "Dec 2022 – Feb 2023",
-    where: "Magdi Yacoub Heart Foundation",
-    role: "UI/UX Designer · internship · Aswan",
-    result:
-      "Redesigned the complaint management process and developed the OVR system and a patient-feedback mobile interface.",
-  },
-  {
-    when: "Aug 2021 – Apr 2022",
-    where: "Sectors",
-    role: "UI/UX Designer · full-time · Cairo",
-    result:
-      "Responsive websites, mobile apps, dashboards and admin views; helped launch the company's online teaching platform.",
-  },
-  {
-    when: "Sep – Dec 2020",
-    where: "ITI Alexandria",
-    role: "UI/UX Design Diploma",
-    result: "Intensive UI/UX training, alongside a B.Sc. in Management Information Systems (Alexandria Academy, Excellent).",
-  },
-];
+// Edited in the dashboard (/admin → Experience). Shown in the order listed there.
+const stops = EXPERIENCE;
 
 const NOW = new Set(["Roma MPH", "Freelance"]);
 

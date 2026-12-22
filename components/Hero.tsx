@@ -7,6 +7,16 @@ import Magnet from "./Magnet";
 import Smiley from "./anim/Smiley";
 import { gsap, SplitText, useGSAP, whenIntroDone } from "@/lib/gsap";
 import { BOOKING_URL, CV_URL, LOCATION_LINE, TITLE } from "@/lib/site";
+import { HOME } from "@/lib/home";
+import { rich } from "@/lib/rich";
+
+const HERO = HOME.hero;
+const T = HERO.ticket;
+const BADGE_ICONS = [
+  "M4 24 L8 8 L16 16 L24 8 L28 24 Z",
+  "M16 4a12 12 0 1 0 0.01 0M4 16h24M16 4c5 4 5 20 0 24M16 4c-5 4-5 20 0 24",
+  "M18 3 L7 18 h8 l-2 11 L25 13 h-8 z",
+];
 
 const BARS = [3,1,4,2,1,3,1,5,2,1,3,1,4,2,1,3,2,1,4,1,3,2,1,5,1,3,2,3];
 
@@ -34,7 +44,7 @@ export default function Hero() {
         .from(q("[data-portrait] img"), { scale: 1.35, duration: 1.6, ease: "expo.out" }, "<0.2")
         .from(q("[data-note]"), { autoAlpha: 0, rotate: -20, scale: 0.6, duration: 0.7, ease: "back.out(2)" }, "-=0.6")
         .from(q("[data-proof]"), { y: -260, rotate: 25, autoAlpha: 0, duration: 1.1, ease: "bounce.out" }, "-=0.9")
-        .to(counter, { v: 40, duration: 1.2, ease: "power2.out", onUpdate: () => { num.textContent = String(Math.round(counter.v)); } }, "-=0.5")
+        .to(counter, { v: Number(T.number) || 0, duration: 1.2, ease: "power2.out", onUpdate: () => { num.textContent = String(Math.round(counter.v)); } }, "-=0.5")
         .from(q("[data-bar]"), { scaleY: 0, transformOrigin: "50% 100%", stagger: 0.015, duration: 0.3 }, "-=0.9")
         .from(q("[data-smiley]"), { scale: 0, rotate: -90, duration: 0.9, ease: "back.out(2.2)" }, "-=0.8")
         .from(q("[data-scroll]"), { autoAlpha: 0, y: -10, duration: 0.5 }, "-=0.4");
@@ -83,17 +93,17 @@ export default function Hero() {
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#D4FF3A] opacity-70" />
                   <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#D4FF3A]" />
                 </span>
-                Available for work
+                {HERO.status}
               </span>
               <span>{LOCATION_LINE}</span>
             </div>
             <p data-eyebrow data-hide className="hand text-xl md:text-2xl -rotate-2 mb-3">{TITLE} →</p>
             <h1 data-headline data-hide className="display distress text-[clamp(3.6rem,10.5vw,9.6rem)]">
-              I design products that <span className="lime">sell,</span>
+              {rich(HERO.headline)}
             </h1>
             <div className="relative mt-1 inline-block">
               <p data-marker data-hide className="hand text-[clamp(2.4rem,5.5vw,4.6rem)] leading-none -rotate-3">
-                heal &amp; teach.
+                {HERO.marker}
               </p>
               <svg data-underline viewBox="0 0 430 24" className="mt-1 block w-[min(430px,80vw)]" aria-hidden>
                 <path d="M4 16 C80 6 160 20 240 10 S380 8 426 12" stroke="#D4FF3A" strokeWidth="7" fill="none" strokeLinecap="round" />
@@ -101,10 +111,7 @@ export default function Hero() {
             </div>
 
             <p data-sub data-hide className="mt-7 short:mt-4 max-w-xl short:max-w-2xl text-base md:text-lg short:text-base leading-relaxed text-[var(--color-fg-muted)]">
-              I&rsquo;m <b className="text-[var(--color-fg)] font-semibold">Ahmed Elkfrawy</b>, a product designer with 5 years of shipping
-              Arabic-first and bilingual products across e-commerce, fintech, healthcare and education. Most recently, I helped a
-              platform at <b className="text-[var(--color-fg)] font-semibold">Roma MPH</b> grow sales by{" "}
-              <b className="lime">over 40%</b> in Q1 2026.
+              {rich(HERO.intro, { limeBold: true })}
             </p>
 
             <div data-ctas className="mt-8 short:mt-5 flex flex-wrap items-center gap-3">
@@ -116,11 +123,7 @@ export default function Hero() {
             </div>
 
             <ul className="mt-10 short:mt-6 flex flex-wrap gap-y-4">
-              {[
-                { t: "5 years\nshipping", d: "M4 24 L8 8 L16 16 L24 8 L28 24 Z" },
-                { t: "Arabic-first\n& RTL", d: "M16 4a12 12 0 1 0 0.01 0M4 16h24M16 4c5 4 5 20 0 24M16 4c-5 4-5 20 0 24" },
-                { t: "Shipped to\napp stores", d: "M18 3 L7 18 h8 l-2 11 L25 13 h-8 z" },
-              ].map((b, i) => (
+              {(HERO.badges ?? []).filter(Boolean).map((t, i) => ({ t, d: BADGE_ICONS[i % BADGE_ICONS.length] })).map((b, i) => (
                 <li key={i} data-badge data-hide className={`px-6 ${i ? "border-l border-white/15" : "pl-0"}`}>
                   <svg viewBox="0 0 32 32" className="h-7 w-7 fill-none stroke-[var(--color-fg)] stroke-[1.6]" aria-hidden><path d={b.d} /></svg>
                   <p className="mt-2 whitespace-pre-line text-[11px] font-bold uppercase tracking-[0.1em]">{b.t}</p>
@@ -144,7 +147,7 @@ export default function Hero() {
             </div>
 
             <p data-note data-hide className="hand absolute right-4 top-5 lg:top-6 rotate-[-6deg] text-base sm:text-lg md:text-2xl !text-[#F2F2EE] text-right leading-tight drop-shadow-[0_2px_8px_rgba(0,0,0,.8)]">
-              no dark patterns.<br />just good UX.
+              {rich(HERO.photoNote)}
             </p>
 
             <div
@@ -153,15 +156,15 @@ export default function Hero() {
               data-cursor-label="Proof"
               className="torn-top absolute left-2 bottom-0 lg:bottom-auto lg:left-[-24px] lg:top-[300px] short:top-[clamp(170px,calc(100svh-460px),300px)] w-[min(232px,60vw)] sm:w-[260px] lg:w-[300px] short:w-[255px] -rotate-[4deg] lg:-rotate-[5deg] bg-[#D4FF3A] text-[#0A0A0A] px-5 pt-6 pb-5 lg:px-6 lg:pt-7 lg:pb-6 short:pt-5 short:pb-4 shadow-[0_30px_70px_rgba(0,0,0,.65)] [transform-style:preserve-3d]"
             >
-              <p className="font-[family-name:var(--font-hand)] text-lg -rotate-2">the proof →</p>
-              <p className="display text-[clamp(52px,15vw,76px)] lg:text-[96px] short:text-[72px] mt-1">+<span data-count>40</span>%</p>
-              <p className="mt-1 text-[13px] lg:text-sm font-bold leading-snug">Sales growth in Q1 2026<br />on a Roma MPH platform</p>
+              <p className="font-[family-name:var(--font-hand)] text-lg -rotate-2">{T.label}</p>
+              <p className="display text-[clamp(52px,15vw,76px)] lg:text-[96px] short:text-[72px] mt-1">{T.prefix}<span data-count>{T.number}</span>{T.suffix}</p>
+              <p className="mt-1 text-[13px] lg:text-sm font-bold leading-snug">{rich(T.caption)}</p>
               <div className="my-3 lg:my-4 short:my-2.5 border-t-2 border-dashed border-black/40" />
               <div className="flex items-end gap-5">
-                <div><p className="display text-[32px] lg:text-4xl short:text-[30px]">30%</p><p className="text-[11px] font-bold uppercase tracking-wide">more sales</p></div>
-                <div><p className="display text-[32px] lg:text-4xl short:text-[30px]">94%</p><p className="text-[11px] font-bold uppercase tracking-wide">satisfaction</p></div>
+                <div><p className="display text-[32px] lg:text-4xl short:text-[30px]">{T.stat1Value}</p><p className="text-[11px] font-bold uppercase tracking-wide">{T.stat1Label}</p></div>
+                <div><p className="display text-[32px] lg:text-4xl short:text-[30px]">{T.stat2Value}</p><p className="text-[11px] font-bold uppercase tracking-wide">{T.stat2Label}</p></div>
               </div>
-              <p className="mt-1.5 font-[family-name:var(--font-mono)] text-[10px] font-bold tracking-[0.12em] opacity-70">BOTH AT MTN · 2024–25</p>
+              <p className="mt-1.5 font-[family-name:var(--font-mono)] text-[10px] font-bold tracking-[0.12em] opacity-70">{T.footnote}</p>
               <div className="mt-3 lg:mt-4 short:mt-2.5 flex h-5 lg:h-6 short:h-4 items-end gap-[2px]" aria-hidden>
                 {BARS.map((w, i) => <span key={i} data-bar className="block h-full bg-[#0A0A0A]" style={{ width: w }} />)}
               </div>

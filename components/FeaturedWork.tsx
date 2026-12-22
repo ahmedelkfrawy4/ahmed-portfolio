@@ -5,16 +5,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ExternalLink } from "lucide-react";
 import { getProject, statusLabel } from "@/lib/projects";
+import { FEATURED } from "@/lib/home";
 import { gsap, useGSAP } from "@/lib/gsap";
 import SplitReveal from "./anim/SplitReveal";
 
-// The three case studies that match the roles Ahmed targets.
-// Only attach a number to a card when the CV ties that number to that project.
-const featured = [
-  { slug: "mtn-payment", sector: "Fintech", title: "mtnPayment & MTN Wallet", oneLiner: "One secure checkout: pay in full, by transfer or in installments, then top up and pay from a wallet.", facts: ["Arabic/RTL", "Web + mobile", "Checkout + wallet live"] },
-  { slug: "brandi", sector: "E-commerce", title: "Brandi", oneLiner: "An e-commerce app for Iraq, from concept to launch.", facts: ["Full UX cycle", "Mobile-first", "Google Play + App Store"] },
-  { slug: "fittra-clinic", sector: "Healthcare", title: "Fittra Clinic — clinic website", oneLiner: "A calm, women-first wellness brand, designed Arabic-first.", facts: ["Arabic-first", "Web, responsive", "fittraclinic.com"] },
-];
+// Featured case studies, chosen in the dashboard (/admin → Homepage → Featured work).
+const featured = FEATURED.filter((f) => getProject(f.project)).map((f) => ({ ...f, slug: f.project, facts: f.facts ?? [] }));
 
 export default function FeaturedWork() {
   const root = useRef<HTMLElement>(null);

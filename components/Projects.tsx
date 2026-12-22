@@ -5,10 +5,11 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { projects, statusLabel } from "@/lib/projects";
+import { FEATURED as FEATURED_LIST } from "@/lib/home";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import SplitReveal from "./anim/SplitReveal";
 
-const FEATURED = new Set(["mtn-payment", "brandi", "fittra-clinic"]);
+const FEATURED = new Set(FEATURED_LIST.map((f) => f.project));
 
 export default function Projects() {
   const root = useRef<HTMLElement>(null);
