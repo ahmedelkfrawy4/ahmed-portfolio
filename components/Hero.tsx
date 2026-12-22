@@ -87,15 +87,15 @@ export default function Hero() {
               </span>
               <span>{LOCATION_LINE}</span>
             </div>
-            <p data-eyebrow data-hide className="hand text-xl md:text-2xl short:text-xl -rotate-2 mb-3">{TITLE} →</p>
-            <h1 data-headline data-hide className="display distress text-[clamp(3.6rem,10.5vw,9.6rem)] short:text-[clamp(2.8rem,9.2vh,6rem)]">
-              <span className="short:block">I design </span><span className="short:block">products </span><span className="short:block">that <span className="lime">sell,</span></span>
+            <p data-eyebrow data-hide className="hand text-xl md:text-2xl -rotate-2 mb-3">{TITLE} →</p>
+            <h1 data-headline data-hide className="display distress text-[clamp(3.6rem,10.5vw,9.6rem)]">
+              I design products that <span className="lime">sell,</span>
             </h1>
             <div className="relative mt-1 inline-block">
-              <p data-marker data-hide className="hand text-[clamp(2.4rem,5.5vw,4.6rem)] short:text-[clamp(1.6rem,4.8vh,3.2rem)] leading-none -rotate-3">
+              <p data-marker data-hide className="hand text-[clamp(2.4rem,5.5vw,4.6rem)] leading-none -rotate-3">
                 heal &amp; teach.
               </p>
-              <svg data-underline viewBox="0 0 430 24" className="mt-1 block w-[min(430px,80vw)] short:w-[min(430px,36vh)]" aria-hidden>
+              <svg data-underline viewBox="0 0 430 24" className="mt-1 block w-[min(430px,80vw)]" aria-hidden>
                 <path d="M4 16 C80 6 160 20 240 10 S380 8 426 12" stroke="#D4FF3A" strokeWidth="7" fill="none" strokeLinecap="round" />
               </svg>
             </div>
