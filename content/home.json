@@ -1,0 +1,79 @@
+{
+  "hero": {
+    "status": "Available for work",
+    "headline": "I design products that *sell,*",
+    "marker": "heal & teach.",
+    "intro": "I’m **Ahmed Elkfrawy**, a product designer with 5 years of shipping Arabic-first and bilingual products across e-commerce, fintech, healthcare and education. Most recently, I helped a platform at **Roma MPH** grow sales by *over 40%* in Q1 2026.",
+    "photoNote": "no dark patterns.\njust good UX.",
+    "badges": [
+      "5 years\nshipping",
+      "Arabic-first\n& RTL",
+      "Shipped to\napp stores"
+    ],
+    "ticket": {
+      "label": "the proof →",
+      "prefix": "+",
+      "number": 40,
+      "suffix": "%",
+      "caption": "Sales growth in Q1 2026\non a Roma MPH platform",
+      "stat1Value": "30%",
+      "stat1Label": "more sales",
+      "stat2Value": "94%",
+      "stat2Label": "satisfaction",
+      "footnote": "BOTH AT MTN · 2024–25"
+    }
+  },
+  "featured": [
+    {
+      "project": "mtn-payment",
+      "sector": "Fintech",
+      "title": "mtnPayment & MTN Wallet",
+      "oneLiner": "One secure checkout: pay in full, by transfer or in installments, then top up and pay from a wallet.",
+      "facts": [
+        "Arabic/RTL",
+        "Web + mobile",
+        "Checkout + wallet live"
+      ]
+    },
+    {
+      "project": "brandi",
+      "sector": "E-commerce",
+      "title": "Brandi",
+      "oneLiner": "An e-commerce app for Iraq, from concept to launch.",
+      "facts": [
+        "Full UX cycle",
+        "Mobile-first",
+        "Google Play + App Store"
+      ]
+    },
+    {
+      "project": "fittra-clinic",
+      "sector": "Healthcare",
+      "title": "Fittra Clinic — clinic website",
+      "oneLiner": "A calm, women-first wellness brand, designed Arabic-first.",
+      "facts": [
+        "Arabic-first",
+        "Web, responsive",
+        "fittraclinic.com"
+      ]
+    }
+  ],
+  "about": {
+    "title": "The quiet translator between users *& teams.*",
+    "text": "I’m Ahmed, a product designer from Alexandria, now in Cairo. I turn messy research into clear, Arabic-first interfaces that people trust, from checkouts and wallets to patient-feedback tools. Different stakes, same job: _ship the human-centred version._",
+    "stickers": [
+      {
+        "big": "5 yrs",
+        "small": "5 teams · 4 sectors"
+      },
+      {
+        "big": "Alexandria → *Cairo*",
+        "small": "open to relocation"
+      },
+      {
+        "big": "Figma *is home.*",
+        "small": ""
+      }
+    ]
+  }
+}
