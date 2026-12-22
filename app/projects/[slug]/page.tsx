@@ -335,6 +335,7 @@ export default async function ProjectPage({
         )}
 
         {/* ───────── PROCESS ───────── */}
+        {project.process.length > 0 && (
         <section className="px-5 md:px-8 pt-28 md:pt-40">
           <div className="mx-auto max-w-[1300px]">
             <SectionHead n={n()} label="Process" title={["How it got", "built."]} />
@@ -354,6 +355,7 @@ export default async function ProjectPage({
             </div>
           </div>
         </section>
+        )}
 
         {/* ───────── FLOW / RESEARCH ARTIFACTS ───────── */}
         {project.artifacts && project.artifacts.length > 0 && (
@@ -417,6 +419,7 @@ export default async function ProjectPage({
         )}
 
         {/* ───────── OUTCOME WALL ───────── */}
+        {(project.outcomes.length > 0 || project.outcomeNote || project.liveLinks || project.links) && (
         <section className="torn-top mt-28 md:mt-40 bg-[#D4FF3A] px-5 md:px-8 pt-16 pb-14 md:pt-20 md:pb-16 text-[#0A0A0A]">
           <div className="mx-auto max-w-[1300px]">
             <div className="flex items-end justify-between gap-4">
@@ -447,6 +450,7 @@ export default async function ProjectPage({
             )}
           </div>
         </section>
+        )}
 
         {/* ───────── NEXT PROJECT ───────── */}
         <Link href={`/projects/${next.slug}`} data-next data-cursor-label="Next" className="group relative block h-[380px] md:h-[460px] overflow-hidden">
