@@ -25,17 +25,6 @@
   },
   "featured": [
     {
-      "project": "mtn-payment",
-      "sector": "Fintech",
-      "title": "mtnPayment & MTN Wallet",
-      "oneLiner": "One secure checkout: pay in full, by transfer or in installments, then top up and pay from a wallet.",
-      "facts": [
-        "Arabic/RTL",
-        "Web + mobile",
-        "Checkout + wallet live"
-      ]
-    },
-    {
       "project": "brandi",
       "sector": "E-commerce",
       "title": "Brandi",
@@ -47,17 +36,6 @@
       ]
     },
     {
-      "project": "fittra-clinic",
-      "sector": "Healthcare",
-      "title": "Fittra Clinic — clinic website",
-      "oneLiner": "A calm, women-first wellness brand, designed Arabic-first.",
-      "facts": [
-        "Arabic-first",
-        "Web, responsive",
-        "fittraclinic.com"
-      ]
-    },
-    {
       "project": "fittra-library",
       "sector": "E-learning",
       "title": "Fittra Library",
@@ -66,6 +44,28 @@
         "Arabic/RTL",
         "Web + app",
         "Dark + light"
+      ]
+    },
+    {
+      "project": "mtn-payment",
+      "sector": "Fintech",
+      "title": "mtnPayment & MTN Wallet",
+      "oneLiner": "One secure checkout: pay in full, by transfer or in installments, then top up and pay from a wallet.",
+      "facts": [
+        "Arabic/RTL",
+        "Web + mobile",
+        "Checkout + wallet live"
+      ]
+    },
+    {
+      "project": "fittra-clinic",
+      "sector": "Healthcare",
+      "title": "Fittra Clinic — clinic website",
+      "oneLiner": "A calm, women-first wellness brand, designed Arabic-first.",
+      "facts": [
+        "Arabic-first",
+        "Web, responsive",
+        "fittraclinic.com"
       ]
     }
   ],
