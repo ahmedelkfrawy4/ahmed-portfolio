@@ -56,6 +56,17 @@
         "Web, responsive",
         "fittraclinic.com"
       ]
+    },
+    {
+      "project": "fittra-library",
+      "sector": "E-learning",
+      "title": "Fittra Library",
+      "oneLiner": "An Arabic video library where you buy one expert episode and keep it forever.",
+      "facts": [
+        "Arabic/RTL",
+        "Web + app",
+        "Dark + light"
+      ]
     }
   ],
   "about": {
