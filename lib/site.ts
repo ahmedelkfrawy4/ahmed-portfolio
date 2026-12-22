@@ -1,16 +1,17 @@
-// Single source for contact details and links used across the site.
+// Contact details and links, edited in the dashboard (/admin → Contact & CV).
+import site from "@/content/site.json";
 
-export const EMAIL = "info@ahmedelkfrawy.com";
-export const PHONE = "+201093839772";
-export const PHONE_DISPLAY = "+20 109 383 9772";
-export const LINKEDIN = "https://www.linkedin.com/in/ahmedelkfrawy/";
+const s = site as Record<string, string | undefined>;
 
-export const TITLE = "Product Designer (UI/UX)";
-export const LOCATION_LINE = "Cairo, Egypt · open to remote and relocation";
+export const EMAIL = s.email || "info@ahmedelkfrawy.com";
+export const PHONE = s.phone || "";
+export const PHONE_DISPLAY = s.phoneDisplay || s.phone || "";
+export const LINKEDIN = s.linkedin || "";
 
-// TODO: upload the latest CV to /public with this exact file name before deploying.
-export const CV_URL = "/Ahmed-Elkfrawy-Product-Designer-CV.pdf";
+export const TITLE = s.title || "Product Designer (UI/UX)";
+export const LOCATION_LINE = s.locationLine || "";
 
-// TODO: add a booking link (e.g. a free Calendly or Cal.com page). While this
-// is null, every "Book an intro call" button stays hidden.
-export const BOOKING_URL: string | null = null;
+export const CV_URL = s.cv || "/Ahmed-Elkfrawy-Product-Designer-CV.pdf";
+
+// While empty, every "Book an intro call" button stays hidden.
+export const BOOKING_URL: string | null = s.bookingUrl?.trim() || null;
