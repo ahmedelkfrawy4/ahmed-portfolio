@@ -1,0 +1,29 @@
+# The dashboard's "Publish Changes" button sends this event.
+# Saves from the dashboard are marked [skip ci], so Netlify doesn't rebuild on each save.
+# This adds one empty commit without that mark, so Netlify builds and publishes everything once.
+name: Publish from dashboard
+on:
+  repository_dispatch:
+    types: [sveltia-cms-publish]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Trigger a Netlify build
+        run: |
+          git config user.name "Dashboard publish"
+          git config user.email "actions@users.noreply.github.com"
+          git commit --allow-empty -m "Publish changes from the dashboard"
+          git push origin HEAD:main
