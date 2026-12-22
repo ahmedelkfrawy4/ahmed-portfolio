@@ -97,10 +97,6 @@ export const metadata: Metadata = {
     description:
       "Product Designer (UI/UX) with 5 years shipping Arabic-first products across e-commerce, fintech, healthcare and education. Cairo, Egypt · open to remote and relocation.",
   },
-  other: {
-    // Strix domain-ownership verification (safe to remove after verifying).
-    "strix-verification": "strix-verify-8913702f9e2f5bf1168237c109cb10d5",
-  },
 };
 
 export const viewport: Viewport = {
