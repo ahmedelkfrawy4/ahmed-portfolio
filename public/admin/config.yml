@@ -1,0 +1,261 @@
+# Dashboard for ahmedelkfrawy.com — open https://ahmedelkfrawy.com/admin/
+# "Save" keeps your edits without changing the live site.
+# "Publish Changes" (top bar) puts everything you saved live in one go.
+backend:
+  name: github
+  repo: ahmedelkfrawy4/ahmed-portfolio
+  branch: main
+  skip_ci: true
+
+site_url: https://ahmedelkfrawy.com
+display_url: https://ahmedelkfrawy.com
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  # ───────────────────────── Projects ─────────────────────────
+  - name: projects
+    label: Projects
+    label_singular: Project
+    description: Every case study on the site. New projects appear in "More work" and get their own page.
+    folder: content/projects
+    extension: json
+    format: json
+    create: true
+    delete: true
+    identifier_field: slug
+    slug: "{{slug}}"
+    summary: "{{n}} · {{name}}"
+    sortable_fields: [n, name]
+    preview_path: projects/{{slug}}
+    fields:
+      - { label: Hide from the site, name: hidden, widget: boolean, default: false, required: false, hint: Turn on to take the project off the site without deleting it. }
+      - { label: Number, name: n, widget: string, hint: "Sets the order on the site: 01, 02, 03…" }
+      - { label: Name, name: name, widget: string, hint: "Add a subtitle after a long dash, e.g. Fittra Clinic — clinic website" }
+      - { label: Page address, name: slug, widget: string, pattern: ['^[a-z0-9-]+$', 'Lowercase letters, numbers and dashes only'], hint: "Becomes ahmedelkfrawy.com/projects/this-address. Don't change it after publishing." }
+      - { label: Client, name: client, widget: string, required: false }
+      - { label: Sector, name: sector, widget: string, required: false, hint: e.g. Fintech · Payments }
+      - { label: Year, name: year, widget: string, required: false, hint: e.g. 2025 — present }
+      - label: Status
+        name: status
+        widget: select
+        default: case-study
+        options:
+          - { label: "● Live (public product)", value: live }
+          - { label: Case study, value: case-study }
+          - { label: Internal, value: internal }
+      - { label: Services, name: services, widget: list, required: false, hint: "e.g. UI/UX Design, Arabic-first / RTL" }
+      - { label: One-line summary, name: tagline, widget: text, required: false }
+
+      - label: Your role
+        name: roleTitle
+        widget: string
+        required: false
+        hint: Short, for the TL;DR box, e.g. Lead UX/UI designer
+      - { label: What you owned, name: role, widget: text, required: false }
+      - { label: Team, name: team, widget: string, required: false, hint: "e.g. 1 designer, 1 PM, 3 developers (hidden while empty)" }
+      - { label: Platforms, name: platforms, widget: string, required: false, hint: e.g. Web + mobile }
+
+      - { label: Overview, name: overview, widget: text, required: false }
+      - { label: Problem, name: problem, widget: text, required: false }
+      - { label: Solution, name: solution, widget: text, required: false }
+      - { label: Process steps, name: process, widget: list, required: false }
+      - { label: Outcomes, name: outcomes, widget: list, required: false, hint: Short wins shown big on the lime outcome wall }
+      - { label: Outcome note, name: outcomeNote, widget: string, required: false, hint: Optional line under the outcomes }
+      - label: Key decisions
+        name: decisions
+        widget: list
+        required: false
+        summary: "{{fields.title}}"
+        fields:
+          - { label: "We chose X over Y", name: title, widget: string }
+          - { label: "because Z.", name: why, widget: string }
+      - label: Live links
+        name: liveLinks
+        widget: list
+        required: false
+        hint: Public product links. Shown as buttons.
+        summary: "{{fields.label}}"
+        fields:
+          - { label: Label, name: label, widget: string }
+          - { label: URL, name: href, widget: string }
+      - label: Other links
+        name: links
+        widget: list
+        required: false
+        hint: e.g. a Behance case study
+        summary: "{{fields.label}}"
+        fields:
+          - { label: Label, name: label, widget: string }
+          - { label: URL, name: href, widget: string }
+
+      - label: Cover and colours
+        name: hero
+        widget: object
+        collapsed: true
+        fields:
+          - { label: Cover image, name: image, widget: image, required: false, hint: Shown on the cards and at the top of the page. A wide image works best. }
+          - { label: Cover shape, name: imageAspect, widget: string, required: false, hint: "Width / height, e.g. 16 / 9 (default)" }
+          - { label: Background colour, name: bg, widget: color, required: false }
+          - { label: Text colour, name: fg, widget: color, required: false }
+          - { label: Accent colour, name: accent, widget: color, required: false }
+      - label: Screens
+        name: mockups
+        widget: list
+        required: false
+        hint: Screenshots for the Screens section.
+        summary: "{{fields.label}}"
+        fields:
+          - { label: Label, name: label, widget: string }
+          - { label: Frame, name: type, widget: select, default: browser, options: [{ label: Desktop / browser, value: browser }, { label: Phone, value: phone }] }
+          - { label: Image, name: image, widget: image, required: false }
+          - { label: Shape, name: aspect, widget: string, required: false, hint: "Width / height in pixels, e.g. 1440 / 900" }
+      - label: Extra artefacts
+        name: artifacts
+        widget: list
+        required: false
+        hint: Diagrams, flows, research boards.
+        summary: "{{fields.label}}"
+        fields:
+          - { label: Label, name: label, widget: string }
+          - { label: Caption, name: caption, widget: string, required: false }
+          - { label: Image, name: image, widget: image }
+          - { label: Shape, name: aspect, widget: string, required: false, hint: "Width / height, e.g. 16 / 9" }
+
+      - label: Case-study story
+        name: story
+        widget: object
+        collapsed: true
+        required: false
+        hint: Headlines and cards for the Problem and Solution sections. Add at least one issue or callout to show them.
+        fields:
+          - { label: Words to underline in the overview, name: highlight, widget: string, required: false, hint: Must match words in the first sentence of the overview }
+          - label: See-also line
+            name: seeAlso
+            widget: object
+            collapsed: true
+            required: false
+            fields:
+              - { label: Text before the link, name: before, widget: string, required: false, hint: "e.g. For the clinic's website, see" }
+              - { label: Link text, name: label, widget: string, required: false }
+              - { label: Link address, name: href, widget: string, required: false, hint: e.g. /projects/fittra-clinic }
+          - { label: Problem headline (2 lines), name: problemTitle, widget: list, required: false, max: 2, hint: "Line 1, then line 2 (shown in lime)" }
+          - { label: Problem note, name: problemNote, widget: string, required: false }
+          - label: Issues
+            name: issues
+            widget: list
+            required: false
+            summary: "{{fields.who}}"
+            fields:
+              - { label: Who, name: who, widget: string }
+              - { label: Their problem, name: text, widget: text }
+          - { label: Solution headline (2 lines), name: solutionTitle, widget: list, required: false, max: 2 }
+          - label: Solution callouts
+            name: callouts
+            widget: list
+            required: false
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Text, name: body, widget: text }
+          - label: Screen next to the callouts
+            name: solutionImage
+            widget: object
+            collapsed: true
+            required: false
+            fields:
+              - { label: Image, name: src, widget: image, required: false }
+              - { label: Frame, name: type, widget: select, default: browser, required: false, options: [{ label: Desktop / browser, value: browser }, { label: Phone, value: phone }] }
+              - { label: Tag, name: label, widget: string, required: false }
+          - { label: Screens headline (2 lines), name: screensTitle, widget: list, required: false, max: 2 }
+
+  # ───────────────────────── Website pages ─────────────────────────
+  - name: website
+    label: Website
+    description: Homepage text, experience, contact details and CV.
+    files:
+      - name: home
+        label: Homepage
+        file: content/home.json
+        format: json
+        fields:
+          - label: Hero (top of the page)
+            name: hero
+            widget: object
+            hint: "Formatting: *words* = lime, **words** = bold, _words_ = handwritten."
+            fields:
+              - { label: Status, name: status, widget: string, hint: e.g. Available for work }
+              - { label: Headline, name: headline, widget: string, hint: "Wrap a word in *stars* to make it lime" }
+              - { label: Handwritten line, name: marker, widget: string }
+              - { label: Intro paragraph, name: intro, widget: text }
+              - { label: Note on the photo, name: photoNote, widget: text }
+              - { label: Badges, name: badges, widget: list, field: { label: Badge, name: badge, widget: text }, hint: Up to three short lines; press Enter for a line break }
+              - label: The proof ticket
+                name: ticket
+                widget: object
+                fields:
+                  - { label: Small label, name: label, widget: string }
+                  - { label: Before the number, name: prefix, widget: string, required: false }
+                  - { label: Big number, name: number, widget: number, value_type: int }
+                  - { label: After the number, name: suffix, widget: string, required: false }
+                  - { label: Caption, name: caption, widget: text }
+                  - { label: Stat 1 value, name: stat1Value, widget: string }
+                  - { label: Stat 1 label, name: stat1Label, widget: string }
+                  - { label: Stat 2 value, name: stat2Value, widget: string }
+                  - { label: Stat 2 label, name: stat2Label, widget: string }
+                  - { label: Footnote, name: footnote, widget: string }
+          - label: Featured work (big sliding cards)
+            name: featured
+            widget: list
+            hint: Projects here show as big cards. All other projects show under "More work".
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Project, name: project, widget: relation, collection: projects, value_field: slug, search_fields: [name], display_fields: [name] }
+              - { label: Sector, name: sector, widget: string }
+              - { label: Card title, name: title, widget: string }
+              - { label: One-liner, name: oneLiner, widget: text }
+              - { label: Facts, name: facts, widget: list }
+          - label: About
+            name: about
+            widget: object
+            fields:
+              - { label: Headline, name: title, widget: string, hint: "Wrap words in *stars* to make them lime" }
+              - { label: Text, name: text, widget: text, hint: "Wrap words in _underscores_ for the handwritten style" }
+              - label: Stickers (up to 3)
+                name: stickers
+                widget: list
+                max: 3
+                summary: "{{fields.big}}"
+                fields:
+                  - { label: Big text, name: big, widget: string }
+                  - { label: Small text, name: small, widget: string, required: false }
+
+      - name: experience
+        label: Experience
+        file: content/experience.json
+        format: json
+        fields:
+          - label: Jobs
+            name: items
+            widget: list
+            hint: Shown in this order. Drag to reorder.
+            summary: "{{fields.where}} · {{fields.when}}"
+            fields:
+              - { label: Dates, name: when, widget: string, hint: e.g. Feb 2025 – present }
+              - { label: Company, name: where, widget: string }
+              - { label: Role, name: role, widget: string }
+              - { label: Result, name: result, widget: text }
+
+      - name: site
+        label: Contact & CV
+        file: content/site.json
+        format: json
+        fields:
+          - { label: Email, name: email, widget: string }
+          - { label: Phone (for links), name: phone, widget: string, hint: e.g. +201093839772 }
+          - { label: Phone (as shown), name: phoneDisplay, widget: string, hint: e.g. +20 109 383 9772 }
+          - { label: LinkedIn, name: linkedin, widget: string }
+          - { label: Job title, name: title, widget: string }
+          - { label: Location line, name: locationLine, widget: string }
+          - { label: CV (PDF), name: cv, widget: file, hint: Upload a new PDF to replace the CV on every Download CV button. }
+          - { label: Booking link, name: bookingUrl, widget: string, required: false, hint: e.g. a Calendly link. Leave empty to hide "Book an intro call". }
