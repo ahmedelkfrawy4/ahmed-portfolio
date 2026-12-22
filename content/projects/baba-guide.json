@@ -1,0 +1,191 @@
+{
+  "slug": "baba-guide",
+  "hidden": false,
+  "n": "05",
+  "name": "Baba Guide",
+  "client": "Alvatan Tours — Freelance",
+  "sector": "Travel & Tourism",
+  "year": "2023 — 2025",
+  "status": "case-study",
+  "services": [
+    "UX Research",
+    "Mobile App Design",
+    "Admin Dashboard",
+    "Design System"
+  ],
+  "roleTitle": "Freelance designer",
+  "role": "Freelance designer for Alvatan Tours. I designed the mobile app and the web admin, and delivered the design system and full handoff.",
+  "platforms": "Mobile app + web admin",
+  "decisions": [
+    {
+      "title": "We chose one app for every sector over separate apps per service",
+      "why": "because tourists were juggling a dozen disconnected apps to plan a single trip."
+    },
+    {
+      "title": "We chose a paired admin dashboard over leaving operators to manage listings elsewhere",
+      "why": "because Alvatan Tours had no unified way to publish and manage its inventory."
+    },
+    {
+      "title": "We chose calm typography and large tap targets over denser layouts",
+      "why": "because they hold up for stressed, on-the-go travelers."
+    }
+  ],
+  "tagline": "Discover, plan and go — one travel companion for tours, restaurants, shopping, and rides.",
+  "overview": "Baba Guide is designed as a single travel companion that unifies the fragmented tourist journey. Users pick a language, country and city on first open, then browse tours, restaurants, shopping, rent-a-car, chauffeur services and subway tickets in one place. Each listing shows price, availability, reviews and offers. A full admin dashboard lets the Alvatan Tours team manage countries, cities, companies, tours, chauffeurs, subway routes and users. Delivered as a complete design system covering 60+ mobile screens and a 15-screen web admin.",
+  "problem": "Tourists in Turkey juggle a dozen disconnected apps to plan a single trip — one for tours, another for transport, a third for restaurants, another for shopping. Listings are scattered, prices are opaque, and reviews live on separate platforms. Operators like Alvatan Tours had no unified way to publish their inventory and manage it.",
+  "solution": "One mobile app covering discovery, booking and reviews across every sector. A paired admin dashboard gives operators a single source of truth for their catalog. The design system threads a warm ochre brand through every surface, with calm typography and large tap targets that hold up for stressed, on-the-go travelers.",
+  "process": [
+    "Stakeholder workshops with Alvatan Tours to map every sector and role",
+    "Competitive audit of travel, transport and local-services apps in Turkey",
+    "Information architecture for the mobile app (60+ screens) and admin (15+ views)",
+    "Wireframes → high-fidelity UI in a single shared design system",
+    "Iterative reviews with the client through a shipped Figma prototype",
+    "Complete handoff — spec, tokens, components and screen-by-screen notes"
+  ],
+  "outcomes": [
+    "60+ mobile screens",
+    "15+ admin views",
+    "Unified design system",
+    "Full design handoff"
+  ],
+  "hero": {
+    "bg": "#FBF7F0",
+    "fg": "#2B1B3D",
+    "accent": "#F5B841",
+    "image": "/projects/baba-guide/cover.jpg",
+    "imageAspect": "16 / 9"
+  },
+  "mockups": [
+    {
+      "label": "Home",
+      "type": "phone",
+      "image": "/projects/baba-guide/home.png"
+    },
+    {
+      "label": "Search",
+      "type": "phone",
+      "image": "/projects/baba-guide/search.png"
+    },
+    {
+      "label": "Filters",
+      "type": "phone",
+      "image": "/projects/baba-guide/search-filters.png"
+    },
+    {
+      "label": "Map",
+      "type": "phone",
+      "image": "/projects/baba-guide/map.png"
+    },
+    {
+      "label": "Tour place",
+      "type": "phone",
+      "image": "/projects/baba-guide/tour-place.png"
+    },
+    {
+      "label": "Restaurant",
+      "type": "phone",
+      "image": "/projects/baba-guide/restaurant.png"
+    },
+    {
+      "label": "Reviews",
+      "type": "phone",
+      "image": "/projects/baba-guide/reviews.png"
+    },
+    {
+      "label": "Offers",
+      "type": "phone",
+      "image": "/projects/baba-guide/offers.png"
+    },
+    {
+      "label": "+ 60 more mobile screens",
+      "type": "phone",
+      "image": "/projects/baba-guide/home.png",
+      "moreCount": 60
+    },
+    {
+      "label": "Admin — Admins",
+      "type": "browser",
+      "image": "/projects/baba-guide/admin-admins.png",
+      "aspect": "1024 / 768"
+    },
+    {
+      "label": "Admin — Users",
+      "type": "browser",
+      "image": "/projects/baba-guide/admin-users.png",
+      "aspect": "1024 / 768"
+    },
+    {
+      "label": "Admin — Cities",
+      "type": "browser",
+      "image": "/projects/baba-guide/admin-cities.png",
+      "aspect": "1024 / 768"
+    },
+    {
+      "label": "Admin — Companies",
+      "type": "browser",
+      "image": "/projects/baba-guide/admin-companies.png",
+      "aspect": "1024 / 768"
+    },
+    {
+      "label": "Admin — Tours",
+      "type": "browser",
+      "image": "/projects/baba-guide/admin-tour.png",
+      "aspect": "1024 / 768"
+    },
+    {
+      "label": "+ 15 more dashboard views",
+      "type": "browser",
+      "image": "/projects/baba-guide/admin-cities.png",
+      "aspect": "1024 / 768",
+      "moreCount": 15
+    }
+  ],
+  "story": {
+    "problemTitle": [
+      "A dozen apps.",
+      "One trip."
+    ],
+    "problemNote": "tours, transport, restaurants, shopping: all in different places",
+    "issues": [
+      {
+        "who": "Tourists",
+        "text": "Juggled separate apps for tours, transport, restaurants and shopping."
+      },
+      {
+        "who": "Listings",
+        "text": "Scattered, with opaque prices and reviews on separate platforms."
+      },
+      {
+        "who": "Operators",
+        "text": "Alvatan Tours had no single way to publish and manage its inventory."
+      }
+    ],
+    "solutionTitle": [
+      "One app.",
+      "Every stop."
+    ],
+    "callouts": [
+      {
+        "title": "Discovery to booking",
+        "body": "Tours, restaurants, shopping, rides and reviews in one app."
+      },
+      {
+        "title": "One admin, one truth",
+        "body": "A paired dashboard for the operator's whole catalog."
+      },
+      {
+        "title": "Built for travelers on the move",
+        "body": "Calm type and large tap targets in a warm ochre brand."
+      }
+    ],
+    "solutionImage": {
+      "src": "/projects/baba-guide/home.png",
+      "type": "phone",
+      "label": "Home"
+    },
+    "screensTitle": [
+      "The",
+      "app."
+    ]
+  }
+}

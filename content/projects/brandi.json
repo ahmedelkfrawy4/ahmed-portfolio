@@ -1,0 +1,190 @@
+{
+  "slug": "brandi",
+  "hidden": false,
+  "n": "03",
+  "name": "Brandi Mobile App",
+  "client": "Brandi — E-commerce",
+  "sector": "E-commerce · Mobile",
+  "year": "Aug – Dec 2025",
+  "status": "live",
+  "services": [
+    "UX Research",
+    "Competitor Audit",
+    "User Flows",
+    "Mobile App Design",
+    "Design System"
+  ],
+  "roleTitle": "Lead UX/UI designer",
+  "role": "Led UX/UI as a part-time, remote designer from concept to public launch: stakeholder interviews, competitor analysis, personas, user flows, wireframes and prototypes.",
+  "platforms": "iOS + Android",
+  "decisions": [
+    {
+      "title": "We chose one hero, one message and one bold CTA over stacked promotions",
+      "why": "because the hero and promotions competed for attention, so users couldn't decide what to do."
+    },
+    {
+      "title": "We chose icon + label navigation, locked to five tabs, over icon-only tabs",
+      "why": "because varied labels and icons slowed wayfinding."
+    },
+    {
+      "title": "We chose one language per section with a clear locale switch over mixed-language screens",
+      "why": "because mixed languages increased cognitive load."
+    }
+  ],
+  "tagline": "Clarity-first e-commerce — five clean tabs and one bold CTA per screen.",
+  "overview": "Brandi needed a mobile storefront for a market full of overloaded e-commerce apps. We started with a Double Diamond — a competitor audit across five regional players (Onelaty, Adidas, Ordary, Emaa, Ubuy), then narrowed to four sharp problem statements before designing a clarity-first home, a five-tab nav, and a three-step checkout. Every screen ships with one job and one bold CTA.",
+  "problem": "Users struggled to decide what to do on the home because the hero and promotions competed for attention. Navigation labels and icons varied, slowing wayfinding. Visual inconsistency and mixed languages increased cognitive load. Primary CTAs were not visually or positionally prioritized, hurting conversion.",
+  "solution": "Clarity-first home — one hero, one message, one bold CTA, one featured deals strip, one category grid. Unambiguous nav — icon + label, locked to five tabs (Home, Categories, Search, Favorites, Account). Consistent system — standardized deal cards, tighter brand palette, stronger heading hierarchy. Language discipline — single language per section with a clear locale switch. Conversion mechanic — sticky CTAs, three-step checkout, basic personalization.",
+  "process": [
+    "Competitor audit across five regional e-commerce apps — Onelaty, Adidas, Ordary, Emaa, Ubuy",
+    "Define — narrowed the audit into four sharp problem statements with measurable success criteria",
+    "User flows — splash → onboarding → home, with branches for search, categories, brands, favorites, cart, login, signup, forgot-password and checkout",
+    "Information architecture and low-fi wireframes for the clarity-first home and five-tab nav",
+    "High-fidelity UI in the Brandi brand — standardized deal cards, sticky CTAs, three-step checkout",
+    "Rapid A/B experiments — single hero vs stacked banners, icon-only vs icon+label nav, single-language vs mixed sections",
+    "Implementation in four sprints — IA cleanup, visual system, sticky CTA + checkout + personalization, localization policy"
+  ],
+  "outcomes": [
+    "Live on Google Play and the App Store",
+    "5-tab navigation, locked",
+    "3-step checkout",
+    "Single-hero home pattern"
+  ],
+  "liveLinks": [
+    {
+      "label": "Google Play",
+      "href": "https://play.google.com/store/apps/details?id=com.brandiiq.app"
+    },
+    {
+      "label": "App Store",
+      "href": "https://apps.apple.com/ae/app/brandi/id6754631038"
+    }
+  ],
+  "hero": {
+    "bg": "#F5B841",
+    "fg": "#2B1B3D",
+    "accent": "#2B1B3D",
+    "image": "/projects/brandi/cover.jpg",
+    "imageAspect": "16 / 9"
+  },
+  "mockups": [
+    {
+      "label": "Sign in",
+      "type": "phone",
+      "image": "/projects/brandi/signin.jpg"
+    },
+    {
+      "label": "Category",
+      "type": "phone",
+      "image": "/projects/brandi/category.jpg"
+    },
+    {
+      "label": "Favorites",
+      "type": "phone",
+      "image": "/projects/brandi/favorites.jpg"
+    },
+    {
+      "label": "Orders",
+      "type": "phone",
+      "image": "/projects/brandi/orders.jpg"
+    },
+    {
+      "label": "Notifications",
+      "type": "phone",
+      "image": "/projects/brandi/notifications.jpg"
+    },
+    {
+      "label": "My address",
+      "type": "phone",
+      "image": "/projects/brandi/address.jpg"
+    },
+    {
+      "label": "Refer a friend",
+      "type": "phone",
+      "image": "/projects/brandi/refer.jpg"
+    },
+    {
+      "label": "Edit profile",
+      "type": "phone",
+      "image": "/projects/brandi/edit-profile.jpg"
+    },
+    {
+      "label": "+ 33 more screens",
+      "type": "phone",
+      "image": "/projects/brandi/category.jpg",
+      "moreCount": 33
+    }
+  ],
+  "artifacts": [
+    {
+      "label": "User flow",
+      "caption": "End-to-end flow — search, categories, brands, favorites, login/signup, checkout and account",
+      "image": "/projects/brandi/user-flow.jpg",
+      "aspect": "2800 / 2165"
+    },
+    {
+      "label": "Double Diamond — process",
+      "caption": "Discover · Define · Develop · Deliver — competitor audit, problem statements, design directions and the four-sprint implementation plan",
+      "image": "/projects/brandi/process-double-diamond.jpg",
+      "aspect": "1800 / 2311"
+    },
+    {
+      "label": "Competitor audit",
+      "caption": "Five regional e-commerce apps reviewed — strengths, recurring UX issues, and the recommendations we built Brandi against",
+      "image": "/projects/brandi/audit-report.jpg",
+      "aspect": "1079 / 2490"
+    }
+  ],
+  "story": {
+    "problemTitle": [
+      "Too loud.",
+      "Too lost."
+    ],
+    "problemNote": "the home screen was fighting itself",
+    "issues": [
+      {
+        "who": "The home",
+        "text": "The hero and promotions competed for attention, so users couldn't decide what to do."
+      },
+      {
+        "who": "Navigation",
+        "text": "Labels and icons varied, slowing wayfinding. Mixed languages added load."
+      },
+      {
+        "who": "The CTAs",
+        "text": "Primary actions weren't prioritized, which hurt conversion."
+      }
+    ],
+    "solutionTitle": [
+      "One job",
+      "per screen."
+    ],
+    "callouts": [
+      {
+        "title": "A clarity-first home",
+        "body": "One hero, one message, one bold CTA."
+      },
+      {
+        "title": "Five tabs, locked",
+        "body": "Icon + label: Home, Categories, Search, Favorites, Account."
+      },
+      {
+        "title": "One language per section",
+        "body": "With a clear locale switch."
+      },
+      {
+        "title": "Built to convert",
+        "body": "Sticky CTAs and a three-step checkout."
+      }
+    ],
+    "solutionImage": {
+      "src": "/projects/brandi/orders.jpg",
+      "type": "phone",
+      "label": "Orders"
+    },
+    "screensTitle": [
+      "The",
+      "app."
+    ]
+  }
+}

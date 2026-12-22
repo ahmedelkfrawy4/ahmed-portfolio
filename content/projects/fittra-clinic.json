@@ -1,0 +1,170 @@
+{
+  "slug": "fittra-clinic",
+  "hidden": false,
+  "n": "01",
+  "name": "Fittra Clinic — clinic website",
+  "client": "Fittra Clinic · Roma MPH",
+  "sector": "Healthcare · Women's Wellness",
+  "year": "2025 — present",
+  "status": "live",
+  "services": [
+    "UI/UX Design",
+    "Web Design",
+    "Brand UI",
+    "Arabic-first / RTL"
+  ],
+  "roleTitle": "Product designer · Roma MPH",
+  "role": "Product designer at Roma MPH. I owned the full design cycle — research with the clinic team, information architecture, Arabic-first UI and developer handoff — on the shared Roma MPH design system.",
+  "platforms": "Web · desktop + mobile",
+  "decisions": [
+    {
+      "title": "We chose to design Arabic-first and RTL from the start over translating an English layout",
+      "why": "because the brief made Arabic the default for every surface."
+    },
+    {
+      "title": "We chose to put services and booking front and centre over a brand-first homepage",
+      "why": "because patients struggle to find services when booking flows are buried."
+    },
+    {
+      "title": "We chose a calm tone, generous spacing and warm colour over a clinical or decorative look",
+      "why": "because most clinic sites in the region read as one or the other."
+    }
+  ],
+  "tagline": "A calm, women-first wellness brand — designed Arabic-first.",
+  "overview": "Fittra Clinic is a women's wellness clinic that needed a digital presence as warm and trustworthy as the experience inside. The brief was Arabic-first by default, with a calm visual tone that turns first-time visitors into booked patients. Every surface — landing page, services, booking — had to feel like the same brand.",
+  "problem": "Most clinic sites in the region read as either over-clinical or over-decorative. Patients struggle to find services, booking flows are buried, and the brand voice rarely matches the calm in-clinic experience.",
+  "solution": "Designed an Arabic-first interface with generous spacing and warm brand colour. Put services and booking front-and-centre with a service architecture that scans fast. Threaded a consistent visual language from landing page to booking confirmation.",
+  "process": [
+    "Stakeholder workshops with the Fittra clinic team to map tone and services",
+    "Audit of regional clinic sites and women's wellness brands",
+    "Information architecture for services, booking and content",
+    "Wireframes → high-fidelity UI built Arabic-first / RTL",
+    "Iterative reviews with the clinic team",
+    "Hand-off with components, tokens and content guidelines"
+  ],
+  "outcomes": [
+    "Live in Arabic",
+    "Warm clinic brand",
+    "Clear booking flow"
+  ],
+  "liveLinks": [
+    {
+      "label": "fittraclinic.com",
+      "href": "https://fittraclinic.com/ar"
+    },
+    {
+      "label": "fittrastream.com",
+      "href": "https://fittrastream.com/en"
+    },
+    {
+      "label": "fittratraining.com",
+      "href": "https://www.fittratraining.com/ar"
+    }
+  ],
+  "hero": {
+    "bg": "#FBF7F0",
+    "fg": "#2B1B3D",
+    "accent": "#F5B841",
+    "image": "/projects/fittra-clinic/cover.jpg",
+    "imageAspect": "16 / 9"
+  },
+  "mockups": [
+    {
+      "label": "Signup",
+      "type": "browser",
+      "image": "/projects/fittra-clinic/signup.jpg",
+      "aspect": "3 / 2"
+    },
+    {
+      "label": "Profile",
+      "type": "browser",
+      "image": "/projects/fittra-clinic/profile.jpg",
+      "aspect": "3 / 2"
+    },
+    {
+      "label": "Gifts & promotions",
+      "type": "browser",
+      "image": "/projects/fittra-clinic/gifts.jpg",
+      "aspect": "3 / 2"
+    },
+    {
+      "label": "Discussion",
+      "type": "browser",
+      "image": "/projects/fittra-clinic/discussion.jpg",
+      "aspect": "3 / 2"
+    },
+    {
+      "label": "Calendar",
+      "type": "browser",
+      "image": "/projects/fittra-clinic/calendar.jpg",
+      "aspect": "3 / 2"
+    },
+    {
+      "label": "Course page",
+      "type": "browser",
+      "image": "/projects/fittra-clinic/course.jpg",
+      "aspect": "3 / 2"
+    },
+    {
+      "label": "+ 12 more screens",
+      "type": "browser",
+      "image": "/projects/fittra-clinic/course.jpg",
+      "aspect": "3 / 2",
+      "moreCount": 12
+    }
+  ],
+  "story": {
+    "highlight": "warm and trustworthy",
+    "seeAlso": {
+      "before": "For the members' platform, see",
+      "label": "Bayt Al-Onoutha",
+      "href": "/projects/bayt-alonoutha"
+    },
+    "problemTitle": [
+      "Clinical",
+      "or chaotic."
+    ],
+    "problemNote": "most clinic sites in the region pick one",
+    "issues": [
+      {
+        "who": "Clinic sites",
+        "text": "Most read as either over-clinical or over-decorative."
+      },
+      {
+        "who": "Patients",
+        "text": "They struggle to find services, and booking flows are buried."
+      },
+      {
+        "who": "The brand",
+        "text": "The voice rarely matches the calm in-clinic experience."
+      }
+    ],
+    "solutionTitle": [
+      "Calm",
+      "by design."
+    ],
+    "callouts": [
+      {
+        "title": "Arabic-first by default",
+        "body": "Generous spacing and warm brand colour, designed RTL from the start."
+      },
+      {
+        "title": "Services + booking up front",
+        "body": "A service architecture that scans fast."
+      },
+      {
+        "title": "One language, end to end",
+        "body": "The same visual language from landing page to booking confirmation."
+      }
+    ],
+    "solutionImage": {
+      "src": "/projects/fittra-clinic/calendar.jpg",
+      "type": "browser",
+      "label": "Booking"
+    },
+    "screensTitle": [
+      "The",
+      "screens."
+    ]
+  }
+}

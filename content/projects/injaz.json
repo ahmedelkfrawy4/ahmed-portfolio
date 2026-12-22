@@ -1,0 +1,148 @@
+{
+  "slug": "injaz",
+  "hidden": false,
+  "n": "04",
+  "name": "Injaz Educational Platform",
+  "client": "Injaz — منصة إنجاز التعليمية · Freelance",
+  "sector": "EdTech · Exam Prep",
+  "year": "2023 onward",
+  "status": "live",
+  "services": [
+    "UI/UX Design",
+    "Web + Mobile",
+    "Arabic-first / RTL",
+    "Design System"
+  ],
+  "roleTitle": "Freelance designer",
+  "role": "Freelance designer. I designed the full Arabic-first / RTL experience across web and mobile — landing page, course catalogue, sign-up, subscription and the learner's library.",
+  "platforms": "Web + mobile",
+  "decisions": [
+    {
+      "title": "We chose to lead the landing page with the exam tracks over a general course catalogue",
+      "why": "because learners needed to find the right track fast, across many different exams."
+    },
+    {
+      "title": "We chose a calm sign-in, a step-by-step joining guide and real subscriber proof over a bare sign-up form",
+      "why": "because many students are anxious before a high-stakes test."
+    },
+    {
+      "title": "We chose one purple-and-gold system for web and mobile over separate designs per platform",
+      "why": "because learners needed to study on any device."
+    }
+  ],
+  "tagline": "Intensive exam prep for Saudi students and teachers — designed Arabic-first.",
+  "overview": "Injaz (منصة إنجاز التعليمية) is a Saudi exam-preparation platform that helps students and teachers pass the Kingdom's standardized tests — Qudurat, Tahsili, STEP, IELTS and the professional teaching licence. Behind 30+ years of teaching experience sit thousands of video lessons, compiled notes and practice exams. I designed the full Arabic-first / RTL experience across web and mobile — from the landing page and course catalogue to sign-up, subscription and the learner's library.",
+  "problem": "A huge library of courses, notes and exams had no home that felt as organised as the material. Learners needed to find the right track fast — across many different exams — understand what each course covered, subscribe with confidence and study on any device. All of it Arabic-first, RTL, and reassuring for students who are often anxious before a high-stakes test.",
+  "solution": "Designed a clear, category-first platform. The landing page leads with the exam tracks — Qudurat, Tahsili, IELTS, STEP, the professional licence — so learners self-select in seconds. Course cards show price, seats and enrolment at a glance. A calm split-screen sign-in, a step-by-step joining guide and social proof from real subscribers lower the barrier to starting. One confident purple-and-gold design system threads through web and mobile.",
+  "process": [
+    "Mapped the exam tracks and course catalogue into a clear content model",
+    "Information architecture for the landing page, catalogue, course and account",
+    "Arabic-first / RTL wireframes across web + mobile",
+    "High-fidelity UI in a purple-and-gold brand system",
+    "Sign-up, subscription and joining flows designed end-to-end",
+    "Supported the engineering team through launch"
+  ],
+  "outcomes": [
+    "Live web + mobile",
+    "Arabic-first / RTL",
+    "Multi-exam catalogue",
+    "Full design system"
+  ],
+  "liveLinks": [
+    {
+      "label": "injazedu.co",
+      "href": "https://injazedu.co/"
+    }
+  ],
+  "hero": {
+    "bg": "#4B2A87",
+    "fg": "#F6EFFF",
+    "accent": "#F6B93B",
+    "image": "/projects/injaz/cover.jpg",
+    "imageAspect": "16 / 9"
+  },
+  "mockups": [
+    {
+      "label": "Course catalogue",
+      "type": "browser",
+      "image": "/projects/injaz/courses.jpg",
+      "aspect": "1556 / 790"
+    },
+    {
+      "label": "Exam tracks",
+      "type": "browser",
+      "image": "/projects/injaz/categories.jpg",
+      "aspect": "1556 / 790"
+    },
+    {
+      "label": "Sign in",
+      "type": "browser",
+      "image": "/projects/injaz/login.jpg",
+      "aspect": "1556 / 790"
+    },
+    {
+      "label": "How to join",
+      "type": "browser",
+      "image": "/projects/injaz/steps.jpg",
+      "aspect": "1556 / 790"
+    },
+    {
+      "label": "Trainers & testimonials",
+      "type": "browser",
+      "image": "/projects/injaz/trainers.jpg",
+      "aspect": "1556 / 790"
+    }
+  ],
+  "story": {
+    "problemTitle": [
+      "A huge library.",
+      "No clear home."
+    ],
+    "problemNote": "for students who are often anxious before a high-stakes test",
+    "issues": [
+      {
+        "who": "The catalogue",
+        "text": "Courses, notes and exams had no home as organised as the material."
+      },
+      {
+        "who": "Learners",
+        "text": "They needed to find the right track fast, across many different exams."
+      },
+      {
+        "who": "Every screen",
+        "text": "Had to be Arabic-first, RTL and reassuring, on any device."
+      }
+    ],
+    "solutionTitle": [
+      "Pick your exam.",
+      "Start in seconds."
+    ],
+    "callouts": [
+      {
+        "title": "Exam tracks first",
+        "body": "Qudurat, Tahsili, IELTS, STEP and the professional licence lead the landing page."
+      },
+      {
+        "title": "Cards that answer questions",
+        "body": "Price, seats and enrolment at a glance."
+      },
+      {
+        "title": "A lower barrier to start",
+        "body": "A calm sign-in, a step-by-step joining guide and proof from real subscribers."
+      },
+      {
+        "title": "One design system",
+        "body": "Purple and gold, across web and mobile."
+      }
+    ],
+    "solutionImage": {
+      "src": "/projects/injaz/categories.jpg",
+      "type": "browser",
+      "label": "Exam tracks"
+    },
+    "screensTitle": [
+      "The",
+      "platform."
+    ]
+  }
+}

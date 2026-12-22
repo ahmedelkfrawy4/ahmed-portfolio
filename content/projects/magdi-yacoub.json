@@ -1,0 +1,111 @@
+{
+  "slug": "magdi-yacoub",
+  "hidden": false,
+  "n": "02",
+  "name": "Magdi Yacoub Patient-Care Suite",
+  "client": "Magdi Yacoub Heart Foundation",
+  "sector": "Healthcare",
+  "year": "2022 — 2023",
+  "status": "internal",
+  "services": [
+    "UI/UX Design",
+    "Mobile App",
+    "Internal Systems"
+  ],
+  "roleTitle": "Design intern",
+  "role": "Design intern. I redesigned the complaint management process and designed the OVR system and a patient-feedback mobile interface.",
+  "platforms": "Web (internal) + mobile",
+  "decisions": [
+    {
+      "title": "We chose to strip every screen to its essential action over keeping the old layouts",
+      "why": "because the complaint system was unusable when patients were already stressed."
+    },
+    {
+      "title": "We chose calm typography, big targets and no jargon over a denser interface",
+      "why": "because patients reach these screens at stressful moments."
+    }
+  ],
+  "tagline": "Calm interfaces for people in crisis — not clever ones.",
+  "overview": "A non-profit heart foundation in Aswan needed to fix the way patients submit complaints, the way staff log internal incidents (OVR), and how patients access support on mobile. None of these are 'fun' problems. All of them are critical.",
+  "problem": "The existing complaint system was unusable when patients were already stressed. Staff drowned in paperwork. There was no patient-facing app at all.",
+  "solution": "Designed three products in parallel — a redesigned complaint flow, an internal OVR system for staff, and a patient-support mobile interface. Stripped every screen to its essential action. Used calm typography, big targets, no jargon.",
+  "process": [
+    "Field research with patients and frontline staff",
+    "Audit of the existing complaint system — what was failing and why",
+    "Information architecture for the OVR (Occurrence Variance Reporting) system",
+    "Mobile-first patient app with accessibility-first patterns",
+    "Iterated wireframes with foundation stakeholders, then high-fidelity",
+    "Hand-off with usage guidelines for the in-house team"
+  ],
+  "outcomes": [
+    "3 products shipped",
+    "Patient-first flows",
+    "Internship"
+  ],
+  "hero": {
+    "bg": "#FFD6C4",
+    "fg": "#2B1B3D",
+    "accent": "#2B1B3D"
+  },
+  "mockups": [
+    {
+      "label": "Complaint flow",
+      "type": "phone"
+    },
+    {
+      "label": "OVR dashboard",
+      "type": "browser"
+    },
+    {
+      "label": "Patient app — home",
+      "type": "phone"
+    },
+    {
+      "label": "Support details",
+      "type": "phone"
+    }
+  ],
+  "story": {
+    "problemTitle": [
+      "Stressed people.",
+      "Broken tools."
+    ],
+    "problemNote": "none of these are fun problems. all of them are critical",
+    "issues": [
+      {
+        "who": "Patients",
+        "text": "The complaint system was unusable when patients were already stressed."
+      },
+      {
+        "who": "Staff",
+        "text": "Frontline staff were drowning in paperwork."
+      },
+      {
+        "who": "The gap",
+        "text": "There was no patient-facing app at all."
+      }
+    ],
+    "solutionTitle": [
+      "Three products.",
+      "One calm voice."
+    ],
+    "callouts": [
+      {
+        "title": "A redesigned complaint flow",
+        "body": "Every screen stripped to its essential action."
+      },
+      {
+        "title": "An OVR system for staff",
+        "body": "An internal tool for logging incidents."
+      },
+      {
+        "title": "A patient-support mobile app",
+        "body": "Calm typography, big targets, no jargon."
+      }
+    ],
+    "screensTitle": [
+      "The",
+      "screens."
+    ]
+  }
+}
