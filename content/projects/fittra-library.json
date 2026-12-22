@@ -1,0 +1,179 @@
+{
+  "slug": "fittra-library",
+  "hidden": false,
+  "n": "10",
+  "name": "Fittra Library — Arabic video app",
+  "client": "Fittra Library",
+  "sector": "E-learning · Video",
+  "year": "2026",
+  "status": "case-study",
+  "services": [
+    "Information Architecture",
+    "User Flows",
+    "UI Design",
+    "Design System",
+    "Prototype",
+    "Arabic-first / RTL"
+  ],
+  "roleTitle": "UI/UX & Product Designer",
+  "role": "I designed the product end to end: the structure, the user flows, every screen on web and app, the components and the clickable prototype.",
+  "platforms": "Desktop web · mobile web · mobile app",
+  "decisions": [
+    {
+      "title": "We chose to sell one episode at a time, with the full program as a cheaper bundle, over a subscription",
+      "why": "because people come for the one expert answer they need today, and a subscription asks them to commit before they've seen anything."
+    },
+    {
+      "title": "We chose a free preview that ends where interest peaks over a paywall before watching",
+      "why": "because the price makes sense once you've seen the expert; the paywall shows the episode price next to the program deal, so the choice takes one look."
+    },
+    {
+      "title": "We chose one shared structure for desktop, mobile web and the app over designing each surface separately",
+      "why": "because people move between them, and the same map means they never have to relearn where things are."
+    }
+  ],
+  "tagline": "Pay for the one episode you need, and keep it forever.",
+  "overview": "Fittra Library is an Arabic video library of short clips and full episodes by experts in leadership, mental health and relationships. Most learning apps sell a subscription. Fittra Library sells one episode at a time, so people pay only for the expert answer they need, and keep it. I mapped the whole product before drawing a screen: 10 sections and 6 core journeys shared by the website and the app, every screen in Arabic, right to left, in dark and light.",
+  "problem": "Buying a single episode had to feel as easy as pressing play. There is no subscription to lean on, so every episode needs its own clear price and path to paying. People want to try before they buy, they pay in many local ways (card, Fawry, mobile wallets, InstaPay), and the product lives on three surfaces that all have to feel like one.",
+  "solution": "A pay-per-episode model with the full program as a cheaper bundle. A free preview and short clips that end in a paywall at the moment interest peaks. A checkout where card, Fawry, mobile wallets, InstaPay and an in-app wallet each get their own next step; a Fawry payment comes with a reference number and a countdown, and a failed payment says why and keeps the cart. Every screen designed in Arabic and right to left from the start, in dark and light, on one shared structure.",
+  "process": [
+    "Information architecture — 10 sections that web and app share, mobile-only screens tagged, every Arabic label written as the real on-screen copy",
+    "User flows — 6 core journeys (onboarding, sign in, discover and preview, checkout and payment, watch and learn, account), each with a way forward and a way back",
+    "Onboarding in three cards — buy one episode, watch a free preview first, pay only if you like it; guests can browse and sign up only when it matters",
+    "The core journey — from episode page to paid in six screens, with the order summary pinned and five ways to pay",
+    "Every outcome designed — Fawry reference and countdown, success straight to the player, failure that explains why and keeps the cart",
+    "Edge states — loading, offline, empty and no-results screens that explain what happened and offer the next step",
+    "The Ember system — one warm accent, a near-black that leans brown, Alexandria and Tajawal for Arabic, every screen in dark and light",
+    "Clickable prototype of the key flows"
+  ],
+  "outcomes": [
+    "10 sections, 6 core journeys",
+    "Desktop, mobile web and app on one structure",
+    "Every screen in dark and light",
+    "Arabic-first, right to left"
+  ],
+  "links": [
+    {
+      "label": "Full case study on Behance",
+      "href": "https://www.behance.net/gallery/259608401/Fittra-Library-Arabic-Video-App-UIUX-Case-Study"
+    }
+  ],
+  "hero": {
+    "bg": "#141110",
+    "fg": "#E9E3DE",
+    "accent": "#FF5A1F",
+    "image": "/uploads/fittra-library/cover.jpg",
+    "imageAspect": "1920 / 1200"
+  },
+  "mockups": [
+    {
+      "label": "The landing page",
+      "type": "browser",
+      "image": "/uploads/fittra-library/landing.jpg",
+      "aspect": "1920 / 2400"
+    },
+    {
+      "label": "App home — your next episode, one tap away",
+      "type": "browser",
+      "image": "/uploads/fittra-library/app-home.jpg",
+      "aspect": "1920 / 1220"
+    },
+    {
+      "label": "Onboarding in three cards",
+      "type": "browser",
+      "image": "/uploads/fittra-library/onboarding.jpg",
+      "aspect": "1920 / 1200"
+    },
+    {
+      "label": "From preview to paid in six screens",
+      "type": "browser",
+      "image": "/uploads/fittra-library/buy-flow.jpg",
+      "aspect": "1920 / 1300"
+    },
+    {
+      "label": "No dead ends — edge states",
+      "type": "browser",
+      "image": "/uploads/fittra-library/edge-states.jpg",
+      "aspect": "1920 / 1100"
+    },
+    {
+      "label": "Ember, in daylight — light theme",
+      "type": "browser",
+      "image": "/uploads/fittra-library/light-theme.jpg",
+      "aspect": "1920 / 1400"
+    }
+  ],
+  "artifacts": [
+    {
+      "label": "Information architecture",
+      "caption": "The whole product mapped before a single screen: 10 sections shared by web and app, mobile-only screens tagged, and every Arabic label written as the real on-screen copy",
+      "image": "/uploads/fittra-library/information-architecture.jpg",
+      "aspect": "2400 / 1030"
+    },
+    {
+      "label": "User flows",
+      "caption": "Six core journeys named after the real frame, so developers can follow them screen by screen. Every decision has a way forward and a way back: owned, not signed in, invalid details, failed payment",
+      "image": "/uploads/fittra-library/user-flows.jpg",
+      "aspect": "2400 / 3904"
+    },
+    {
+      "label": "The Ember system",
+      "caption": "One warm accent, a near-black that leans brown instead of blue, and two typefaces that read well in Arabic at any size",
+      "image": "/uploads/fittra-library/ember-system.jpg",
+      "aspect": "1920 / 1300"
+    }
+  ],
+  "story": {
+    "highlight": "one episode at a time",
+    "problemTitle": [
+      "No subscription.",
+      "No shortcuts."
+    ],
+    "problemNote": "buying one episode had to feel as easy as pressing play",
+    "issues": [
+      {
+        "who": "The model",
+        "text": "Every episode is priced on its own, so the path to paying has to be short and clear every time."
+      },
+      {
+        "who": "The viewer",
+        "text": "People want to try before they buy, and pay the local way: card, Fawry, mobile wallets or InstaPay."
+      },
+      {
+        "who": "The product",
+        "text": "Desktop, mobile web and the app have to feel like one product, in Arabic, right to left."
+      }
+    ],
+    "solutionTitle": [
+      "As easy as",
+      "pressing play."
+    ],
+    "callouts": [
+      {
+        "title": "Pay per episode",
+        "body": "The paywall shows the episode price next to the cheaper full-program deal."
+      },
+      {
+        "title": "Try before you buy",
+        "body": "A free preview and short clips, then a paywall where interest peaks."
+      },
+      {
+        "title": "Pay the local way",
+        "body": "Card, Fawry, mobile wallets, InstaPay and an in-app wallet, each with a clear next step."
+      },
+      {
+        "title": "One structure, three surfaces",
+        "body": "The same map on desktop, mobile web and the app, in dark and light."
+      }
+    ],
+    "solutionImage": {
+      "src": "/uploads/fittra-library/buy-flow.jpg",
+      "type": "browser",
+      "label": "Preview to paid"
+    },
+    "screensTitle": [
+      "The",
+      "product."
+    ]
+  }
+}
